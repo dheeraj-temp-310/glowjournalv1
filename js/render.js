@@ -182,7 +182,7 @@ function renderStudy(data,rows){
   const weekRows=rows.filter(row=>row.date>=sinceISO&&row.date<=todayISO());
   $("weekStudy").innerHTML=weekRows.reduce((sum,row)=>sum+(row.studyHours||0),0).toFixed(1)+' <small>hrs</small>';
   const average=averageForField(weekRows,"studyHours");
-  $("studyAveragePage").innerHTML=(average.average===null?"—":average.average.toFixed(1))+' <small>hrs</small>';
+  $("studyAveragePage").innerHTML=(average.average===null?"—":average.average.toFixed(1))+' <small>hrs/day</small>';
   $("studyAverageDays").textContent=average.count+" of 7 days have a study entry";
 }
 

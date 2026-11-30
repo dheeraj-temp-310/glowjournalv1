@@ -161,6 +161,10 @@
     border-color:rgba(255,255,255,.12);
     background:var(--color-status-partial-bg); color:var(--color-status-partial-fg);
   }
+  .status-pill--due {
+    border-color:rgba(255,255,255,.12);
+    background:var(--color-status-partial-bg); color:var(--color-status-partial-fg);
+  }
   .status-pill--not-reported {
     background:var(--color-status-neutral-bg); color:var(--color-status-neutral-fg);
   }
@@ -222,6 +226,11 @@
   .supplement-metric strong { overflow-wrap:anywhere; font-size:14px; font-weight:660; font-variant-numeric:tabular-nums; }
   .supplement-card__history { display:grid; gap:9px; padding-top:4px; }
   .supplement-card__history-label { color:var(--color-muted); font-size:9px; }
+  .vitamin-d-scheduled-card { border-color:color-mix(in srgb,var(--color-vitamin-d-tint) 38%,var(--color-glass-border)); }
+  .vitamin-d-card-note { color:var(--color-muted); font-size:10px; line-height:1.6; }
+  .check input:disabled { cursor:not-allowed; opacity:.38; }
+  .check:has(input:disabled) { cursor:not-allowed; opacity:.68; }
+  .check-hint { margin-top:7px; color:var(--color-subtle); font-size:10px; line-height:1.5; }
   .supplement-card--biotin { --dot-tint:var(--color-biotin-tint); }
   .supplement-card--b12 { --dot-tint:var(--color-b12-tint); }
   .supplement-card--vitamin-d { --dot-tint:var(--color-vitamin-d-tint); }

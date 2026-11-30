@@ -1,25 +1,25 @@
 # Glow Journal — Personal Progress Dashboard
 
-A responsive static HTML/CSS/JavaScript dashboard with local-only daily logs and JSON backup/import.
+A responsive static HTML/CSS/JavaScript dashboard. Progress records are loaded from `data/progress.json`; there is no backend.
+
+## How the data flow works
+1. ChatGPT reads the dated reports from your private Notion database when you ask for a weekly review or website sync.
+2. When you explicitly request a sync, ChatGPT updates `data/progress.json` in this repository.
+3. GitHub's configured Cloudflare deployment can publish the commit.
+4. The website fetches `./data/progress.json` with `cache: "no-store"` and renders the records.
 
 ## Run locally
-1. Clone or download this repository.
-2. Open \`index.html\` directly, or use VS Code with Live Server.
-3. Add daily entries through **Add daily log**.
-4. Use **Export my data** regularly to back up the browser's local data.
+Open `index.html` using VS Code Live Server or another local static server. Browser security can block `fetch()` when opening the file directly with `file://`.
+
+## Progress JSON format
+- `profile`: dashboard targets and preferences.
+- `daily`: dated daily records.
+- `weekly`: weekly summaries.
+
+Keep the JSON valid. Do not add credentials or API tokens.
 
 ## Privacy
-This repository is public-safe source code. Personal measurements, daily reports, supplement names/doses, prescribed schedules and weekly progress figures are not committed here. Daily entries are stored in the browser's local storage on the device where they are entered. Clearing browser data can remove them; export backups regularly.
+This repository is public. Any personal progress placed in `data/progress.json` is publicly readable. Keep personal records in Notion unless you explicitly approve publishing selected fields here. A static public website cannot hide a JSON file that its browser code fetches.
 
-Keep the detailed daily report archive in your private Notion workspace. Do not paste personal weekly metrics into this public repository.
-
-## Files
-- \`index.html\` — dashboard layout
-- \`css/style.css\` — responsive warm-minimal styling
-- \`js/app.js\` — UI interactions, charts and local log storage
-- \`js/progress-data.js\` — public-safe profile defaults and optional non-personal demo data
-
-## Limitations
-- No backend, login, cloud sync or direct Notion API token is embedded in the frontend.
-- The Notion archive is a separate private source of record.
-- This site can run locally without exposing private logs to GitHub.
+## Local browser logs
+The Add Daily Log feature stores entries locally in the current browser. Export backups regularly. ChatGPT-to-Notion records and website JSON updates are a separate workflow.

@@ -137,7 +137,8 @@
       </div></div>
       <div class="check-section"><h3>Supplements</h3><div class="check-grid">
         <label class="check"><input type="checkbox" id="sSupplementA"> Daily supplement</label>
-        <label class="check"><input type="checkbox" id="sScheduled"> Scheduled supplement (only if due)</label>
+        <label class="check" id="scheduledVitaminDOption"><input type="checkbox" id="sScheduled" disabled> <span>Vitamin D (scheduled dates only)</span></label>
+        <p class="check-hint" id="sScheduledHint">Choose a date to see whether Vitamin D is scheduled.</p>
       </div></div>
       <label class="full-label">Notes / anything different<textarea id="logNotes" rows="3" placeholder="Optional: workout, mood, missed habits, reason, unusual day..."></textarea></label>
       <div class="dialog-actions"><button type="button" class="secondary-btn" id="cancelLog">Cancel</button><button type="submit" class="primary-btn">Save daily log</button></div>

@@ -11,13 +11,42 @@ const TASKS={
   dermaRoller:{name:"Derma roller",category:"Skincare",description:"Your derma-roller check-ins and recorded history."},
   lipCare:{name:"Lip care",category:"Skincare",description:"Your lip-care check-ins and recorded history."},
   vitaminB12:{name:"Vitamin B12",category:"Supplement",description:"Your Vitamin B12 check-ins and recorded history."},
-  vitaminD:{name:"Vitamin D",category:"Scheduled supplement",description:"Your staged Vitamin D schedule, planned dates and recorded doses."}
+  vitaminD:{name:"Vitamin D",category:"Scheduled supplement",description:"Your staged Vitamin D schedule, planned dates and recorded doses."},
+  calories:{name:"Calories",category:"Nutrition",type:"metric",field:"caloriesKcal",unit:"kcal",precision:0,description:"Daily calorie intake, seven-day trend and complete logged history."},
+  protein:{name:"Protein",category:"Nutrition",type:"metric",field:"proteinG",unit:"g",precision:1,description:"Daily protein intake, seven-day trend and complete logged history."}
 };
 
 const $=id=>document.getElementById(id);
 const sections=Array.from(document.querySelectorAll(".page-section"));
 let parentSectionId="overview";
 let currentTaskId=null;
+
+function metricConfig(taskId){
+  const task=TASKS[taskId];
+  return task?.type==="metric"?task:null;
+}
+
+function metricValues(taskId,logs){
+  const task=metricConfig(taskId);
+  if(!task)return [];
+  return logs
+    .filter(log=>log.date<=todayISO()&&log[task.field]!==null&&log[task.field]!==undefined&&log[task.field]!==""&&Number.isFinite(Number(log[task.field])))
+    .map(log=>({date:log.date,value:Number(log[task.field])}))
+    .sort((a,b)=>a.date.localeCompare(b.date));
+}
+
+function metricWeek(taskId,logs){
+  const task=metricConfig(taskId);
+  const values=new Map(metricValues(taskId,logs).map(entry=>[entry.date,entry.value]));
+  return Array.from({length:7},(_,index)=>{
+    const date=shiftDate(todayISO(),index-6);
+    return {date,value:values.has(date)?values.get(date):null};
+  });
+}
+
+function formatMetric(value,task){
+  return Number(value).toLocaleString("en-IN",{maximumFractionDigits:task.precision,minimumFractionDigits:task.precision})+" "+task.unit;
+}
 
 function statusDetails(status){
   return ({
@@ -54,6 +83,22 @@ function getNextDose(logs){
 }
 
 function renderSummary(taskId,logs){
+  const metric=metricConfig(taskId);
+  if(metric){
+    const values=metricValues(taskId,logs);
+    const week=metricWeek(taskId,logs).filter(day=>day.value!==null);
+    const latest=values[values.length-1]||null;
+    const average=week.length?week.reduce((sum,day)=>sum+day.value,0)/week.length:null;
+    const cells=[
+      ["Latest recorded",latest?formatMetric(latest.value,metric):"—"],
+      ["7-day average",average===null?"—":formatMetric(average,metric)],
+      ["Days with entries",week.length+" of 7 days"]
+    ];
+    $("taskDetailSummary").innerHTML=cells.map(([label,value])=>
+      '<article class="task-summary-card"><span>'+label+'</span><strong>'+escapeHTML(value)+'</strong></article>'
+    ).join("");
+    return;
+  }
   const completed=latestCompleted(taskId,logs);
   const taskLogs=logs.filter(log=>{
     if(taskId==="vitaminD"&&!isVitaminDScheduledDate(log.date))return false;
@@ -71,7 +116,35 @@ function renderSummary(taskId,logs){
   ).join("");
 }
 
+function renderMetricSevenDayVisual(taskId,logs){
+  const task=metricConfig(taskId);
+  const days=metricWeek(taskId,logs);
+  const known=days.filter(day=>day.value!==null);
+  const maximum=Math.max(1,...known.map(day=>day.value));
+  const average=known.length?known.reduce((sum,day)=>sum+day.value,0)/known.length:null;
+  const bars=days.map(day=>{
+    const dateObject=new Date(day.date+"T12:00:00");
+    const dayName=dateObject.toLocaleDateString("en-IN",{weekday:"short"});
+    const dateLabel=dateObject.toLocaleDateString("en-IN",{day:"numeric",month:"short"});
+    const height=day.value===null?0:Math.max(8,Math.round(day.value/maximum*76));
+    return '<div class="metric-week-day">'+
+      '<div class="metric-week-value">'+(day.value===null?"—":escapeHTML(formatMetric(day.value,task)))+'</div>'+
+      '<div class="metric-week-bar-wrap"><span class="metric-week-bar'+(day.value===null?" is-empty":"")+'" style="--metric-bar-height:'+height+'px"></span></div>'+
+      '<strong>'+dayName+'</strong><time datetime="'+day.date+'">'+dateLabel+'</time>'+
+    '</div>';
+  }).join("");
+  $("taskDetailSevenDayCount").textContent=known.length+" / 7 days logged";
+  $("taskDetailWeekVisual").innerHTML=
+    '<div class="task-week-summary">7-day average · '+(average===null?"—":escapeHTML(formatMetric(average,task)))+' · '+known.length+' logged '+(known.length===1?"day":"days")+'</div>'+
+    '<div class="metric-week-grid">'+bars+'</div>'+
+    '<div class="task-week-legend"><span><i class="task-legend-dot is-complete"></i> Logged value</span><span><i class="task-legend-dot is-neutral"></i> No entry</span></div>';
+}
+
 function renderSevenDayVisual(taskId,logs){
+  if(metricConfig(taskId)){
+    renderMetricSevenDayVisual(taskId,logs);
+    return;
+  }
   const today=todayISO();
   const byDate=new Map(logs.map(log=>[log.date,log]));
   let completed=0,missed=0,partial=0,notDue=0,notReported=0;
@@ -149,10 +222,28 @@ function renderGenericSchedule(){
 }
 
 function renderSchedule(taskId){
+  const metric=metricConfig(taskId);
+  if(metric){
+    $("taskDetailSchedule").innerHTML=
+      '<div class="task-schedule-empty"><span class="task-schedule-empty-mark">▤</span>'+
+      '<strong>Daily entries</strong><p>Record '+escapeHTML(metric.name.toLowerCase())+' in each daily log. There is no separate future dose schedule for this metric.</p></div>';
+    return;
+  }
   $("taskDetailSchedule").innerHTML=taskId==="vitaminD"?renderVitaminDSchedule():renderGenericSchedule();
 }
 
 function renderHistory(taskId,logs){
+  const metric=metricConfig(taskId);
+  if(metric){
+    const values=metricValues(taskId,logs).slice().reverse();
+    $("taskDetailHistoryStatusHeading").textContent="Value";
+    $("taskDetailHistoryCount").textContent=values.length+" entries";
+    $("taskDetailHistoryBody").innerHTML=values.length?values.map(entry=>
+      '<tr><td>'+formatDate(entry.date)+'</td><td>'+new Date(entry.date+"T12:00:00").toLocaleDateString("en-IN",{weekday:"short"})+'</td><td><strong>'+escapeHTML(formatMetric(entry.value,metric))+'</strong></td></tr>'
+    ).join(""):'<tr><td colspan="3" class="empty-cell">No '+escapeHTML(metric.name.toLowerCase())+' entries recorded yet.</td></tr>';
+    return;
+  }
+  $("taskDetailHistoryStatusHeading").textContent="Status";
   const today=todayISO();
   const byDate=new Map(logs.map(log=>[log.date,log]));
   const dates=new Set(logs.map(log=>log.date).filter(date=>date<=today));
@@ -229,6 +320,14 @@ export function initTaskDetails(getLogs){
 
   document.addEventListener("click",event=>{
     const taskButton=event.target.closest("[data-task-id]");
+    if(!taskButton)return;
+    event.preventDefault();
+    showTask(taskButton.dataset.taskId);
+  });
+
+  document.addEventListener("keydown",event=>{
+    if(event.key!=="Enter"&&event.key!==" ")return;
+    const taskButton=event.target.closest('[data-task-id][role="button"]');
     if(!taskButton)return;
     event.preventDefault();
     showTask(taskButton.dataset.taskId);

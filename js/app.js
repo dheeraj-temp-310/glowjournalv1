@@ -1,7 +1,57 @@
 
-(() => {
+(async () => {
   "use strict";
-  const DATA = window.GLOW_DATA || { profile: {}, dailyLogs: [], weeklyReports: [] };
+  let DATA = { profile: {}, dailyLogs: [], weeklyReports: [] };
+  let dataLoadError = null;
+  try {
+    const response = await fetch("./data/progress.json", { cache: "no-store" });
+    if (!response.ok) throw new Error("Could not load data/progress.json (" + response.status + ")");
+    const source = await response.json();
+    const p = source.profile || {};
+    const status = value => value === true ? "completed" : value === false ? "not_completed" : (value || "not_reported");
+    DATA = {
+      profile: {
+        heightCm: p.heightCm ?? null,
+        startingWeightKg: p.startingWeightKg ?? null,
+        goalWeightKg: p.goalWeightKg ?? null,
+        calorieTarget: p.calorieTargetKcal ?? p.calorieTarget ?? null,
+        proteinTargetG: p.proteinTargetG ?? null,
+        timezone: p.timezone || "Asia/Kolkata"
+      },
+      dailyLogs: Array.isArray(source.daily) ? source.daily.map(item => ({
+        date: item.date,
+        weightKg: item.weightKg ?? null,
+        caloriesKcal: item.caloriesKcal ?? null,
+        proteinG: item.proteinG ?? null,
+        studyHours: item.studyHours ?? null,
+        sleepHours: item.sleepHours ?? null,
+        notes: item.notes || "",
+        habits: {
+          faceWash: status(item.habits?.faceWash),
+          minoxidil: status(item.habits?.minoxidil),
+          scalpMassage: status(item.habits?.scalpMassage),
+          biotin: status(item.habits?.biotin),
+          charcoalMask: status(item.habits?.charcoalMask),
+          faceScrub: status(item.habits?.faceScrub),
+          dermaRoller: status(item.habits?.dermaRoller),
+          gheeLips: status(item.habits?.gheeLips),
+          b12: status(item.habits?.b12),
+          vitaminD: status(item.habits?.vitaminD)
+        }
+      })) : [],
+      weeklyReports: Array.isArray(source.weekly) ? source.weekly.map(item => ({
+        weekLabel: item.weekLabel || ((item.weekStart || "") + " – " + (item.weekEnd || "")),
+        averageWeightKg: item.averageWeightKg ?? null,
+        averageCalories: item.averageCaloriesKcal ?? null,
+        averageProtein: item.averageProteinG ?? null,
+        studyHours: item.totalStudyHours ?? null,
+        summary: item.summary || ""
+      })) : []
+    };
+  } catch (error) {
+    dataLoadError = error;
+    console.error("Glow Journal data loading error:", error);
+  }
   const $ = id => document.getElementById(id);
   const STORE = "glowJournalDailyLogsV1";
   const todayISO = () => {
@@ -24,8 +74,20 @@
   const currentDay = () => allLogs().find(x => x.date === todayISO());
   const currentWeight = () => { const a=allLogs().filter(x=>x.weightKg!=null); return a.length ? a[a.length-1].weightKg : (DATA.profile.startingWeightKg ?? null); };
   const habits = log => {
-    const h=log?.habits || {};
-    return [["Face wash",h.faceWash],["Hair treatment",h.hairTreatment],["Scalp care",h.scalpCare],["Hair supplement",h.hairSupplement],["Weekly skincare",h.weeklyMask],["Exfoliation",h.exfoliation],["Skincare tool",h.skinTool],["Lip care",h.lipCare],["Daily supplement",h.supplementA],["Scheduled supplement",h.scheduledSupplement]];
+    const h = log?.habits || {};
+    const status = value => value === true ? "completed" : value === false ? "not_completed" : (value || "not_reported");
+    return [
+      ["Face wash", status(h.faceWash)],
+      ["Minoxidil", status(h.minoxidil ?? h.hairTreatment)],
+      ["Scalp massage", status(h.scalpMassage ?? h.scalpCare)],
+      ["Biotin", status(h.biotin ?? h.hairSupplement)],
+      ["Charcoal mask", status(h.charcoalMask ?? h.weeklyMask)],
+      ["Face scrub", status(h.faceScrub ?? h.exfoliation)],
+      ["Derma roller", status(h.dermaRoller ?? h.skinTool)],
+      ["Lip care", status(h.gheeLips ?? h.lipCare)],
+      ["Vitamin B12", status(h.b12 ?? h.supplementA)],
+      ["Vitamin D", status(h.vitaminD ?? h.scheduledSupplement)]
+    ];
   };
   function chart(targetId, rows) {
     const el=$(targetId), pts=rows.filter(x=>x.weightKg!=null).slice(-12);
@@ -56,7 +118,7 @@
     $("proteinCaption").textContent=day?(DATA.profile.proteinTargetG?Math.round((day.proteinG||0)/DATA.profile.proteinTargetG*100)+"% of private target":"Target not set in public source"):"Add a daily log to begin";
     $("studyCaption").textContent=day?"Hours recorded today":"Add a daily log to begin";
     $("snapshotDate").textContent=fmtDate(todayISO());
-    $("habitSnapshot").innerHTML=day?habits(day).map(([name,val])=>'<div class="habit-item"><span>'+name+'</span><span class="status '+(val?"":"off")+'">'+(val?"Completed":"Not recorded")+'</span></div>').join(""):'<div class="empty-state compact">Your daily habits will appear here after your first log.</div>';
+    $("habitSnapshot").innerHTML=day?habits(day).map(([name,val])=>'<div class="habit-item"><span>'+name+'</span><span class="status '+(val==="completed"?"": "off")+'">'+({completed:"Completed",partial:"Partial",not_completed:"Not completed",not_due:"Not due",not_reported:"Not reported"}[val]||"Not reported")+'</span></div>').join(""):'<div class="empty-state compact">Your daily habits will appear here after your first log.</div>';
     chart("weightChart",rows); chart("bodyWeightChart",rows);
     $("bodyTable").innerHTML=rows.length?rows.slice().reverse().map(x=>'<tr><td>'+fmtDate(x.date)+'</td><td>'+(x.weightKg??"—")+' kg</td><td>'+(x.caloriesKcal??"—")+'</td><td>'+(x.proteinG??"—")+' g</td></tr>').join(""):'<tr><td colspan="4" class="empty-cell">Daily logs will appear here.</td></tr>';
     const studyRows=rows.filter(x=>x.studyHours!=null);
@@ -76,7 +138,7 @@
       $("logWeight").value=old.weightKg??""; $("logCalories").value=old.caloriesKcal??""; $("logProtein").value=old.proteinG??"";
       $("logStudy").value=old.studyHours??""; $("logSleep").value=old.sleepHours??""; $("logNotes").value=old.notes||"";
       const h=old.habits||{};
-      Object.entries({faceWash:"hFaceWash",hairTreatment:"hHairTreatment",scalpCare:"hScalpCare",hairSupplement:"hHairSupplement",weeklyMask:"hWeeklyMask",exfoliation:"hExfoliation",skinTool:"hSkinTool",lipCare:"hLipCare",supplementA:"sSupplementA",scheduledSupplement:"sScheduled"}).forEach(([k,id])=>$(id).checked=!!h[k]);
+      Object.entries({faceWash:"hFaceWash",hairTreatment:"hHairTreatment",scalpCare:"hScalpCare",hairSupplement:"hHairSupplement",weeklyMask:"hWeeklyMask",exfoliation:"hExfoliation",skinTool:"hSkinTool",lipCare:"hLipCare",supplementA:"sSupplementA",scheduledSupplement:"sScheduled"}).forEach(([k,id])=>$(id).checked=(h[k]===true || h[k]==="completed"));
     }
     dialog.showModal();
   }
@@ -113,4 +175,6 @@
   $("menuBtn").addEventListener("click",()=>$("sidebar").classList.toggle("open"));
   $("todayLabel").textContent=new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",timeZone:"Asia/Kolkata"}).toUpperCase();
   render();
+  if (dataLoadError) toast("Progress JSON could not be loaded. Check data/progress.json and refresh.");
+  else toast("Progress data loaded from GitHub.");
 })();

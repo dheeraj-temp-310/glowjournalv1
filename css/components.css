@@ -168,12 +168,6 @@
   .weekly-metrics { display:flex; flex-wrap:wrap; gap:8px 15px; color:var(--color-muted); font-size:10px; }
   .weekly-metrics b { display:block; margin-top:3px; color:var(--color-text); font-size:14px; }
 
-  .routine-row { display:flex; align-items:center; gap:13px; padding:13px 0; border-bottom:1px solid var(--color-line); }
-  .routine-row:last-child { border-bottom:0; }
-  .routine-row div { display:grid; gap:4px; }
-  .routine-row b { font-size:12px; font-weight:650; }
-  .routine-row small { color:var(--color-muted); font-size:10px; }
-
   .log-dialog {
     width:min(640px,calc(100% - 28px)); max-height:90vh; margin:auto; padding:0;
     border:1px solid var(--color-glass-border); border-radius:26px; background:var(--color-dialog);

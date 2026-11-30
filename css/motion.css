@@ -4,8 +4,8 @@
     from { opacity:0; transform:translateY(12px) scale(.992); filter:blur(2px); }
     to { opacity:1; transform:translateY(0) scale(1); filter:blur(0); }
   }
-  .stat-card.fx-reveal,.panel.fx-reveal,.module-card.fx-reveal,.weekly-card.fx-reveal { opacity:0; transform:translateY(9px); }
-  .stat-card.fx-reveal.fx-visible,.panel.fx-reveal.fx-visible,.module-card.fx-reveal.fx-visible,.weekly-card.fx-reveal.fx-visible {
+  .stat-card.fx-reveal,.panel.fx-reveal,.module-card.fx-reveal,.weekly-card.fx-reveal,.supplement-card.fx-reveal { opacity:0; transform:translateY(9px); }
+  .stat-card.fx-reveal.fx-visible,.panel.fx-reveal.fx-visible,.module-card.fx-reveal.fx-visible,.weekly-card.fx-reveal.fx-visible,.supplement-card.fx-reveal.fx-visible {
     opacity:1; transform:translateY(0); transition:opacity var(--duration-slow) var(--ease-ios),transform var(--duration-slow) var(--ease-ios); transition-delay:var(--reveal-delay,0ms);
   }
   .stat-card::after,.module-card::after {
@@ -39,7 +39,7 @@
   @media (prefers-reduced-motion:reduce) {
     *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
     .ambient-orbs .orb { animation:none !important; }
-    .stat-card.fx-reveal,.panel.fx-reveal,.module-card.fx-reveal,.weekly-card.fx-reveal { opacity:1 !important; transform:none !important; }
+    .stat-card.fx-reveal,.panel.fx-reveal,.module-card.fx-reveal,.weekly-card.fx-reveal,.supplement-card.fx-reveal { opacity:1 !important; transform:none !important; }
     .page-section.is-entering { animation:reduced-fade 180ms ease both !important; }
     @keyframes reduced-fade { from { opacity:0; } to { opacity:1; } }
   }

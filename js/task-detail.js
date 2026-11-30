@@ -144,7 +144,7 @@ function renderGenericSchedule(){
   return '<div class="task-schedule-empty">'+
     '<span class="task-schedule-empty-mark">↗</span>'+
     '<strong>No future schedule saved</strong>'+
-    '<p>This tracker shows every date recorded in your daily logs. No recurring future dates have been configured for this task.</p>'+
+    '<p>This tracker shows every date recorded in your daily check-ins. No separate future due dates are saved for this task.</p>'+
     '</div>';
 }
 

@@ -123,10 +123,10 @@
   .habit-item { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:11px 0; border-bottom:1px solid var(--color-line); font-size:11px; }
   .habit-item:last-child { border-bottom:0; }
   .status,.status-pill {
-    display:inline-flex; min-height:25px; align-items:center; justify-content:center; gap:5px;
-    padding:5px 10px; border:1px solid transparent; border-radius:var(--radius-pill);
+    display:inline-flex; min-height:28px; align-items:center; justify-content:center; gap:5px;
+    padding:6px 11px; border:1px solid transparent; border-radius:var(--radius-pill);
     background:var(--color-status-neutral-bg); color:var(--color-status-neutral-fg);
-    font-size:9px; font-weight:700; letter-spacing:.01em; white-space:nowrap;
+    font-size:10px; font-weight:700; letter-spacing:.01em; white-space:nowrap;
   }
   .status-pill--taken {
     border-color:rgba(255,255,255,.12);
@@ -226,6 +226,13 @@
   }
   .supplement-mark.is-not-reported {
     background:var(--color-status-neutral-bg); color:var(--color-status-neutral-fg);
+  }
+  .supplement-mark.is-partial {
+    background:var(--color-status-partial-bg); color:var(--color-status-partial-fg);
+  }
+  .supplement-mark.is-not-due {
+    border:1px dashed var(--color-not-reported);
+    background:transparent; color:var(--color-muted);
   }
   .supplement-schedule-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
   .supplement-schedule-card { display:grid; gap:8px; padding:16px; border:1px solid var(--color-glass-border); border-radius:var(--radius-md); background:var(--color-glass-soft); }

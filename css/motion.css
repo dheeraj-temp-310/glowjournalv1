@@ -6,7 +6,7 @@
   }
   .stat-card.fx-reveal,.panel.fx-reveal,.module-card.fx-reveal,.weekly-card.fx-reveal { opacity:0; transform:translateY(9px); }
   .stat-card.fx-reveal.fx-visible,.panel.fx-reveal.fx-visible,.module-card.fx-reveal.fx-visible,.weekly-card.fx-reveal.fx-visible {
-    opacity:1; transform:translateY(0); transition:opacity 520ms var(--ease-ios),transform 520ms var(--ease-ios); transition-delay:var(--reveal-delay,0ms);
+    opacity:1; transform:translateY(0); transition:opacity var(--duration-slow) var(--ease-ios),transform var(--duration-slow) var(--ease-ios); transition-delay:var(--reveal-delay,0ms);
   }
   .stat-card::after,.module-card::after {
     position:absolute; inset:0; border-radius:inherit; background:radial-gradient(180px circle at var(--mx,50%) var(--my,50%),var(--color-cursor-glow),transparent 74%); content:"";

@@ -26,7 +26,7 @@ async function start(){
     window.setTimeout(()=>{
       dialog.close();
       dialog.classList.remove("is-closing");
-    },190);
+    },400);
   }
 
   function openDialog(){

@@ -1,0 +1,47 @@
+@layer motion {
+  .page-section.is-entering { animation:section-enter 420ms var(--ease-ios) both; }
+  @keyframes section-enter {
+    from { opacity:0; transform:translateY(12px) scale(.992); filter:blur(2px); }
+    to { opacity:1; transform:translateY(0) scale(1); filter:blur(0); }
+  }
+  .stat-card.fx-reveal,.panel.fx-reveal,.module-card.fx-reveal,.weekly-card.fx-reveal { opacity:0; transform:translateY(9px); }
+  .stat-card.fx-reveal.fx-visible,.panel.fx-reveal.fx-visible,.module-card.fx-reveal.fx-visible,.weekly-card.fx-reveal.fx-visible {
+    opacity:1; transform:translateY(0); transition:opacity 520ms var(--ease-ios),transform 520ms var(--ease-ios); transition-delay:var(--reveal-delay,0ms);
+  }
+  .stat-card::after,.module-card::after {
+    position:absolute; inset:0; border-radius:inherit; background:radial-gradient(180px circle at var(--mx,50%) var(--my,50%),var(--color-cursor-glow),transparent 74%); content:"";
+    opacity:0; pointer-events:none; transition:opacity 250ms ease;
+  }
+  .stat-card::before,.module-card::before {
+    position:absolute; z-index:2; inset:0; padding:1px; border-radius:inherit;
+    background:radial-gradient(180px circle at var(--mx,50%) var(--my,50%),var(--color-cursor-border),transparent 75%);
+    content:""; opacity:0; pointer-events:none;
+    -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+    -webkit-mask-composite:xor; mask-composite:exclude; transition:opacity 250ms ease;
+  }
+  .stat-card.has-cursor-glow::after,.stat-card.has-cursor-glow::before,.module-card.has-cursor-glow::after,.module-card.has-cursor-glow::before { opacity:1; }
+  .primary-btn:active,.secondary-btn:active,.close-btn:active { transform:scale(.985); transition:transform 220ms var(--ease-spring); }
+  .chart-line { animation:chart-draw 1.25s var(--ease-ios) forwards; }
+  @keyframes chart-draw { to { stroke-dashoffset:0; } }
+  @supports (view-transition-name:root) {
+    ::view-transition-old(root),::view-transition-new(root) { animation-duration:380ms; animation-timing-function:var(--ease-ios); }
+    ::view-transition-old(root) { animation-name:fade-out-soft; }
+    ::view-transition-new(root) { animation-name:fade-in-soft; }
+    @keyframes fade-out-soft { to { opacity:0; filter:blur(2px); } }
+    @keyframes fade-in-soft { from { opacity:0; filter:blur(2px); transform:translateY(7px); } to { opacity:1; filter:blur(0); transform:translateY(0); } }
+  }
+  @media (hover:hover) and (pointer:fine) {
+    .stat-card:hover,.module-card:hover { border-color:var(--color-glass-highlight); box-shadow:var(--shadow-hover); }
+  }
+  @media (pointer:coarse) {
+    .stat-card::before,.stat-card::after,.module-card::before,.module-card::after { display:none; }
+    .primary-btn:active,.secondary-btn:active,.close-btn:active { transform:scale(.985); }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+    .ambient-orbs .orb { animation:none !important; }
+    .stat-card.fx-reveal,.panel.fx-reveal,.module-card.fx-reveal,.weekly-card.fx-reveal { opacity:1 !important; transform:none !important; }
+    .page-section.is-entering { animation:reduced-fade 180ms ease both !important; }
+    @keyframes reduced-fade { from { opacity:0; } to { opacity:1; } }
+  }
+}

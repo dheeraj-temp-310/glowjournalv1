@@ -55,6 +55,8 @@
     --color-vitamin-d-tint:#d1aa7c;
     --color-input-shadow:rgba(54,75,57,.035);
     --color-mask:#fff;
+    --c-fire:#c98968;
+    --c-fire-hot:#ab6f53;
     --color-taken:#557e62;
     --color-not-taken:#7a5845;
     --color-not-reported:#5e6d62;
@@ -151,6 +153,8 @@
       --color-vitamin-d-tint:#d6b38b;
       --color-input-shadow:rgba(0,0,0,.16);
       --color-mask:#fff;
+      --c-fire:#e0b18c;
+      --c-fire-hot:#c88769;
       --color-taken:#b3d7b8;
       --color-not-taken:#d2ad92;
       --color-not-reported:#a2ada3;

@@ -7,16 +7,18 @@
   <meta name="theme-color" content="#171b18" media="(prefers-color-scheme: dark)" />
   <meta name="description" content="A calm, personal dashboard for tracking your glow-up journey." />
   <title>Glow Journal — Personal Progress</title>
-<link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="css/style.css" />
-  <script defer src="js/app.js?v=2"></script>
+<link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/motion.css" />
 </head>
 <body>
   <div class="ambient-orbs" aria-hidden="true"><span class="orb orb-sage"></span><span class="orb orb-blue"></span><span class="orb orb-peach"></span><span class="orb orb-mint"></span></div>
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
       <a class="brand" href="#overview"><span class="brand-mark">g.</span><span>glow journal<span class="brand-sub">YOUR PERSONAL PROGRESS SPACE</span></span></a>
-      <nav class="nav">
+      <nav class="nav" aria-label="Section navigation">
         <a class="nav-link active" href="#overview" data-section="overview"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg></span> Overview</a>
         <a class="nav-link" href="#body" data-section="body"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 18.5h16"/><path d="M6.5 15.5 10 12l3 2 5-6"/><circle cx="18" cy="8" r="1.5"/></svg></span> Weight & nutrition</a>
         <a class="nav-link" href="#routines" data-section="routines"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5c2.5 3.1 6.5 6.3 6.5 10.1a6.5 6.5 0 1 1-13 0C5.5 9.8 9.5 6.6 12 3.5Z"/><path d="M9.5 14.5a2.7 2.7 0 0 0 2.7 2.7"/></svg></span> Hair & skincare</a>
@@ -33,26 +35,26 @@
 
     <main class="main">
       <header class="topbar">
-        <button class="mobile-menu" id="menuBtn" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        <button class="mobile-menu" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
         <div><div class="eyebrow" id="todayLabel">YOUR JOURNEY</div><div class="top-title">A little better, every day.</div></div>
         <div class="top-actions"><span class="local-pill"><span class="tiny-dot"></span> Personal dashboard</span><button class="primary-btn" id="addLogBtn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg> Add daily log</button></div>
       </header>
 
-      <section class="page-section" id="overview">
+      <section class="page-section" id="overview" aria-labelledby="overviewTitle">
         <div class="welcome-row">
-          <div><p class="eyebrow">YOUR OVERVIEW</p><h1>Make progress<br><em>feel visible.</em></h1><p class="muted intro">A gentle place to track the habits that add up over time.</p></div>
+          <div><p class="eyebrow">YOUR OVERVIEW</p><h1 id="overviewTitle">Make progress<br><em>feel visible.</em></h1><p class="muted intro">A gentle place to track the habits that add up over time.</p></div>
           <div class="quote-card"><span class="quote-mark">“</span><p>Consistency is built from ordinary days.</p><span class="quote-caption">YOUR GLOW-UP JOURNEY</span></div>
         </div>
 
         <div class="stats-grid">
-          <article class="stat-card featured"><div class="stat-top"><span>Current weight</span><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div><div class="stat-value" id="currentWeight">— <small>kg</small></div><div class="stat-foot"><span id="weightDelta">Goal: set privately</span><span class="mini-tag">BODY</span></div><div class="progress-track"><div class="progress-fill" id="weightProgress" style="width:0%"></div></div><div class="progress-caption" id="weightProgressText">Add a private baseline and target in your local copy</div></article>
-          <article class="stat-card"><div class="stat-top"><span>Latest calories</span><span class="stat-icon"><svg class="fire-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="fire-gradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--c-fire)"/><stop offset="100%" stop-color="var(--c-fire-hot)"/></linearGradient></defs><path d="M12 3.5c2 3.1 5.5 5.3 5.5 9.2a5.5 5.5 0 1 1-11 0c0-2.4 1.1-4.3 3.1-6.3.3 2.1 1.3 3.2 2.4 3.8C13.1 8.4 12.4 5.9 12 3.5Z"/></svg></span></div><div class="stat-value" id="todayCalories">— <small>kcal</small></div><div class="stat-foot"><span>Target: set privately</span><span class="mini-tag">NUTRITION</span></div><div class="progress-track"><div class="progress-fill" id="calorieProgress"></div></div><div class="progress-caption" id="calorieCaption">Add a daily log to begin</div></article>
-          <article class="stat-card"><div class="stat-top"><span>Latest protein</span><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5c2.8 3.4 6 6.1 6 10a6 6 0 0 1-12 0c0-3.9 3.2-6.6 6-10Z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></svg></span></div><div class="stat-value" id="todayProtein">— <small>g</small></div><div class="stat-foot"><span>Target: set privately</span><span class="mini-tag">NUTRITION</span></div><div class="progress-track"><div class="progress-fill" id="proteinProgress"></div></div><div class="progress-caption" id="proteinCaption">Add a daily log to begin</div></article>
+          <article class="stat-card featured"><div class="stat-top"><span>Current weight</span><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div><div class="stat-value" id="currentWeight">— <small>kg</small></div><div class="stat-foot"><span id="weightDelta">Goal not set</span><span class="mini-tag">BODY</span></div><div class="progress-track"><div class="progress-fill" id="weightProgress"></div></div><div class="progress-caption" id="weightProgressText">Add a baseline and target to track progress</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Latest calories</span><span class="stat-icon"><svg class="fire-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="fire-gradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--c-fire)"/><stop offset="100%" stop-color="var(--c-fire-hot)"/></linearGradient></defs><path d="M12 3.5c2 3.1 5.5 5.3 5.5 9.2a5.5 5.5 0 1 1-11 0c0-2.4 1.1-4.3 3.1-6.3.3 2.1 1.3 3.2 2.4 3.8C13.1 8.4 12.4 5.9 12 3.5Z"/></svg></span></div><div class="stat-value" id="todayCalories">— <small>kcal</small></div><div class="stat-foot"><span>Target not set</span><span class="mini-tag">NUTRITION</span></div><div class="progress-track"><div class="progress-fill" id="calorieProgress"></div></div><div class="progress-caption" id="calorieCaption">Add a daily log to begin</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Latest protein</span><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5c2.8 3.4 6 6.1 6 10a6 6 0 0 1-12 0c0-3.9 3.2-6.6 6-10Z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></svg></span></div><div class="stat-value" id="todayProtein">— <small>g</small></div><div class="stat-foot"><span>Target not set</span><span class="mini-tag">NUTRITION</span></div><div class="progress-track"><div class="progress-fill" id="proteinProgress"></div></div><div class="progress-caption" id="proteinCaption">Add a daily log to begin</div></article>
           <article class="stat-card"><div class="stat-top"><span>Latest study</span><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5c2.9-1.2 5.6-.8 8 1.1 2.4-1.9 5.1-2.3 8-1.1v13c-2.9-1.2-5.6-.8-8 1.1-2.4-1.9-5.1-2.3-8-1.1z"/><path d="M12 6.6v13"/></svg></span></div><div class="stat-value" id="todayStudy">— <small>hrs</small></div><div class="stat-foot"><span>Hours logged</span><span class="mini-tag">FOCUS</span></div><div class="progress-track"><div class="progress-fill" id="studyProgress"></div></div><div class="progress-caption" id="studyCaption">Add a daily log to begin</div></article>
         </div>
 
         <div class="content-grid">
-          <article class="panel chart-panel"><div class="panel-heading"><div><p class="eyebrow">BODY TREND</p><h2>Your weight journey</h2></div><span class="subtle-chip">Daily entries</span></div><div id="weightChart" class="chart-area"><div class="empty-state">Your weight chart will grow as you add morning measurements.</div></div><div class="chart-legend"><span><i class="legend-dot sage"></i> Weight</span><span class="muted">Goal: set privately</span></div></article>
+          <article class="panel chart-panel"><div class="panel-heading"><div><p class="eyebrow">BODY TREND</p><h2>Your weight journey</h2></div><span class="subtle-chip">Daily entries</span></div><div id="weightChart" class="chart-area"><div class="empty-state">Your weight chart will grow as you add morning measurements.</div></div><div class="chart-legend"><span><i class="legend-dot sage"></i> Weight</span><span class="muted">Goal not set</span></div></article>
           <article class="panel"><div class="panel-heading"><div><p class="eyebrow">TODAY'S RHYTHM</p><h2>Habit snapshot</h2></div><span class="date-chip" id="snapshotDate">Today</span></div><div class="habit-list" id="habitSnapshot"><div class="empty-state compact">Your daily habits will appear here after your first log.</div></div></article>
         </div>
         <div class="section-heading"><div><p class="eyebrow">YOUR SYSTEM</p><h2>Track what matters</h2></div><span class="muted">Six parts of one journey</span></div>
@@ -64,44 +66,53 @@
         </div>
       </section>
 
-      <section class="page-section hidden" id="body">
-        <div class="page-heading"><p class="eyebrow">BODY & NUTRITION</p><h1>Progress, not perfection.</h1><p class="muted">Track morning weight and daily nutrition without judging individual days.</p></div>
+      <section class="page-section hidden" id="body" aria-labelledby="bodyTitle">
+        <div class="page-heading"><p class="eyebrow">BODY & NUTRITION</p><h1 id="bodyTitle">Progress, not perfection.</h1><p class="muted">Track morning weight and daily nutrition without judging individual days.</p></div>
         <div class="stats-grid two">
-          <article class="stat-card"><div class="stat-top"><span>Current weight</span><span class="mini-tag">KG</span></div><div class="stat-value" id="bodyWeight">— <small>kg</small></div><div class="stat-foot"><span>Target: set privately</span><span id="remainingWeight">Set a private target</span></div></article>
-          <article class="stat-card"><div class="stat-top"><span>Nutrition targets</span><span class="mini-tag">DAILY</span></div><div class="target-pair"><div><b>Set</b><small>kcal target privately</small></div><div><b>Set</b><small>protein target privately</small></div></div><div class="stat-foot"><span>Set your targets in your private copy</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Current weight</span><span class="mini-tag">KG</span></div><div class="stat-value" id="bodyWeight">— <small>kg</small></div><div class="stat-foot"><span>Target not set</span><span id="remainingWeight">Set a target</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Nutrition targets</span><span class="mini-tag">DAILY</span></div><div class="target-pair"><div><b>Not set</b><small>kcal target</small></div><div><b>Not set</b><small>protein target</small></div></div><div class="stat-foot"><span>Add your targets to track progress</span></div></article>
         </div>
         <article class="panel"><div class="panel-heading"><div><p class="eyebrow">WEIGHT HISTORY</p><h2>Morning measurements</h2></div></div><div id="bodyWeightChart" class="chart-area"><div class="empty-state">No historical measurements yet. Add a measurement when ready.</div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Weight</th><th>Calories</th><th>Protein</th></tr></thead><tbody id="bodyTable"><tr><td colspan="4" class="empty-cell">Daily logs will appear here.</td></tr></tbody></table></div></article>
       </section>
 
-      <section class="page-section hidden" id="routines">
-        <div class="page-heading"><p class="eyebrow">PERSONAL CARE</p><h1>Care, consistently.</h1><p class="muted">These are routine reminders from your notes, not medical instructions.</p></div>
+      <section class="page-section hidden" id="routines" aria-labelledby="routinesTitle">
+        <div class="page-heading"><p class="eyebrow">PERSONAL CARE</p><h1 id="routinesTitle">Care, consistently.</h1><p class="muted">These are routine reminders from your notes, not medical instructions.</p></div>
         <div class="content-grid">
-          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">HAIRCARE</p><h2>Your hair routine</h2></div><span class="subtle-chip">Track daily</span></div><div class="routine-row"><span class="routine-symbol"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 19c-1.4-1.8-2-4-2-6.5a7 7 0 0 1 14 0c0 2.5-.6 4.7-2 6.5"/><path d="M9 10.5a3 3 0 0 1 6 0c0 2.2-1 4.1-3 5.5-2-1.4-3-3.3-3-5.5Z"/></svg></span><div><b>Hair treatment</b><small>Track your own routine privately</small></div></div><div class="routine-row"><span class="routine-symbol"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 13.5c1.7-2.1 3.3-3.2 5-3.2s3.3 1.1 5 3.2 2.7 3 4 3"/><path d="M4 18.5h16M8 7.5l1.5-2M16 7.5l-1.5-2"/></svg></span><div><b>Scalp care</b><small>Track your own routine privately</small></div></div><div class="routine-row"><span class="routine-symbol"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg></span><div><b>Hair supplement</b><small>Track your own routine privately</small></div></div></article>
-          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">SKINCARE</p><h2>Your skin routine</h2></div><span class="subtle-chip">Track daily / weekly</span></div><div class="routine-row"><span class="routine-symbol"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5c2.5 3.1 6.5 6.3 6.5 10.1a6.5 6.5 0 1 1-13 0C5.5 9.8 9.5 6.6 12 3.5Z"/><path d="M9.5 14.5a2.7 2.7 0 0 0 2.7 2.7"/></svg></span><div><b>Face wash</b><small>Daily</small></div></div><div class="routine-row"><span class="routine-symbol"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 7.5 12 4l7 3.5v6c0 3.5-2.8 6-7 7-4.2-1-7-3.5-7-7z"/><path d="M9 11h.01M15 11h.01M9.5 15c1.5 1 3.5 1 5 0"/></svg></span><div><b>Weekly skincare</b><small>Track your own routine privately</small></div></div><div class="routine-row"><span class="routine-symbol"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3.5 2.3 5.2 5.7.6-4.3 3.7 1.2 5.6-4.9-2.9-4.9 2.9 1.2-5.6L4 9.3l5.7-.6z"/></svg></span><div><b>Optional skincare tool</b><small>Follow appropriate product and professional safety guidance</small></div></div><div class="routine-row"><span class="routine-symbol"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 12c2.6-2.8 5.4-4.2 8.5-4.2s5.9 1.4 8.5 4.2c-2.6 2.8-5.4 4.2-8.5 4.2S6.1 14.8 3.5 12Z"/><path d="M3.5 12c2.8 0 5.2 1.5 8.5 4.2 3.3-2.7 5.7-4.2 8.5-4.2"/></svg></span><div><b>Lip care</b><small>Track your own routine privately</small></div></div></article>
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">HAIRCARE</p><h2>Your hair routine</h2></div><span class="subtle-chip">Track daily</span></div><div id="hairTracking" class="tracking-list" aria-live="polite"></div></article>
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">SKINCARE</p><h2>Your skin routine</h2></div><span class="subtle-chip">Track daily / weekly</span></div><div id="skinTracking" class="tracking-list" aria-live="polite"></div></article>
         </div>
         <div class="notice"><b>Care reminder:</b> Follow product instructions and appropriate professional guidance for any treatment or skincare tool. This dashboard is a habit tracker, not medical advice.</div>
       </section>
 
-      <section class="page-section hidden" id="study">
-        <div class="page-heading"><p class="eyebrow">STUDY FOCUS</p><h1>Show up for your goals.</h1><p class="muted">Record focused study hours and look at the weekly pattern.</p></div>
+      <section class="page-section hidden" id="study" aria-labelledby="studyTitle">
+        <div class="page-heading"><p class="eyebrow">STUDY FOCUS</p><h1 id="studyTitle">Show up for your goals.</h1><p class="muted">Record focused study hours and look at the weekly pattern.</p></div>
         <div class="stats-grid two"><article class="stat-card"><div class="stat-top"><span>Total hours logged</span><span class="mini-tag">ALL TIME</span></div><div class="stat-value" id="allStudy">0 <small>hrs</small></div><div class="stat-foot"><span>Across recorded days</span></div></article><article class="stat-card"><div class="stat-top"><span>Last 7 days</span><span class="mini-tag">WEEK</span></div><div class="stat-value" id="weekStudy">0 <small>hrs</small></div><div class="stat-foot"><span>Recorded study time</span></div></article></div>
         <article class="panel"><div class="panel-heading"><div><p class="eyebrow">STUDY HISTORY</p><h2>Recent study sessions</h2></div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Hours</th><th>Note</th></tr></thead><tbody id="studyTable"><tr><td colspan="3" class="empty-cell">Your study logs will appear here.</td></tr></tbody></table></div></article>
       </section>
 
-      <section class="page-section hidden" id="supplements">
-        <div class="page-heading"><p class="eyebrow">SUPPLEMENT TRACKER</p><h1>Keep your schedule visible.</h1><p class="muted">Track what you report taking. This page does not prescribe, adjust or validate doses.</p></div>
-        <div class="notice warning"><b>Privacy note:</b> Keep individual supplement names, doses and prescribed schedules in your private records rather than in this public source repository. Follow your clinician's instructions.</div>
-        <article class="panel"><div class="panel-heading"><div><p class="eyebrow">SCHEDULED SUPPLEMENT</p><h2>Private schedule tracker</h2></div><span class="subtle-chip">Details kept private</span></div><p class="muted">Your daily supplement check-ins and any prescribed timing are stored in your private Notion reports. This public website does not publish dose amounts or schedules.</p></article>
-        <div class="content-grid">
-          <article class="panel"><p class="eyebrow">OTHER SUPPLEMENTS</p><h2>Daily tracking</h2><div class="routine-row"><span class="routine-symbol">B</span><div><b>Daily supplement</b><small>Track completion in your private report</small></div></div><div class="routine-row"><span class="routine-symbol">Bi</span><div><b>Additional supplement</b><small>Track completion in your private report</small></div></div></article>
-          <article class="panel"><p class="eyebrow">TRACKING PRINCIPLE</p><h2>No dose guessing.</h2><p class="muted">The tracker can show your reported schedule and reminders. It cannot determine whether a supplement is needed, whether a dose is safe for you, or how to handle a missed dose.</p></article>
-        </div>
+      <section class="page-section hidden" id="supplements" aria-labelledby="supplementsTitle">
+        <div class="page-heading"><p class="eyebrow">SUPPLEMENT TRACKER</p><h1 id="supplementsTitle">Keep your schedule visible.</h1><p class="muted">Track what you report taking. This page does not prescribe, adjust or validate doses.</p></div>
+        <div id="supplementCards" class="supplement-grid" aria-live="polite"><div class="empty-state">Add your first daily log to see supplement tracking here.</div></div>
+        <article class="panel">
+          <div class="panel-heading"><div><p class="eyebrow">HISTORY</p><h2>Last 14 days</h2></div></div>
+          <div class="supplement-history">
+            <table>
+              <thead><tr><th>Date</th><th>Biotin</th><th>Vitamin B12</th><th>Vitamin D</th></tr></thead>
+              <tbody id="supplementHistoryBody"><tr><td colspan="4" class="empty-cell">Your supplement history will appear here after your first log.</td></tr></tbody>
+            </table>
+          </div>
+        </article>
+        <section class="panel" id="supplementSchedules" hidden aria-labelledby="supplementScheduleHeading">
+          <div class="panel-heading"><div><p class="eyebrow">SCHEDULE DETAILS</p><h2 id="supplementScheduleHeading">Your saved schedules</h2></div></div>
+          <div id="supplementScheduleCards" class="supplement-schedule-grid"></div>
+        </section>
+        <p class="supplement-footnote">Tracks what you log. Not medical advice.</p>
       </section>
 
-      <section class="page-section hidden" id="weekly">
-        <div class="page-heading"><p class="eyebrow">WEEKLY REFLECTION</p><h1>Notice the patterns.</h1><p class="muted">Your weekly summary can be viewed in your private Notion archive.</p></div>
+      <section class="page-section hidden" id="weekly" aria-labelledby="weeklyTitle">
+        <div class="page-heading"><p class="eyebrow">WEEKLY REFLECTION</p><h1 id="weeklyTitle">Notice the patterns.</h1><p class="muted">Review your weekly patterns and progress.</p></div>
         <article class="panel"><div class="panel-heading"><div><p class="eyebrow">WEEKLY HISTORY</p><h2>Weekly summaries</h2></div><span class="subtle-chip">Manual updates</span></div><div id="weeklyCards" class="weekly-grid"><div class="empty-state">No weekly reviews added yet. Ask your Glow Up Coach for a WEEKLY REPORT.</div></div></article>
-        <article class="panel update-help"><p class="eyebrow">HOW TO UPDATE</p><h2>Your Sunday workflow</h2><ol><li>Open your ChatGPT Glow Up Coach project.</li><li>Type <code>WEEKLY REPORT</code> and provide your seven daily reports.</li><li>Keep personal weekly measurements in your private Notion archive, not in this public repository.</li><li>Paste the new weekly object into <code>weeklyReports</code> in that file, then refresh this website.</li></ol><p class="muted small-text">Daily logs added through this website stay in this browser. Export your data regularly as a backup. Personal weekly reports should remain in your private Notion workspace.</p></article>
+        <article class="panel update-help"><p class="eyebrow">HOW TO UPDATE</p><h2>Your Sunday workflow</h2><ol><li>Open your ChatGPT Glow Up Coach project.</li><li>Type <code>WEEKLY REPORT</code> and provide your seven daily reports.</li><li>Paste the new weekly object into <code>weeklyReports</code> in that file, then refresh this website.</li></ol><p class="muted small-text">Daily logs added through this website stay in this browser. Export your data regularly as a backup. </p></article>
       </section>
 
       <footer class="footer">Made for steady progress <span>·</span> Your data stays in this browser unless you export it.</footer>
@@ -114,8 +125,8 @@
       <div class="form-grid">
         <label>Date<input type="date" id="logDate" required></label>
         <label>Morning weight (kg)<input type="number" id="logWeight" min="20" max="300" step="0.1" placeholder="Optional"></label>
-        <label>Calories (kcal)<input type="number" id="logCalories" min="0" max="10000" step="1" placeholder="Enter privately"></label>
-        <label>Protein (g)<input type="number" id="logProtein" min="0" max="500" step="1" placeholder="Enter privately"></label>
+        <label>Calories (kcal)<input type="number" id="logCalories" min="0" max="10000" step="1" placeholder="Enter value"></label>
+        <label>Protein (g)<input type="number" id="logProtein" min="0" max="500" step="1" placeholder="Enter value"></label>
         <label>Study hours<input type="number" id="logStudy" min="0" max="24" step="0.25" placeholder="e.g. 4.5"></label>
         <label>Sleep (hours)<input type="number" id="logSleep" min="0" max="24" step="0.25" placeholder="Optional"></label>
       </div>
@@ -137,6 +148,7 @@
       <div class="dialog-actions"><button type="button" class="secondary-btn" id="cancelLog">Cancel</button><button type="submit" class="primary-btn">Save daily log</button></div>
     </form>
   </dialog>
-  <div class="toast" id="toast" role="status"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>

@@ -66,7 +66,7 @@ export function initPresentationFX(){
     },{threshold:.08,rootMargin:"0px 0px -36px 0px"});
 
     function observeReveals(scope=document){
-      const selector=".stat-card,.panel,.module-card,.weekly-card";
+      const selector=".stat-card,.panel,.module-card,.weekly-card,.supplement-card";
       const nodes=[];
       if(scope.matches?.(selector))nodes.push(scope);
       scope.querySelectorAll?.(selector).forEach(node=>nodes.push(node));

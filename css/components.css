@@ -81,8 +81,7 @@
   .module-card strong { font-size:12px; font-weight:670; letter-spacing:-.015em; }
   .module-card span:not(.module-icon) { color:var(--color-muted); font-size:10px; }
   .module-card b { margin-top:7px; color:var(--color-accent-strong); font-size:10px; font-weight:650; }
-  .module-card:hover { border-color:var(--color-glass-highlight); box-shadow:var(--shadow-hover); }
-  .target-pair { display:flex; gap:25px; margin:20px 0 12px; }
+    .target-pair { display:flex; gap:25px; margin:20px 0 12px; }
   .target-pair div { display:grid; gap:3px; }
   .target-pair b { font-size:26px; letter-spacing:-.05em; }
   .target-pair small { color:var(--color-muted); font-size:10px; }

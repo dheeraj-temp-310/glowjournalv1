@@ -1,5 +1,6 @@
 @layer layout {
   .app-shell { position:relative; z-index:1; min-height:100vh; }
+  .hidden { display:none; }
   .sidebar {
     position:fixed;
     z-index:50;

@@ -3,6 +3,7 @@ import {createLogStore} from "./store.js";
 import {renderDashboard} from "./render.js";
 import {initNavigation} from "./nav.js";
 import {initPresentationFX} from "./fx.js";
+import {isVitaminDScheduledDate} from "./supplements.js";
 
 const $=id=>document.getElementById(id);
 const safeNum=value=>value===""||value==null?null:Number(value);
@@ -27,6 +28,18 @@ async function start(){
       dialog.close();
       dialog.classList.remove("is-closing");
     },400);
+  }
+
+  function updateVitaminDControl(){
+    const selectedDate=$("logDate").value;
+    const isDue=!!selectedDate&&isVitaminDScheduledDate(selectedDate);
+    const checkbox=$("sScheduled");
+    checkbox.disabled=!isDue;
+    $("scheduledVitaminDOption").classList.toggle("is-disabled",!isDue);
+    $("sScheduledHint").textContent=isDue
+      ?"Vitamin D is scheduled for this date. Check only if the dose was taken."
+      :"No Vitamin D dose is scheduled for this date. The checkbox is disabled.";
+    if(!isDue)checkbox.checked=false;
   }
 
   function openDialog(){
@@ -56,10 +69,14 @@ async function start(){
         const value=habits[key];
         $(id).checked=!!value;
       });
+      const savedVitaminD=habits.scheduledSupplement??habits.vitaminD;
+      $("sScheduled").checked=savedVitaminD===true||savedVitaminD==="completed";
     }
+    updateVitaminDControl();
     dialog.showModal();
   }
 
+  $("logDate").addEventListener("change",updateVitaminDControl);
   $("addLogBtn").addEventListener("click",openDialog);
   $("cancelLog").addEventListener("click",closeDialogSmooth);
   dialog.querySelector(".close-btn").addEventListener("click",event=>{
@@ -93,7 +110,7 @@ async function start(){
         skinTool:$("hSkinTool").checked,
         lipCare:$("hLipCare").checked,
         supplementA:$("sSupplementA").checked,
-        scheduledSupplement:$("sScheduled").checked
+        scheduledSupplement:isVitaminDScheduledDate(date)?$("sScheduled").checked:null
       }
     };
     store.upsert(record);

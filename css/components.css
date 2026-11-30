@@ -61,6 +61,7 @@
   }
   .stat-icon { width:30px; height:30px; border-radius:11px; }
   .stat-icon svg { width:16px; height:16px; }
+  .fire-glyph path { fill:url(#fire-gradient); stroke:none; }
   .module-icon svg { width:18px; height:18px; }
   .stat-value { margin:15px 0 13px; font-size:34px; font-weight:690; line-height:1.2; letter-spacing:-.06em; font-variant-numeric:tabular-nums; }
   .stat-value small { color:var(--color-muted); font-size:12px; font-weight:550; letter-spacing:0; }

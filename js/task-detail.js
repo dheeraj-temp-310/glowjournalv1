@@ -130,7 +130,7 @@ function renderMetricSevenDayVisual(taskId,logs){
     const barStyle=day.value===null
       ?"display:block;width:26px;height:5px;border:1px dashed var(--color-not-reported);border-radius:6px;background:transparent;"
       :"display:block;width:26px;height:"+height+"px;border-radius:7px 7px 4px 4px;background:linear-gradient(180deg,var(--color-progress-end),var(--color-progress-start));box-shadow:0 2px 8px rgba(0,0,0,.14);";
-    return '<div class="metric-week-day" style="display:grid;grid-template-rows:24px 82px auto auto;justify-items:center;align-items:end;gap:7px;min-width:0;padding:10px 5px;border:1px solid var(--color-line);border-radius:12px;background:var(--color-glass-soft);text-align:center;">'+
+    return '<div class="metric-week-day" style="display:grid;grid-template-rows:24px 82px auto auto;justify-items:center;align-items:end;gap:7px;flex:1 0 76px;min-width:76px;padding:10px 5px;border:1px solid var(--color-line);border-radius:12px;background:var(--color-glass-soft);text-align:center;">'+
       '<div class="metric-week-value" style="align-self:center;color:var(--color-text);font-size:10px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;">'+(day.value===null?"—":escapeHTML(formatMetric(day.value,task)))+'</div>'+
       '<div class="metric-week-bar-wrap" style="display:flex;width:100%;height:82px;align-items:flex-end;justify-content:center;"><span class="metric-week-bar'+(day.value===null?" is-empty":"")+'" style="'+barStyle+'"></span></div>'+
       '<strong style="display:block;color:var(--color-text);font-size:11px;line-height:1.2;">'+dayName+'</strong>'+
@@ -141,7 +141,7 @@ function renderMetricSevenDayVisual(taskId,logs){
   $("taskDetailWeekVisual").innerHTML=
     '<div class="task-week-summary">7-day average · '+(average===null?"—":escapeHTML(formatMetric(average,task)))+' · '+known.length+' logged '+(known.length===1?"day":"days")+'</div>'+
     '<div class="metric-week-scroll" style="width:100%;max-width:100%;overflow-x:auto;padding:2px 0 6px;">'+
-      '<div class="metric-week-grid" style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:stretch;width:100%;min-width:620px;">'+bars+'</div>'+
+      '<div class="metric-week-grid" style="display:flex;flex-flow:row nowrap;gap:8px;align-items:stretch;width:100%;min-width:620px;">'+bars+'</div>'+
     '</div>'+
     '<div class="task-week-legend"><span><i class="task-legend-dot is-complete"></i> Logged value</span><span><i class="task-legend-dot is-neutral"></i> No entry</span></div>';
 }

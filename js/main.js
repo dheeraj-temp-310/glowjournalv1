@@ -1,0 +1,131 @@
+import {loadData,todayISO} from "./data.js";
+import {createLogStore} from "./store.js";
+import {renderDashboard} from "./render.js";
+import {initNavigation} from "./nav.js";
+import {initPresentationFX} from "./fx.js";
+
+const $=id=>document.getElementById(id);
+const safeNum=value=>value===""||value==null?null:Number(value);
+const toast=message=>{
+  const element=$("toast");
+  element.textContent=message;
+  element.classList.add("show");
+  window.setTimeout(()=>element.classList.remove("show"),2400);
+};
+
+async function start(){
+  const {data,dataLoadError}=await loadData();
+  const store=createLogStore(data);
+  const allLogs=()=>store.allLogs();
+  const render=()=>renderDashboard(data,allLogs());
+  const dialog=$("logDialog");
+
+  function closeDialogSmooth(){
+    if(!dialog.open||dialog.classList.contains("is-closing"))return;
+    dialog.classList.add("is-closing");
+    window.setTimeout(()=>{
+      dialog.close();
+      dialog.classList.remove("is-closing");
+    },190);
+  }
+
+  function openDialog(){
+    $("dailyForm").reset();
+    $("logDate").value=todayISO();
+    const old=allLogs().find(entry=>entry.date===todayISO());
+    if(old){
+      $("logWeight").value=old.weightKg??"";
+      $("logCalories").value=old.caloriesKcal??"";
+      $("logProtein").value=old.proteinG??"";
+      $("logStudy").value=old.studyHours??"";
+      $("logSleep").value=old.sleepHours??"";
+      $("logNotes").value=old.notes||"";
+      const habits=old.habits||{};
+      Object.entries({
+        faceWash:"hFaceWash",
+        hairTreatment:"hHairTreatment",
+        scalpCare:"hScalpCare",
+        hairSupplement:"hHairSupplement",
+        weeklyMask:"hWeeklyMask",
+        exfoliation:"hExfoliation",
+        skinTool:"hSkinTool",
+        lipCare:"hLipCare",
+        supplementA:"sSupplementA",
+        scheduledSupplement:"sScheduled"
+      }).forEach(([key,id])=>{
+        const value=habits[key];
+        $(id).checked=value===true||value==="completed";
+      });
+    }
+    dialog.showModal();
+  }
+
+  $("addLogBtn").addEventListener("click",openDialog);
+  $("cancelLog").addEventListener("click",closeDialogSmooth);
+  dialog.querySelector(".close-btn").addEventListener("click",event=>{
+    event.preventDefault();
+    closeDialogSmooth();
+  });
+  dialog.addEventListener("cancel",event=>{
+    event.preventDefault();
+    closeDialogSmooth();
+  });
+
+  $("dailyForm").addEventListener("submit",event=>{
+    event.preventDefault();
+    const date=$("logDate").value;
+    if(!date)return;
+    const record={
+      date,
+      weightKg:safeNum($("logWeight").value),
+      caloriesKcal:safeNum($("logCalories").value),
+      proteinG:safeNum($("logProtein").value),
+      studyHours:safeNum($("logStudy").value),
+      sleepHours:safeNum($("logSleep").value),
+      notes:$("logNotes").value.trim(),
+      habits:{
+        faceWash:$("hFaceWash").checked,
+        hairTreatment:$("hHairTreatment").checked,
+        scalpCare:$("hScalpCare").checked,
+        hairSupplement:$("hHairSupplement").checked,
+        weeklyMask:$("hWeeklyMask").checked,
+        exfoliation:$("hExfoliation").checked,
+        skinTool:$("hSkinTool").checked,
+        lipCare:$("hLipCare").checked,
+        supplementA:$("sSupplementA").checked,
+        scheduledSupplement:$("sScheduled").checked
+      }
+    };
+    store.upsert(record);
+    closeDialogSmooth();
+    render();
+    toast("Daily log saved on this device.");
+  });
+
+  $("exportBtn").addEventListener("click",store.exportBackup);
+  $("importInput").addEventListener("change",async event=>{
+    const file=event.target.files?.[0];
+    if(!file)return;
+    const result=await store.importBackup(file);
+    if(result.ok){
+      render();
+      toast("Backup imported.");
+    }else{
+      toast("Could not import that JSON file.");
+    }
+    event.target.value="";
+  });
+
+  $("todayLabel").textContent=new Date().toLocaleDateString("en-IN",{
+    weekday:"long",day:"numeric",month:"long",timeZone:"Asia/Kolkata"
+  }).toUpperCase();
+
+  initNavigation();
+  render();
+  initPresentationFX();
+
+  if(dataLoadError)toast("Progress JSON could not be loaded. Check data/progress.json and refresh.");
+  else toast("Progress data loaded from GitHub.");
+}
+
+start();

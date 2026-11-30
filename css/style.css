@@ -440,3 +440,11 @@ tbody tr:hover{background:rgba(98,129,104,.075);border-radius:10px}
 }
 .nav::after{height:var(--nav-pill-height,44px);opacity:var(--nav-pill-opacity,1)}
 @media(prefers-reduced-motion:reduce){.cursor-ambient-light{display:none!important}}
+
+
+/* Spring press/release on the primary interactive surfaces */
+.nav-link,.stat-card,.panel,.module-card,.weekly-card,.primary-btn,.secondary-btn{
+  transition-timing-function:var(--ease-spring);
+}
+.nav-link:active,.stat-card:active,.module-card:active,.panel:active,.weekly-card:active,
+.primary-btn:active,.secondary-btn:active{transform:scale(.98)}

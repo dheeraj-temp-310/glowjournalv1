@@ -122,10 +122,31 @@
   .habit-list { display:grid; }
   .habit-item { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:11px 0; border-bottom:1px solid var(--color-line); font-size:11px; }
   .habit-item:last-child { border-bottom:0; }
-  .status,.status-pill { display:inline-flex; min-height:25px; align-items:center; justify-content:center; gap:5px; padding:5px 9px; border-radius:var(--radius-pill); background:var(--color-accent-soft); color:var(--color-success); font-size:9px; white-space:nowrap; }
-  .status.off,.status-pill--not-taken { background:var(--color-not-taken-bg); color:var(--color-not-taken); }
-  .status-pill--not-reported { background:var(--color-not-reported-bg); color:var(--color-not-reported); }
-  .status-pill--partial { background:var(--color-partial-bg); color:var(--color-warning); }
+  .status,.status-pill {
+    display:inline-flex; min-height:25px; align-items:center; justify-content:center; gap:5px;
+    padding:5px 10px; border:1px solid transparent; border-radius:var(--radius-pill);
+    background:var(--color-status-neutral-bg); color:var(--color-status-neutral-fg);
+    font-size:9px; font-weight:700; letter-spacing:.01em; white-space:nowrap;
+  }
+  .status-pill--taken {
+    border-color:rgba(255,255,255,.12);
+    background:var(--color-status-complete-bg); color:var(--color-status-complete-fg);
+  }
+  .status-pill--not-taken,.status.off {
+    border-color:rgba(255,255,255,.12);
+    background:var(--color-status-missed-bg); color:var(--color-status-missed-fg);
+  }
+  .status-pill--partial {
+    border-color:rgba(255,255,255,.12);
+    background:var(--color-status-partial-bg); color:var(--color-status-partial-fg);
+  }
+  .status-pill--not-reported {
+    background:var(--color-status-neutral-bg); color:var(--color-status-neutral-fg);
+  }
+  .status-pill--not-due {
+    border:1px dashed var(--color-status-neutral-bg);
+    background:transparent; color:var(--color-muted);
+  }
 
   .tracking-list { display:grid; gap:16px; }
   .tracking-row { display:grid; gap:10px; padding:14px 0; border-bottom:1px solid var(--color-line); }
@@ -135,27 +156,36 @@
   .tracking-row__history { display:flex; align-items:center; justify-content:space-between; gap:12px; color:var(--color-subtle); font-size:9px; }
   .dot-strip { display:flex; align-items:center; gap:7px; }
   .tracking-dot {
-    display:grid; width:20px; height:20px; flex:0 0 20px; place-items:center;
-    border:1px solid var(--color-not-reported); border-radius:7px;
-    background:var(--color-not-reported-bg); color:var(--color-not-reported);
-    font-size:10px; font-weight:800; line-height:1;
+    display:grid; width:22px; height:22px; flex:0 0 22px; place-items:center;
+    border:1px solid transparent; border-radius:7px;
+    background:var(--color-status-neutral-bg); color:var(--color-status-neutral-fg);
+    font-size:12px; font-weight:850; line-height:1;
+    box-shadow:0 1px 2px rgba(0,0,0,.12);
   }
   .tracking-dot::after { content:"·"; }
   .tracking-dot.is-complete {
-    border-color:var(--dot-tint,var(--color-taken));
-    background:color-mix(in srgb,var(--dot-tint,var(--color-taken)) 18%,transparent);
-    color:var(--dot-tint,var(--color-taken));
+    border-color:var(--color-status-complete-bg);
+    background:var(--color-status-complete-bg); color:var(--color-status-complete-fg);
   }
-  .tracking-dot.is-complete::after { content:"✓"; }
+  .tracking-dot.is-complete::after { content:"✓"; font-size:13px; }
   .tracking-dot.is-missed {
-    border-color:var(--color-not-taken);
-    background:var(--color-not-taken-bg); color:var(--color-not-taken);
+    border-color:var(--color-status-missed-bg);
+    background:var(--color-status-missed-bg); color:var(--color-status-missed-fg);
   }
-  .tracking-dot.is-missed::after { content:"×"; }
-  .tracking-dot.is-unreported { opacity:.9; }
-  .tracking-dot.is-not-due { border-style:dashed; background:transparent; color:var(--color-muted); }
+  .tracking-dot.is-missed::after { content:"×"; font-size:14px; }
+  .tracking-dot.is-partial {
+    border-color:var(--color-status-partial-bg);
+    background:var(--color-status-partial-bg); color:var(--color-status-partial-fg);
+  }
+  .tracking-dot.is-partial::after { content:"½"; font-size:11px; }
+  .tracking-dot.is-unreported { opacity:.92; }
+  .tracking-dot.is-not-due {
+    border:1px dashed var(--color-not-reported); background:transparent; color:var(--color-muted);
+    box-shadow:none;
+  }
   .tracking-dot.is-not-due::after { content:"–"; }
   .tracking-dot.is-today { outline:2px solid var(--color-accent-strong); outline-offset:2px; }
+
   .supplement-card {
     display:grid; min-width:0; gap:16px; padding:var(--space-2);
     border:1px solid var(--color-glass-border); border-radius:20px;
@@ -181,18 +211,21 @@
   .supplement-history th:first-child,.supplement-history td:first-child { text-align:left; }
   .supplement-history tbody tr:last-child td { border-bottom:0; }
   .supplement-mark {
-    display:inline-grid; width:24px; height:24px; place-items:center;
+    display:inline-grid; width:26px; height:26px; place-items:center;
     border:1px solid transparent; border-radius:8px;
-    background:var(--color-not-reported-bg); color:var(--color-not-reported);
-    font-size:12px; font-weight:750;
+    background:var(--color-status-neutral-bg); color:var(--color-status-neutral-fg);
+    font-size:13px; font-weight:800;
   }
   .supplement-mark.is-taken {
-    border-color:rgba(169,211,176,.28);
-    background:var(--color-accent-soft); color:var(--color-taken);
+    border-color:var(--color-status-complete-bg);
+    background:var(--color-status-complete-bg); color:var(--color-status-complete-fg);
   }
   .supplement-mark.is-not-taken {
-    border-color:rgba(227,148,116,.26);
-    background:var(--color-not-taken-bg); color:var(--color-not-taken);
+    border-color:var(--color-status-missed-bg);
+    background:var(--color-status-missed-bg); color:var(--color-status-missed-fg);
+  }
+  .supplement-mark.is-not-reported {
+    background:var(--color-status-neutral-bg); color:var(--color-status-neutral-fg);
   }
   .supplement-schedule-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
   .supplement-schedule-card { display:grid; gap:8px; padding:16px; border:1px solid var(--color-glass-border); border-radius:var(--radius-md); background:var(--color-glass-soft); }

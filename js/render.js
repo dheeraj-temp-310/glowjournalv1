@@ -31,6 +31,7 @@ function snapshotLabel(status){
 function renderWeightChart(targetId,rows){
   const element=$(targetId);
   const points=rows.filter(row=>row.weightKg!=null).slice(-12);
+  element.classList.remove("chart-area--single");
   if(!points.length){
     element.innerHTML='<div class="empty-state">Your weight chart will grow as you add morning measurements.</div>';
     return;
@@ -45,7 +46,6 @@ function renderWeightChart(targetId,rows){
       '</div>';
     return;
   }
-  element.classList.remove("chart-area--single");
   const values=points.map(point=>Number(point.weightKg));
   const min=Math.min(...values)-1;
   const max=Math.max(...values)+1;

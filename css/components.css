@@ -412,4 +412,83 @@
     .vitamin-d-date-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
     .vitamin-d-schedule-top { align-items:flex-start; flex-direction:column; }
   }
+ 
+  .task-detail-back-row { display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:24px; }
+  .task-detail-kicker { color:var(--color-subtle); font-size:10px; font-weight:760; letter-spacing:1.2px; }
+  .task-detail-heading { margin:0 0 24px; }
+  .task-detail-heading h1 { margin:0; font-size:var(--type-display); line-height:1.06; letter-spacing:-.06em; }
+  .task-detail-heading p:last-child { margin-top:5px; }
+  .task-detail-summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-bottom:20px; }
+  .task-summary-card {
+    display:grid; gap:8px; min-width:0; padding:16px 18px;
+    border:1px solid var(--color-glass-border); border-radius:16px;
+    background:var(--color-glass); box-shadow:var(--shadow-glass);
+  }
+  .task-summary-card span { color:var(--color-muted); font-size:10px; }
+  .task-summary-card strong { color:var(--color-text); font-size:17px; font-weight:700; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+  .task-detail-grid { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); gap:18px; margin-bottom:20px; align-items:start; }
+  .task-week-visual { display:grid; gap:16px; }
+  .task-week-summary { color:var(--color-muted); font-size:10px; line-height:1.7; }
+  .task-week-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:8px; }
+  .task-week-day {
+    display:grid; justify-items:center; align-content:start; gap:8px; min-width:0;
+    padding:12px 5px; border:1px solid var(--color-line); border-radius:12px;
+    background:var(--color-glass-soft); text-align:center;
+  }
+  .task-day-bar {
+    display:grid; width:100%; max-width:34px; height:var(--bar-height,20px); min-height:16px;
+    place-items:center; border-radius:8px; color:#fff; font-size:12px; font-weight:850;
+    box-shadow:0 2px 7px rgba(0,0,0,.12);
+  }
+  .task-day-bar--taken,.task-day-bar--complete { background:var(--color-status-complete-bg); }
+  .task-day-bar--not-taken,.task-day-bar--missed { background:var(--color-status-missed-bg); }
+  .task-day-bar--partial { background:var(--color-status-partial-bg); }
+  .task-day-bar--not-due,.task-day-bar--not-reported { border:1px dashed var(--color-not-reported); background:var(--color-not-reported-bg); color:var(--color-not-reported); box-shadow:none; }
+  .task-day-bar--due { background:var(--color-status-partial-bg); }
+  .task-week-day > strong { color:var(--color-text); font-size:10px; }
+  .task-week-day time { color:var(--color-muted); font-size:9px; white-space:nowrap; }
+  .task-day-label { min-height:24px; color:var(--color-subtle); font-size:8px; line-height:1.4; }
+  .task-week-legend { display:flex; flex-wrap:wrap; gap:8px 14px; color:var(--color-muted); font-size:9px; }
+  .task-week-legend span { display:inline-flex; align-items:center; gap:5px; }
+  .task-legend-dot { display:inline-block; width:8px; height:8px; border-radius:3px; }
+  .task-legend-dot.is-complete { background:var(--color-status-complete-bg); }
+  .task-legend-dot.is-missed { background:var(--color-status-missed-bg); }
+  .task-legend-dot.is-partial { background:var(--color-status-partial-bg); }
+  .task-legend-dot.is-neutral { background:var(--color-status-neutral-bg); }
+  .task-detail-schedule { display:grid; gap:12px; }
+  .task-schedule-counts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
+  .task-schedule-counts > div { display:grid; gap:4px; padding:10px; border:1px solid var(--color-line); border-radius:10px; background:var(--color-glass-soft); }
+  .task-schedule-counts strong { color:var(--color-accent-strong); font-size:18px; }
+  .task-schedule-counts span { color:var(--color-muted); font-size:8px; line-height:1.4; }
+  .task-schedule-phases { display:grid; gap:9px; }
+  .task-schedule-phase { display:grid; gap:7px; padding:12px; border:1px solid var(--color-line); border-radius:11px; background:var(--color-glass-soft); }
+  .task-schedule-phase > span { color:var(--color-accent-strong); font-size:9px; font-weight:800; letter-spacing:.7px; text-transform:uppercase; }
+  .task-schedule-phase > strong { color:var(--color-text); font-size:11px; }
+  .task-schedule-dates { display:flex; flex-wrap:wrap; gap:5px; }
+  .task-schedule-dates time,.task-schedule-more { padding:5px 7px; border:1px solid var(--color-line); border-radius:7px; background:var(--color-glass); color:var(--color-muted); font-size:9px; }
+  .task-schedule-all { padding-top:10px; border-top:1px solid var(--color-line); }
+  .task-schedule-all summary { color:var(--color-accent-strong); font-size:10px; font-weight:700; cursor:pointer; }
+  .task-schedule-all ol { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; max-height:260px; overflow:auto; margin:10px 0 0; padding:0; list-style:none; }
+  .task-schedule-all li { display:flex; align-items:center; gap:7px; padding:6px; border:1px solid var(--color-line); border-radius:7px; background:var(--color-glass); }
+  .task-schedule-all li > span { display:grid; width:19px; height:19px; place-items:center; border-radius:6px; background:var(--color-accent-soft); color:var(--color-accent-strong); font-size:8px; font-weight:800; }
+  .task-schedule-all li time { flex:1; color:var(--color-text); font-size:9px; white-space:nowrap; }
+  .task-schedule-all li em { color:var(--color-subtle); font-size:8px; font-style:normal; }
+  .task-schedule-empty { display:grid; justify-items:start; gap:8px; padding:16px; border:1px dashed var(--color-line); border-radius:12px; background:var(--color-glass-soft); }
+  .task-schedule-empty-mark { display:grid; width:30px; height:30px; place-items:center; border-radius:9px; background:var(--color-accent-soft); color:var(--color-accent-strong); }
+  .task-schedule-empty strong { color:var(--color-text); font-size:12px; }
+  .task-schedule-empty p { color:var(--color-muted); font-size:10px; line-height:1.6; }
+  .task-detail-history { margin-top:0; }
+  .task-detail-history .table-wrap { margin-top:0; }
+  @media(max-width:960px) {
+    .task-detail-grid { grid-template-columns:1fr; }
+  }
+  @media(max-width:760px) {
+    .task-detail-back-row { align-items:flex-start; }
+    .task-detail-summary { grid-template-columns:1fr; }
+    .task-week-grid { gap:5px; }
+    .task-week-day { padding:9px 2px; gap:6px; }
+    .task-week-day time { font-size:8px; }
+    .task-day-label { font-size:7px; }
+    .task-week-legend { gap:7px 10px; }
+  }
 }

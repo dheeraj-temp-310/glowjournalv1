@@ -96,7 +96,6 @@
     --type-display:clamp(2.5rem,5vw,4rem);
 
     --shadow-glass:0 1px 2px rgba(32,48,36,.04),0 8px 24px rgba(32,48,36,.06),0 24px 60px rgba(32,48,36,.05);
-    --shadow-hover:0 2px 5px rgba(32,48,36,.05),0 14px 32px rgba(32,48,36,.10),0 28px 65px rgba(32,48,36,.08);
     --shadow-dialog:0 24px 90px rgba(31,48,35,.20);
     --blur-glass:24px;
 
@@ -171,7 +170,6 @@
       --color-cursor-glow:rgba(165,193,168,.065);
       --color-cursor-border:rgba(165,193,168,.10);
       --shadow-glass:0 1px 2px rgba(0,0,0,.12),0 8px 24px rgba(0,0,0,.16),0 24px 60px rgba(0,0,0,.20);
-      --shadow-hover:0 3px 7px rgba(0,0,0,.16),0 14px 32px rgba(0,0,0,.25),0 28px 65px rgba(0,0,0,.28);
       --shadow-dialog:0 24px 90px rgba(0,0,0,.46);
     }
   }

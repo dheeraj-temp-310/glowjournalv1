@@ -1,0 +1,246 @@
+import {escapeHTML,formatDate,getHabitStatus,shiftDate,todayISO} from "./data.js";
+import {getVitaminDSchedule,isVitaminDScheduledDate} from "./supplements.js";
+
+const TASKS={
+  faceWash:{name:"Face wash",category:"Skincare",description:"Your face-wash check-ins and recorded history."},
+  minoxidil:{name:"Minoxidil",category:"Haircare",description:"Your minoxidil check-ins and recorded history."},
+  scalpMassage:{name:"Scalp massage",category:"Haircare",description:"Your scalp-massage check-ins and recorded history."},
+  biotin:{name:"Biotin",category:"Supplement",description:"Your biotin check-ins and recorded history."},
+  charcoalMask:{name:"Charcoal mask",category:"Skincare",description:"Your charcoal-mask check-ins and recorded history."},
+  faceScrub:{name:"Face scrub",category:"Skincare",description:"Your face-scrub check-ins and recorded history."},
+  dermaRoller:{name:"Derma roller",category:"Skincare",description:"Your derma-roller check-ins and recorded history."},
+  lipCare:{name:"Lip care",category:"Skincare",description:"Your lip-care check-ins and recorded history."},
+  vitaminB12:{name:"Vitamin B12",category:"Supplement",description:"Your Vitamin B12 check-ins and recorded history."},
+  vitaminD:{name:"Vitamin D",category:"Scheduled supplement",description:"Your staged Vitamin D schedule, planned dates and recorded doses."}
+};
+
+const $=id=>document.getElementById(id);
+const sections=Array.from(document.querySelectorAll(".page-section"));
+let parentSectionId="overview";
+let currentTaskId=null;
+
+function statusDetails(status){
+  return ({
+    completed:{label:"Completed",className:"taken",mark:"✓",height:44},
+    not_completed:{label:"Not completed",className:"not-taken",mark:"×",height:44},
+    partial:{label:"Partial",className:"partial",mark:"½",height:30},
+    not_due:{label:"Not due",className:"not-due",mark:"–",height:16},
+    not_reported:{label:"Not reported",className:"not-reported",mark:"·",height:16},
+    due:{label:"Due today",className:"due",mark:"!",height:24}
+  })[status]||{label:"Not reported",className:"not-reported",mark:"·",height:16};
+}
+
+function getTaskStatus(taskId,date,byDate){
+  if(taskId==="vitaminD"&&!isVitaminDScheduledDate(date))return "not_due";
+  const status=getHabitStatus(byDate.get(date),taskId);
+  if(taskId==="vitaminD"&&date===todayISO()&&status==="not_reported")return "due";
+  return status;
+}
+
+function latestCompleted(taskId,logs){
+  const completed=logs.filter(log=>
+    getHabitStatus(log,taskId)==="completed"&&
+    (taskId!=="vitaminD"||isVitaminDScheduledDate(log.date))
+  );
+  return completed.length?completed[completed.length-1].date:null;
+}
+
+function getNextDose(logs){
+  const today=todayISO();
+  const schedule=getVitaminDSchedule();
+  const todayLog=logs.find(log=>log.date===today);
+  const doneToday=isVitaminDScheduledDate(today)&&getHabitStatus(todayLog,"vitaminD")==="completed";
+  return schedule.allDates.find(date=>doneToday?date>today:date>=today)||null;
+}
+
+function renderSummary(taskId,logs){
+  const completed=latestCompleted(taskId,logs);
+  const taskLogs=logs.filter(log=>{
+    const status=getHabitStatus(log,taskId);
+    return status==="completed"||status==="not_completed"||status==="partial";
+  });
+  const next=taskId==="vitaminD"?getNextDose(logs):null;
+  const cells=[
+    ["Last completed",completed?formatDate(completed):"—"],
+    ["Recorded days",String(taskLogs.length)],
+    [taskId==="vitaminD"?"Next scheduled dose":"Future schedule",taskId==="vitaminD"?(next?formatDate(next):"Schedule complete"):"Not configured"]
+  ];
+  $("taskDetailSummary").innerHTML=cells.map(([label,value])=>
+    '<article class="task-summary-card"><span>'+label+'</span><strong>'+escapeHTML(value)+'</strong></article>'
+  ).join("");
+}
+
+function renderSevenDayVisual(taskId,logs){
+  const today=todayISO();
+  const byDate=new Map(logs.map(log=>[log.date,log]));
+  let completed=0,missed=0,partial=0,notDue=0,notReported=0;
+  const days=Array.from({length:7},(_,index)=>{
+    const date=shiftDate(today,index-6);
+    const status=getTaskStatus(taskId,date,byDate);
+    const info=statusDetails(status);
+    if(status==="completed")completed++;
+    else if(status==="not_completed")missed++;
+    else if(status==="partial")partial++;
+    else if(status==="not_due")notDue++;
+    else notReported++;
+    const dateObject=new Date(date+"T12:00:00");
+    const day=dateObject.toLocaleDateString("en-IN",{weekday:"short"});
+    const dateLabel=dateObject.toLocaleDateString("en-IN",{day:"numeric",month:"short"});
+    return '<div class="task-week-day">'+
+      '<span class="task-day-bar task-day-bar--'+info.className+'" style="--bar-height:'+info.height+'px" title="'+escapeHTML(formatDate(date)+": "+info.label)+'">'+info.mark+'</span>'+
+      '<strong>'+day+'</strong><time datetime="'+date+'">'+dateLabel+'</time>'+
+      '<span class="task-day-label">'+info.label+'</span>'+
+    '</div>';
+  }).join("");
+  const summary=[completed+" completed",missed+" missed",partial+" partial"];
+  if(taskId==="vitaminD")summary.push(notDue+" not due");
+  else summary.push(notReported+" not reported");
+  $("taskDetailSevenDayCount").textContent=completed+" / 7 completed";
+  $("taskDetailWeekVisual").innerHTML=
+    '<div class="task-week-summary">'+summary.join(" · ")+'</div>'+
+    '<div class="task-week-grid">'+days+'</div>'+
+    '<div class="task-week-legend">'+
+      '<span><i class="task-legend-dot is-complete"></i> Completed</span>'+
+      '<span><i class="task-legend-dot is-missed"></i> Missed</span>'+
+      '<span><i class="task-legend-dot is-partial"></i> Partial</span>'+
+      '<span><i class="task-legend-dot is-neutral"></i> Not reported / not due</span>'+
+    '</div>';
+}
+
+function renderVitaminDSchedule(){
+  const schedule=getVitaminDSchedule();
+  const today=todayISO();
+  const past=schedule.allDates.filter(date=>date<today);
+  const future=schedule.allDates.filter(date=>date>=today);
+  const phases=[
+    {name:"Weekly phase",rule:"Every 7 days · 4 dates",dates:schedule.weekly},
+    {name:"Fortnightly phase",rule:"Every 14 days · 4 dates",dates:schedule.fortnightly},
+    {name:"Four-week phase",rule:"Every 28 days · 100 dates",dates:schedule.fourWeekly}
+  ];
+  const phaseMarkup=phases.map(phase=>
+    '<section class="task-schedule-phase"><span>'+phase.name+'</span><strong>'+phase.rule+'</strong><div class="task-schedule-dates">'+
+    phase.dates.slice(0,phase.dates.length>12?4:phase.dates.length).map(date=>'<time datetime="'+date+'">'+formatDate(date)+'</time>').join("")+
+    (phase.dates.length>12?'<span class="task-schedule-more">+'+(phase.dates.length-4)+' more</span>':"")+
+    '</div></section>'
+  ).join("");
+  const allDates=schedule.allDates.map((date,index)=>{
+    const state=date<today?"Past":date===today?"Today":"Upcoming";
+    return '<li><span>'+(index+1)+'</span><time datetime="'+date+'">'+formatDate(date)+'</time><em>'+state+'</em></li>';
+  }).join("");
+  return '<div class="task-schedule-counts">'+
+    '<div><strong>'+past.length+'</strong><span>Past planned dates</span></div>'+
+    '<div><strong>'+future.length+'</strong><span>Upcoming dates</span></div>'+
+    '<div><strong>'+schedule.allDates.length+'</strong><span>Total planned dates</span></div>'+
+    '</div>'+
+    '<div class="task-schedule-phases">'+phaseMarkup+'</div>'+
+    '<details class="task-schedule-all"><summary>View full Vitamin D schedule</summary><ol>'+allDates+'</ol></details>';
+}
+
+function renderGenericSchedule(){
+  return '<div class="task-schedule-empty">'+
+    '<span class="task-schedule-empty-mark">↗</span>'+
+    '<strong>No future schedule saved</strong>'+
+    '<p>This tracker shows every date recorded in your daily logs. No recurring future dates have been configured for this task.</p>'+
+    '</div>';
+}
+
+function renderSchedule(taskId){
+  $("taskDetailSchedule").innerHTML=taskId==="vitaminD"?renderVitaminDSchedule():renderGenericSchedule();
+}
+
+function renderHistory(taskId,logs){
+  const today=todayISO();
+  const byDate=new Map(logs.map(log=>[log.date,log]));
+  const dates=new Set(logs.map(log=>log.date).filter(date=>date<=today));
+  if(taskId==="vitaminD"){
+    getVitaminDSchedule().allDates.filter(date=>date<=today).forEach(date=>dates.add(date));
+  }
+  const ordered=Array.from(dates).sort((a,b)=>b.localeCompare(a));
+  $("taskDetailHistoryCount").textContent=ordered.length+" dates";
+  if(!ordered.length){
+    $("taskDetailHistoryBody").innerHTML='<tr><td colspan="3" class="empty-cell">No history recorded yet.</td></tr>';
+    return;
+  }
+  $("taskDetailHistoryBody").innerHTML=ordered.map(date=>{
+    const status=getTaskStatus(taskId,date,byDate);
+    const info=statusDetails(status);
+    const label=status==="not_reported"&&taskId==="vitaminD"&&isVitaminDScheduledDate(date)?"Not recorded":info.label;
+    return '<tr><td>'+formatDate(date)+'</td><td>'+new Date(date+"T12:00:00").toLocaleDateString("en-IN",{weekday:"short"})+'</td>'+
+      '<td><span class="status status-pill status-pill--'+info.className+'">'+label+'</span></td></tr>';
+  }).join("");
+}
+
+function renderTask(taskId,logs){
+  const task=TASKS[taskId];
+  $("taskDetailCategory").textContent=task.category.toUpperCase();
+  $("taskDetailTitle").textContent=task.name;
+  $("taskDetailDescription").textContent=task.description;
+  renderSummary(taskId,logs);
+  renderSevenDayVisual(taskId,logs);
+  renderSchedule(taskId);
+  renderHistory(taskId,logs);
+}
+
+export function initTaskDetails(getLogs){
+  const page=$("taskDetailPage");
+  if(!page)return;
+  let isOpen=false;
+
+  function showTask(taskId,{push=true,restoreParent=null}={}){
+    if(!TASKS[taskId])return;
+    if(!isOpen){
+      const active=sections.find(section=>!section.classList.contains("hidden"));
+      parentSectionId=restoreParent||active?.id||"overview";
+    }
+    currentTaskId=taskId;
+    sections.forEach(section=>section.classList.add("hidden"));
+    page.classList.remove("hidden");
+    isOpen=true;
+    renderTask(taskId,getLogs());
+    window.scrollTo({top:0,behavior:"smooth"});
+    if(push){
+      const url=new URL(window.location.href);
+      url.searchParams.set("task",taskId);
+      history.pushState({taskDetail:true,taskId,parentSectionId}, "", url);
+    }
+  }
+
+  function restoreParent(){
+    page.classList.add("hidden");
+    sections.forEach(section=>section.classList.toggle("hidden",section.id!==parentSectionId));
+    isOpen=false;
+    currentTaskId=null;
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  $("taskDetailBack").addEventListener("click",()=>{
+    if(history.state?.taskDetail)history.back();
+    else restoreParent();
+  });
+
+  document.addEventListener("click",event=>{
+    const taskButton=event.target.closest("[data-task-id]");
+    if(!taskButton)return;
+    event.preventDefault();
+    showTask(taskButton.dataset.taskId);
+  });
+
+  document.addEventListener("click",event=>{
+    if(!isOpen||!event.target.closest(".nav-link,.brand"))return;
+    const url=new URL(window.location.href);
+    url.searchParams.delete("task");
+    history.replaceState({...history.state,taskDetail:false},"",url);
+    restoreParent();
+  },true);
+
+  window.addEventListener("popstate",event=>{
+    if(event.state?.taskDetail&&TASKS[event.state.taskId]){
+      showTask(event.state.taskId,{push:false,restoreParent:event.state.parentSectionId});
+    }else if(isOpen){
+      restoreParent();
+    }
+  });
+
+  const requestedTask=new URL(window.location.href).searchParams.get("task");
+  if(TASKS[requestedTask])showTask(requestedTask,{push:false});
+}

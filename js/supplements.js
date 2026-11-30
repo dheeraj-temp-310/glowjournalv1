@@ -53,7 +53,7 @@ export function renderDotStrip(logs,key,{tintClass=""}={}){
       '<span class="tracking-dot '+state+(date===today?" is-today":"")+'" title="'+escapeHTML(formatDate(date)+": "+label)+'" aria-label="'+escapeHTML(formatDate(date)+": "+label)+'"></span>'
     );
   }
-  return '<div class="dot-strip '+tintClass+'" role="group" aria-label="Last seven days">'+dots.join("")+'</div>';
+  return '<span class="dot-strip '+tintClass+'" role="group" aria-label="Last seven days">'+dots.join("")+'</span>';
 }
 
 function renderTrackingRow(item,logs){

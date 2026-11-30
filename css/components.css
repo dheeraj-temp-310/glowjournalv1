@@ -211,7 +211,7 @@
     transition:opacity var(--duration-med) var(--ease-ios),transform var(--duration-med) var(--ease-ios);
   }
   .toast.show { opacity:1; transform:translateY(0); }
-  .chart-glass-tooltip { position:fixed; z-index:90; max-width:220px; padding:8px 11px; border:1px solid var(--color-glass-border); border-radius:12px; background:var(--color-dialog); box-shadow:var(--shadow-glass); color:var(--color-text); font-size:10px; opacity:0; pointer-events:none; transform:translate3d(-9999px,-9999px,0); }
+  .chart-glass-tooltip { position:fixed; z-index:90; max-width:220px; padding:8px 11px; border:1px solid var(--color-glass-border); border-radius:12px; background:var(--color-dialog); box-shadow:var(--shadow-glass); color:var(--color-text); font-size:10px; opacity:0; pointer-events:none; transform:translate3d(0,0,0); transition:opacity 150ms ease; }
   .chart-glass-tooltip.is-visible { opacity:1; }
   @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
     .sidebar,.topbar,.local-pill,.subtle-chip,.date-chip,.stat-card,.panel,.module-card,.weekly-card,.quote-card,.log-dialog,.toast,.supplement-card {

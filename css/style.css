@@ -126,7 +126,6 @@ body{
   font-size:15px;
   line-height:1.6;
   letter-spacing:0;
-  font-optical-sizing:auto;
   color:var(--text);
 }
 .inter-loaded body{font-optical-sizing:auto;font-feature-settings:"cv11","ss03"}
@@ -195,6 +194,7 @@ input,textarea{font-size:14px}
   --mx:50%;--my:50%;--tilt-x:0deg;--tilt-y:0deg;
 }
 .sidebar{
+  transition:transform .48s var(--ease-spring);
   inset:12px auto 12px 12px;
   background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,255,255,.52));
   border:1px solid transparent;
@@ -206,14 +206,14 @@ input,textarea{font-size:14px}
   isolation:isolate;
   -webkit-backdrop-filter:blur(32px) saturate(185%) brightness(1.05);
   backdrop-filter:blur(32px) saturate(185%) brightness(1.05);
-  box-shadow:0 1px 2px rgba(30,46,34,.035),0 10px 26px rgba(30,46,34,.065),0 24px 58px rgba(30,46,34,.055);
+  box-shadow:0 1px 2px rgba(30,46,34,.035),0 10px 26px rgba(30,46,34,.065),0 24px 58px rgba(30,46,34,.055),inset 0 1px 0 var(--glass-highlight);
 }
 .panel,.module-card,.weekly-card{
   background:linear-gradient(145deg,rgba(255,255,255,.63),rgba(255,255,255,.43));
 }
 .stat-card,.quote-card{
   background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(255,255,255,.58));
-  box-shadow:0 2px 5px rgba(30,46,34,.045),0 14px 34px rgba(30,46,34,.09),0 28px 64px rgba(30,46,34,.075);
+  box-shadow:0 2px 5px rgba(30,46,34,.045),0 14px 34px rgba(30,46,34,.09),0 28px 64px rgba(30,46,34,.075),inset 0 1px 0 var(--glass-highlight);
 }
 .stat-card.featured{background:linear-gradient(145deg,rgba(255,255,255,.80),rgba(255,255,255,.58))}
 .sidebar::before,.stat-card::before,.panel::before,.module-card::before,.weekly-card::before,.quote-card::before,.log-dialog::before{
@@ -404,7 +404,7 @@ tbody tr:hover{background:rgba(98,129,104,.075);border-radius:10px}
 /* RESPONSIVE TYPE + TOUCH TARGETS */
 @media(max-width:760px){
   body{font-size:15px}
-  .eyebrow,.brand-sub,.text-button,.local-pill,.subtle-chip,.date-chip,.stat-top,.stat-foot,.mini-tag,
+  .eyebrow,.brand-sub,.text-button,.primary-btn,.secondary-btn,.mobile-menu,.close-btn,.chart-label,.local-pill,.subtle-chip,.date-chip,.stat-top,.stat-foot,.mini-tag,
   .progress-caption,.empty-state,.chart-legend,.status,.module-card span:not(.module-icon),.module-card b,
   .target-pair small,th,td,.routine-row small,.notice,.update-help ol,.small-text,.weekly-metrics,
   .footer,.form-grid label,.check,.full-label,.quote-caption{font-size:12px}

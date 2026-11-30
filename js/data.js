@@ -90,7 +90,7 @@ export async function loadData(){
           dermaRoller:normalizeStatus(item.habits?.dermaRoller),
           gheeLips:normalizeStatus(item.habits?.gheeLips),
           b12:normalizeStatus(item.habits?.b12),
-          vitaminD:normalizeStatus(item.habits?.vitaminD)
+          vitaminD:normalizeStatus(item.habits?.vitaminD??item.habits?.scheduledSupplement)
         }
       })):[],
       weeklyReports:Array.isArray(source.weekly)?source.weekly.map(item=>({

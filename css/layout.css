@@ -83,6 +83,7 @@
   .section-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin:var(--space-5) 0 var(--space-2); }
   .tracking-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; gap:24px; }
   .supplement-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch; gap:var(--space-2); }
+  .supplement-schedule-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--space-2); }
   .page-section > .panel + .panel { margin-top:24px; }
   .footer { margin-top:40px; padding-top:17px; border-top:1px solid var(--color-line); color:var(--color-subtle); font-size:10px; text-align:center; }
   .sidebar-backdrop { display:none; }
@@ -114,6 +115,7 @@
     .welcome-row h1 { font-size:clamp(2.4rem,11vw,3.25rem); }
     .content-grid,.tracking-grid { grid-template-columns:1fr; gap:16px; }
     .supplement-grid { grid-template-columns:1fr; }
+    .supplement-schedule-grid { grid-template-columns:1fr; }
     .stats-grid { gap:12px; }
     .module-grid { gap:12px; }
     .section-heading { align-items:flex-start; flex-direction:column; gap:8px; }

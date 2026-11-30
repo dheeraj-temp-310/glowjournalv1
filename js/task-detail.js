@@ -56,6 +56,7 @@ function getNextDose(logs){
 function renderSummary(taskId,logs){
   const completed=latestCompleted(taskId,logs);
   const taskLogs=logs.filter(log=>{
+    if(taskId==="vitaminD"&&!isVitaminDScheduledDate(log.date))return false;
     const status=getHabitStatus(log,taskId);
     return status==="completed"||status==="not_completed"||status==="partial";
   });
@@ -95,7 +96,10 @@ function renderSevenDayVisual(taskId,logs){
   const summary=[completed+" completed",missed+" missed",partial+" partial"];
   if(taskId==="vitaminD")summary.push(notDue+" not due");
   else summary.push(notReported+" not reported");
-  $("taskDetailSevenDayCount").textContent=completed+" / 7 completed";
+  const scheduledDays=7-notDue;
+  $("taskDetailSevenDayCount").textContent=taskId==="vitaminD"
+    ?completed+" / "+scheduledDays+" scheduled completed"
+    :completed+" / 7 completed";
   $("taskDetailWeekVisual").innerHTML=
     '<div class="task-week-summary">'+summary.join(" · ")+'</div>'+
     '<div class="task-week-grid">'+days+'</div>'+

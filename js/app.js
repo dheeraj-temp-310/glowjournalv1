@@ -95,10 +95,19 @@
     if(pts.length===1){el.innerHTML='<div class="empty-state"><strong>'+pts[0].weightKg.toFixed(1)+' kg</strong><br>'+fmtDate(pts[0].date)+'</div>';return;}
     const vals=pts.map(x=>x.weightKg), min=Math.min(...vals)-1, max=Math.max(...vals)+1, w=640, h=170, pad=22;
     const xy=vals.map((v,i)=>({x:pad+i*(w-2*pad)/(vals.length-1),y:h-pad-(v-min)/(max-min)*(h-2*pad)}));
-    const path=xy.map((p,i)=>(i?"L":"M")+p.x+","+p.y).join(" ");
-    const dots=xy.map((p,i)=>'<circle cx="'+p.x+'" cy="'+p.y+'" r="4.5" fill="#829582" stroke="#fffefa" stroke-width="2"><title>'+pts[i].weightKg+' kg · '+pts[i].date+'</title></circle>').join("");
-    const labels=pts.map((p,i)=>'<text x="'+xy[i].x+'" y="'+(h-2)+'" text-anchor="middle" font-size="10" fill="#929c91">'+new Date(p.date+"T12:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"})+'</text>').join("");
-    el.innerHTML='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Weight trend chart"><path d="'+path+'" fill="none" stroke="#829582" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+dots+labels+'</svg>';
+    const path=xy.reduce((d,p,i)=>{
+      if(i===0)return "M"+p.x+","+p.y;
+      const prev=xy[i-1],before=xy[i-2]||prev,next=xy[i+1]||p;
+      const c1x=prev.x+(p.x-before.x)/6,c1y=prev.y+(p.y-before.y)/6;
+      const c2x=p.x-(next.x-prev.x)/6,c2y=p.y-(next.y-prev.y)/6;
+      return d+" C "+c1x+","+c1y+" "+c2x+","+c2y+" "+p.x+","+p.y;
+    },"");
+    const areaPath=path+" L "+xy[xy.length-1].x+","+(h-pad)+" L "+xy[0].x+","+(h-pad)+" Z";
+    const grid=[pad,(h-pad+pad)/2,h-pad].map(y=>'<line class="chart-grid" x1="'+pad+'" y1="'+y+'" x2="'+(w-pad)+'" y2="'+y+'"/>').join("");
+    const dots=xy.map((p,i)=>'<circle class="chart-point" cx="'+p.x+'" cy="'+p.y+'" r="4.5"><title>'+pts[i].weightKg+' kg · '+pts[i].date+'</title></circle>').join("");
+    const labels=pts.map((p,i)=>'<text class="chart-label" x="'+xy[i].x+'" y="'+(h-2)+'" text-anchor="middle">'+new Date(p.date+"T12:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"})+'</text>').join("");
+    const gradientId=targetId+"-gradient";
+    el.innerHTML='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Weight trend chart"><defs><linearGradient id="'+gradientId+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--chart-fill)" stop-opacity=".38"/><stop offset="100%" stop-color="var(--chart-fill)" stop-opacity="0"/></linearGradient></defs>'+grid+'<path class="chart-area-fill" style="fill:url(#'+gradientId+')" d="'+areaPath+'"/><path class="chart-line" d="'+path+'"/>'+dots+labels+'</svg>';
   }
   function render() {
     const rows=allLogs(), weight=currentWeight(), day=currentDay(), goal=DATA.profile.goalWeightKg ?? null, start=DATA.profile.startingWeightKg ?? null;
@@ -142,8 +151,15 @@
     }
     dialog.showModal();
   }
+  const closeDialogSmooth=()=>{
+    if(!dialog.open||dialog.classList.contains("is-closing"))return;
+    dialog.classList.add("is-closing");
+    window.setTimeout(()=>{dialog.close();dialog.classList.remove("is-closing");},190);
+  };
+  dialog.querySelector(".close-btn").addEventListener("click",event=>{event.preventDefault();closeDialogSmooth();});
+  dialog.addEventListener("cancel",event=>{event.preventDefault();closeDialogSmooth();});
   $("addLogBtn").addEventListener("click",openDialog);
-  $("cancelLog").addEventListener("click",()=>dialog.close());
+  $("cancelLog").addEventListener("click",closeDialogSmooth);
   $("dailyForm").addEventListener("submit",event=>{
     event.preventDefault();
     const date=$("logDate").value; if(!date)return;
@@ -152,7 +168,7 @@
       weeklyMask:$("hWeeklyMask").checked,exfoliation:$("hExfoliation").checked,skinTool:$("hSkinTool").checked,lipCare:$("hLipCare").checked,
       supplementA:$("sSupplementA").checked,scheduledSupplement:$("sScheduled").checked
     }};
-    logs=logs.filter(x=>x.date!==date); logs.push(rec); save(); dialog.close(); render(); toast("Daily log saved on this device.");
+    logs=logs.filter(x=>x.date!==date); logs.push(rec); save(); closeDialogSmooth(); render(); toast("Daily log saved on this device.");
   });
   $("exportBtn").addEventListener("click",()=>{
     const data={profile:DATA.profile,dailyLogs:allLogs(),weeklyReports:DATA.weeklyReports||[],exportedAt:new Date().toISOString()};
@@ -167,9 +183,13 @@
   });
   document.querySelectorAll(".nav-link").forEach(a=>a.addEventListener("click",event=>{
     event.preventDefault(); const id=a.dataset.section;
-    document.querySelectorAll(".page-section").forEach(s=>s.classList.toggle("hidden",s.id!==id));
-    document.querySelectorAll(".nav-link").forEach(n=>n.classList.toggle("active",n===a));
-    history.replaceState(null,"","#"+id); $("sidebar").classList.remove("open"); window.scrollTo({top:0,behavior:"smooth"});
+    const updateSection=()=>{
+      document.querySelectorAll(".page-section").forEach(s=>s.classList.toggle("hidden",s.id!==id));
+      document.querySelectorAll(".nav-link").forEach(n=>n.classList.toggle("active",n===a));
+      history.replaceState(null,"","#"+id); $("sidebar").classList.remove("open"); window.scrollTo({top:0,behavior:"smooth"});
+    };
+    if(typeof document.startViewTransition==="function") document.startViewTransition(updateSection);
+    else updateSection();
   }));
   document.querySelectorAll(".module-card").forEach(a=>a.addEventListener("click",event=>{event.preventDefault(); const id=a.getAttribute("href").slice(1); document.querySelector('.nav-link[data-section="'+id+'"]')?.click();}));
   $("menuBtn").addEventListener("click",()=>$("sidebar").classList.toggle("open"));

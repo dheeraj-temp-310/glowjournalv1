@@ -10,8 +10,7 @@ const HAIR_ITEMS=[
 
 const SUPPLEMENTS=[
   {name:"Biotin",key:"biotin",className:"biotin"},
-  {name:"Vitamin B12",key:"vitaminB12",className:"b12"},
-  {name:"Vitamin D",key:"vitaminD",className:"vitamin-d"}
+  {name:"Vitamin B12",key:"vitaminB12",className:"b12"}
 ];
 
 function habitStatusText(status){
@@ -141,6 +140,46 @@ function supplementCard(item,logs,todayLog){
     </article>`;
 }
 
+function vitaminDScheduleCard(logs){
+  const today=todayISO();
+  const todayLog=logs.find(log=>log.date===today)||null;
+  const dueToday=isVitaminDScheduledDate(today);
+  const todayStatus=getHabitStatus(todayLog,"vitaminD");
+  const allDates=allVitaminDDates();
+  const nextDate=dueToday&&todayStatus==="completed"
+    ?allDates.find(date=>date>today)||null
+    :allDates.find(date=>date>=today)||null;
+  const completedDates=logs
+    .filter(log=>isVitaminDScheduledDate(log.date)&&getHabitStatus(log,"vitaminD")==="completed")
+    .map(log=>log.date)
+    .sort();
+  const lastTaken=completedDates.at(-1)||null;
+
+  let statusClass="not-due";
+  let statusLabel="Not due";
+  if(dueToday){
+    if(todayStatus==="completed"){statusClass="taken";statusLabel="Taken";}
+    else if(todayStatus==="not_completed"){statusClass="not-taken";statusLabel="Not taken";}
+    else if(todayStatus==="partial"){statusClass="partial";statusLabel="Partial";}
+    else {statusClass="due";statusLabel="Due today";}
+  }
+
+  return `
+    <article class="supplement-card supplement-card--vitamin-d vitamin-d-scheduled-card">
+      <div class="supplement-card__head">
+        <h2 class="supplement-card__title">Vitamin D</h2>
+        <span class="status status-pill status-pill--${statusClass}">${statusLabel}</span>
+      </div>
+      <div class="supplement-card__metrics">
+        <div class="supplement-metric"><span>Last recorded dose</span><strong>${lastTaken?formatDate(lastTaken):"—"}</strong></div>
+        <div class="supplement-metric"><span>Next scheduled dose</span><strong>${nextDate?formatDate(nextDate):"Schedule complete"}</strong></div>
+        <div class="supplement-metric"><span>Current interval</span><strong>${vitaminDIntervalLabel(nextDate)}</strong></div>
+        <div class="supplement-metric"><span>Schedule</span><strong>100 four-weekly dates</strong></div>
+      </div>
+      <p class="vitamin-d-card-note">${dueToday?"This is a scheduled date. Record the dose only if taken.":"Vitamin D is not scheduled every day. The next planned date is shown above."}</p>
+    </article>`;
+}
+
 function renderHistoryTable(logs){
   const tbody=document.getElementById("supplementHistoryBody");
   if(!tbody)return;
@@ -152,11 +191,16 @@ function renderHistoryTable(logs){
   const dates=Array.from({length:14},(_,index)=>shiftDate(todayISO(),-index));
   tbody.innerHTML=dates.map(date=>{
     const log=byDate.get(date);
-    const cells=SUPPLEMENTS.map(item=>{
+    const dailyCells=SUPPLEMENTS.map(item=>{
       const state=supplementState(getHabitStatus(log,item.key));
       return '<td><span class="supplement-mark is-'+state.key+'" aria-label="'+state.label+'" title="'+state.label+'">'+state.mark+'</span></td>';
     }).join("");
-    return '<tr><td>'+formatDate(date)+'</td>'+cells+'</tr>';
+    const vitaminDStatus=isVitaminDScheduledDate(date)
+      ?getHabitStatus(log,"vitaminD")
+      :"not_due";
+    const vitaminDState=supplementState(vitaminDStatus);
+    const vitaminDCell='<td><span class="supplement-mark is-'+vitaminDState.key+'" aria-label="'+(isVitaminDScheduledDate(date)?vitaminDState.label:"Not scheduled")+'" title="'+(isVitaminDScheduledDate(date)?vitaminDState.label:"Not scheduled")+'">'+vitaminDState.mark+'</span></td>';
+    return '<tr><td>'+formatDate(date)+'</td>'+dailyCells+vitaminDCell+'</tr>';
   }).join("");
 }
 
@@ -175,6 +219,25 @@ const VITAMIN_D_FORTNIGHTLY_DATES=[
 const VITAMIN_D_FOUR_WEEK_START="2027-03-07";
 const VITAMIN_D_FOUR_WEEK_COUNT=100;
 const VITAMIN_D_INTERVAL_DAYS=28;
+
+function allVitaminDDates(){
+  return [
+    ...VITAMIN_D_WEEKLY_DATES,
+    ...VITAMIN_D_FORTNIGHTLY_DATES,
+    ...createDateSeries(VITAMIN_D_FOUR_WEEK_START,VITAMIN_D_FOUR_WEEK_COUNT,VITAMIN_D_INTERVAL_DAYS)
+  ].sort();
+}
+
+export function isVitaminDScheduledDate(date){
+  return allVitaminDDates().includes(date);
+}
+
+function vitaminDIntervalLabel(date){
+  if(!date)return "Schedule complete";
+  if(date<="2026-12-20")return "Weekly · every 7 days";
+  if(date<="2027-02-14")return "Fortnightly · every 14 days";
+  return "Every 4 weeks · 28 days";
+}
 
 function addDaysISO(date,days){
   const [year,month,day]=date.split("-").map(Number);
@@ -252,12 +315,11 @@ function renderScheduleCards(profile){
 export function renderSupplements(logs,profile){
   const container=document.getElementById("supplementCards");
   if(!container)return;
-  if(!logs.length){
-    container.innerHTML='<div class="empty-state">Add your first daily log to see supplement tracking here.</div>';
-  }else{
-    const todayLog=logs.find(log=>log.date===todayISO())||null;
-    container.innerHTML=SUPPLEMENTS.map(item=>supplementCard(item,logs,todayLog)).join("");
-  }
+  const todayLog=logs.find(log=>log.date===todayISO())||null;
+  container.innerHTML=[
+    ...SUPPLEMENTS.map(item=>supplementCard(item,logs,todayLog)),
+    vitaminDScheduleCard(logs)
+  ].join("");
   renderHistoryTable(logs);
   renderScheduleCards(profile);
 }

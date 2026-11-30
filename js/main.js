@@ -4,7 +4,7 @@ import {renderDashboard} from "./render.js";
 import {initNavigation} from "./nav.js";
 import {initPresentationFX} from "./fx.js";
 import {isVitaminDScheduledDate} from "./supplements.js";
-import {initTaskDetails} from "./task-detail.js";
+import {initTaskDetails} from "./task-detail.js?v=20261201-taskchart-3";
 
 const $=id=>document.getElementById(id);
 const safeNum=value=>value===""||value==null?null:Number(value);

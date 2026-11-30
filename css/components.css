@@ -153,6 +153,8 @@
   }
   .tracking-dot.is-missed::after { content:"×"; }
   .tracking-dot.is-unreported { opacity:.9; }
+  .tracking-dot.is-not-due { border-style:dashed; background:transparent; color:var(--color-muted); }
+  .tracking-dot.is-not-due::after { content:"–"; }
   .tracking-dot.is-today { outline:2px solid var(--color-accent-strong); outline-offset:2px; }
   .supplement-card {
     display:grid; min-width:0; gap:16px; padding:var(--space-2);

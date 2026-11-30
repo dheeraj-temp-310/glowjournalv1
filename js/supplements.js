@@ -1,13 +1,10 @@
 import {escapeHTML,formatDate,getHabitStatus,shiftDate,todayISO} from "./data.js";
 
 const HAIR_ITEMS=[
-  {name:"Minoxidil",key:"minoxidil",group:"hair"},
   {name:"Scalp massage",key:"scalpMassage",group:"hair"},
-  {name:"Biotin",key:"biotin",group:"hair"},
   {name:"Charcoal mask",key:"charcoalMask",group:"skin"},
   {name:"Face scrub",key:"faceScrub",group:"skin"},
-  {name:"Derma roller",key:"dermaRoller",group:"skin"},
-  {name:"Lip care",key:"lipCare",group:"skin"},
+  {name:"Ghee on lips",key:"lipCare",group:"skin"},
   {name:"Face wash",key:"faceWash",group:"skin"}
 ];
 
@@ -49,7 +46,7 @@ export function renderDotStrip(logs,key,{tintClass=""}={}){
   for(let offset=-6;offset<=0;offset++){
     const date=shiftDate(today,offset);
     const status=getHabitStatus(byDate.get(date),key);
-    const state=status==="completed"?"is-complete":status==="not_completed"?"is-missed":"is-unreported";
+    const state=status==="completed"?"is-complete":status==="not_completed"?"is-missed":status==="not_due"?"is-not-due":"is-unreported";
     const label=habitStatusText(status);
     dots.push(
       '<span class="tracking-dot '+state+(date===today?" is-today":"")+'" title="'+escapeHTML(formatDate(date)+": "+label)+'" aria-label="'+escapeHTML(formatDate(date)+": "+label)+'"></span>'
@@ -58,9 +55,13 @@ export function renderDotStrip(logs,key,{tintClass=""}={}){
   return '<div class="dot-strip '+tintClass+'" role="group" aria-label="Last seven days">'+dots.join("")+'</div>';
 }
 
-function renderTrackingRow(item,logs,todayLog){
-  const status=getHabitStatus(todayLog,item.key);
-  return '<div class="tracking-row"><div class="tracking-row__top"><span class="tracking-row__name">'+item.name+'</span>'+renderStatusPill(status)+'</div><div class="tracking-row__history"><span>Last 7 days</span>'+renderDotStrip(logs,item.key)+'</div></div>';
+function renderTrackingRow(item,logs){
+  const latest=logs.slice().reverse().find(log=>getHabitStatus(log,item.key)!=="not_reported")||null;
+  const status=latest?getHabitStatus(latest,item.key):"not_reported";
+  const label=latest?habitStatusText(status)+" · "+formatDate(latest.date):habitStatusText(status);
+  const className=status==="completed"?"taken":status==="not_completed"?"not-taken":status==="partial"?"partial":"not-reported";
+  const pill='<span class="status status-pill status-pill--'+className+'">'+escapeHTML(label)+'</span>';
+  return '<div class="tracking-row"><div class="tracking-row__top"><span class="tracking-row__name">'+item.name+'</span>'+pill+'</div><div class="tracking-row__history"><span>Last 7 days</span>'+renderDotStrip(logs,item.key)+'</div></div>';
 }
 
 export function renderHaircare(logs){
@@ -73,9 +74,8 @@ export function renderHaircare(logs){
     skinContainer.innerHTML=empty;
     return;
   }
-  const todayLog=logs.find(log=>log.date===todayISO())||null;
-  hairContainer.innerHTML=HAIR_ITEMS.filter(item=>item.group==="hair").map(item=>renderTrackingRow(item,logs,todayLog)).join("");
-  skinContainer.innerHTML=HAIR_ITEMS.filter(item=>item.group==="skin").map(item=>renderTrackingRow(item,logs,todayLog)).join("");
+  hairContainer.innerHTML=HAIR_ITEMS.filter(item=>item.group==="hair").map(item=>renderTrackingRow(item,logs)).join("");
+  skinContainer.innerHTML=HAIR_ITEMS.filter(item=>item.group==="skin").map(item=>renderTrackingRow(item,logs)).join("");
 }
 
 function adherence(logs,key,days){

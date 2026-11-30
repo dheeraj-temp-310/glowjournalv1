@@ -30,7 +30,7 @@
     display:block;
     border-radius:50%;
     filter:blur(80px);
-    opacity:.46;
+    opacity:.58;
     animation:orb-drift 84s ease-in-out infinite alternate;
     will-change:transform;
   }

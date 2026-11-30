@@ -26,7 +26,9 @@ function habitStatusText(status){
 
 function supplementState(status){
   if(status==="completed")return {key:"taken",label:"Taken",mark:"✓"};
-  if(status==="not_completed")return {key:"not-taken",label:"Not taken",mark:"—"};
+  if(status==="not_completed")return {key:"not-taken",label:"Not taken",mark:"×"};
+  if(status==="partial")return {key:"partial",label:"Partial",mark:"½"};
+  if(status==="not_due")return {key:"not-due",label:"Not due",mark:"–"};
   return {key:"not-reported",label:"Not reported",mark:"·"};
 }
 
@@ -35,7 +37,7 @@ export function renderStatusPill(status,{supplement=false}={}){
     const state=supplementState(status);
     return '<span class="status status-pill status-pill--'+state.key+'">'+state.label+'</span>';
   }
-  const className=status==="completed"?"taken":status==="not_completed"?"not-taken":status==="partial"?"partial":"not-reported";
+  const className=status==="completed"?"taken":status==="not_completed"?"not-taken":status==="partial"?"partial":status==="not_due"?"not-due":"not-reported";
   return '<span class="status status-pill status-pill--'+className+'">'+habitStatusText(status)+'</span>';
 }
 
@@ -46,7 +48,7 @@ export function renderDotStrip(logs,key,{tintClass=""}={}){
   for(let offset=-6;offset<=0;offset++){
     const date=shiftDate(today,offset);
     const status=getHabitStatus(byDate.get(date),key);
-    const state=status==="completed"?"is-complete":status==="not_completed"?"is-missed":status==="not_due"?"is-not-due":"is-unreported";
+    const state=status==="completed"?"is-complete":status==="not_completed"?"is-missed":status==="partial"?"is-partial":status==="not_due"?"is-not-due":"is-unreported";
     const label=habitStatusText(status);
     dots.push(
       '<span class="tracking-dot '+state+(date===today?" is-today":"")+'" title="'+escapeHTML(formatDate(date)+": "+label)+'" aria-label="'+escapeHTML(formatDate(date)+": "+label)+'"></span>'
@@ -59,7 +61,7 @@ function renderTrackingRow(item,logs){
   const latest=logs.slice().reverse().find(log=>getHabitStatus(log,item.key)!=="not_reported")||null;
   const status=latest?getHabitStatus(latest,item.key):"not_reported";
   const label=latest?habitStatusText(status)+" · "+formatDate(latest.date):habitStatusText(status);
-  const className=status==="completed"?"taken":status==="not_completed"?"not-taken":status==="partial"?"partial":"not-reported";
+  const className=status==="completed"?"taken":status==="not_completed"?"not-taken":status==="partial"?"partial":status==="not_due"?"not-due":"not-reported";
   const pill='<span class="status status-pill status-pill--'+className+'">'+escapeHTML(label)+'</span>';
   return '<div class="tracking-row"><div class="tracking-row__top"><span class="tracking-row__name">'+item.name+'</span>'+pill+'</div><div class="tracking-row__history"><span>Last 7 days</span>'+renderDotStrip(logs,item.key)+'</div></div>';
 }

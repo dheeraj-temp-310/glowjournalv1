@@ -54,7 +54,7 @@ async function start(){
         scheduledSupplement:"sScheduled"
       }).forEach(([key,id])=>{
         const value=habits[key];
-        $(id).checked=value===true||value==="completed";
+        $(id).checked=!!value;
       });
     }
     dialog.showModal();

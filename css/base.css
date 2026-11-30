@@ -1,0 +1,45 @@
+@layer base {
+  html { scroll-behavior:smooth; scroll-padding-top:7rem; }
+  body {
+    min-width:320px;
+    min-height:100vh;
+    overflow-x:hidden;
+    background:var(--color-canvas);
+    color:var(--color-text);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Segoe UI",system-ui,sans-serif;
+    font-size:var(--type-md);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  a { color:inherit; }
+  button { color:inherit; }
+  ::selection { background:var(--color-accent-soft); color:var(--color-text); }
+  :focus-visible { outline:2px solid var(--color-accent-strong); outline-offset:3px; }
+  [hidden] { display:none !important; }
+  .ambient-orbs {
+    position:fixed;
+    inset:0;
+    z-index:0;
+    overflow:hidden;
+    pointer-events:none;
+    isolation:isolate;
+  }
+  .ambient-orbs .orb {
+    position:absolute;
+    display:block;
+    border-radius:50%;
+    filter:blur(80px);
+    opacity:.46;
+    animation:orb-drift 84s ease-in-out infinite alternate;
+    will-change:transform;
+  }
+  .orb-sage { width:36rem; height:36rem; left:-13rem; top:-18rem; background:var(--color-sage-orb); }
+  .orb-blue { width:31rem; height:31rem; right:-13rem; top:14%; background:var(--color-blue-orb); animation-delay:-19s; }
+  .orb-peach { width:26rem; height:26rem; left:28%; bottom:-17rem; background:var(--color-peach-orb); animation-delay:-37s; }
+  .orb-mint { width:24rem; height:24rem; right:8%; bottom:-16rem; background:var(--color-mint-orb); animation-delay:-53s; }
+  @keyframes orb-drift {
+    from { transform:translate3d(-1.5%,0,0) scale(1); }
+    to { transform:translate3d(2.5%,3%,0) scale(1.045); }
+  }
+}

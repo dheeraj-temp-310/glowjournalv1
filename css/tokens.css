@@ -15,7 +15,7 @@
     --color-canvas:#edf1eb;
     --color-text:#26342c;
     --color-muted:#5e6d62;
-    --color-subtle:#6c7a70;
+    --color-subtle:#5e6d62;
     --color-glass:rgba(255,255,255,.62);
     --color-glass-strong:rgba(255,255,255,.78);
     --color-glass-soft:rgba(255,255,255,.44);
@@ -24,7 +24,7 @@
     --color-hover:rgba(0,0,0,.04);
     --color-line:rgba(76,99,82,.12);
     --color-accent:#718d79;
-    --color-accent-strong:#587561;
+    --color-accent-strong:#536e5c;
     --color-accent-soft:rgba(113,141,121,.14);
     --color-accent-rgb:113,141,121;
     --color-sage-orb:rgba(143,177,145,.42);
@@ -56,8 +56,8 @@
     --color-input-shadow:rgba(54,75,57,.035);
     --color-mask:#fff;
     --color-taken:#557e62;
-    --color-not-taken:#9b7964;
-    --color-not-reported:#87948a;
+    --color-not-taken:#7a5845;
+    --color-not-reported:#5e6d62;
     --color-chart-line:#6e9277;
     --color-chart-point:#557e62;
     --color-chart-point-stroke:#f7faf6;

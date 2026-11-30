@@ -8,6 +8,17 @@
     "proteinTargetG": null,
     "timezone": "Asia/Kolkata"
   },
-  "daily": [],
+  "daily": [
+    {
+      "date": "2026-11-29",
+      "weightKg": 67.5,
+      "caloriesKcal": 1770,
+      "proteinG": 85,
+      "studyHours": 1,
+      "sleepHours": null,
+      "habits": {},
+      "notes": ""
+    }
+  ],
   "weekly": []
 }

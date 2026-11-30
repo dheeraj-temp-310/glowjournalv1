@@ -1,9 +1,12 @@
 import {escapeHTML,formatDate,getHabitStatus,shiftDate,todayISO} from "./data.js";
 
 const HAIR_ITEMS=[
+  {name:"Minoxidil",key:"minoxidil",group:"hair"},
   {name:"Scalp massage",key:"scalpMassage",group:"hair"},
+  {name:"Biotin",key:"biotin",group:"hair"},
   {name:"Charcoal mask",key:"charcoalMask",group:"skin"},
   {name:"Face scrub",key:"faceScrub",group:"skin"},
+  {name:"Derma roller",key:"dermaRoller",group:"skin"},
   {name:"Ghee on lips",key:"lipCare",group:"skin"},
   {name:"Face wash",key:"faceWash",group:"skin"}
 ];
@@ -69,12 +72,6 @@ export function renderHaircare(logs){
   const hairContainer=document.getElementById("hairTracking");
   const skinContainer=document.getElementById("skinTracking");
   if(!hairContainer||!skinContainer)return;
-  if(!logs.length){
-    const empty='<div class="empty-state">Add your first daily log to see your care routine history here.</div>';
-    hairContainer.innerHTML=empty;
-    skinContainer.innerHTML=empty;
-    return;
-  }
   hairContainer.innerHTML=HAIR_ITEMS.filter(item=>item.group==="hair").map(item=>renderTrackingRow(item,logs)).join("");
   skinContainer.innerHTML=HAIR_ITEMS.filter(item=>item.group==="skin").map(item=>renderTrackingRow(item,logs)).join("");
 }

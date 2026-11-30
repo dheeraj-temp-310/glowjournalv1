@@ -1,0 +1,166 @@
+import {escapeHTML,formatDate,getHabitStatus,todayISO} from "./data.js";
+import {renderHaircare,renderSupplements} from "./supplements.js";
+
+const $=id=>document.getElementById(id);
+
+function habitSnapshotItems(log){
+  return [
+    ["Face wash",getHabitStatus(log,"faceWash")],
+    ["Minoxidil",getHabitStatus(log,"minoxidil")],
+    ["Scalp massage",getHabitStatus(log,"scalpMassage")],
+    ["Biotin",getHabitStatus(log,"biotin")],
+    ["Charcoal mask",getHabitStatus(log,"charcoalMask")],
+    ["Face scrub",getHabitStatus(log,"faceScrub")],
+    ["Derma roller",getHabitStatus(log,"dermaRoller")],
+    ["Lip care",getHabitStatus(log,"lipCare")],
+    ["Vitamin B12",getHabitStatus(log,"vitaminB12")],
+    ["Vitamin D",getHabitStatus(log,"vitaminD")]
+  ];
+}
+
+function snapshotLabel(status){
+  return ({
+    completed:"Completed",
+    partial:"Partial",
+    not_completed:"Not completed",
+    not_due:"Not due",
+    not_reported:"Not reported"
+  })[status]||"Not reported";
+}
+
+function renderWeightChart(targetId,rows){
+  const element=$(targetId);
+  const points=rows.filter(row=>row.weightKg!=null).slice(-12);
+  if(!points.length){
+    element.innerHTML='<div class="empty-state">Your weight chart will grow as you add morning measurements.</div>';
+    return;
+  }
+  if(points.length===1){
+    element.innerHTML='<div class="empty-state"><strong>'+Number(points[0].weightKg).toFixed(1)+' kg</strong><br>'+formatDate(points[0].date)+'</div>';
+    return;
+  }
+  const values=points.map(point=>Number(point.weightKg));
+  const min=Math.min(...values)-1;
+  const max=Math.max(...values)+1;
+  const width=640,height=190,pad=24;
+  const coordinates=values.map((value,index)=>({
+    x:pad+index*(width-2*pad)/(values.length-1),
+    y:height-pad-(value-min)/(max-min)*(height-2*pad)
+  }));
+  const path=coordinates.reduce((result,point,index)=>{
+    if(index===0)return "M"+point.x+","+point.y;
+    const previous=coordinates[index-1];
+    const before=coordinates[index-2]||previous;
+    const next=coordinates[index+1]||point;
+    const c1x=previous.x+(point.x-before.x)/6;
+    const c1y=previous.y+(point.y-before.y)/6;
+    const c2x=point.x-(next.x-previous.x)/6;
+    const c2y=point.y-(next.y-previous.y)/6;
+    return result+" C "+c1x+","+c1y+" "+c2x+","+c2y+" "+point.x+","+point.y;
+  },"");
+  const area=path+" L "+coordinates[coordinates.length-1].x+","+(height-pad)+" L "+coordinates[0].x+","+(height-pad)+" Z";
+  const grid=[pad,(height+pad)/2,height-pad].map(y=>'<line class="chart-grid" x1="'+pad+'" y1="'+y+'" x2="'+(width-pad)+'" y2="'+y+'"/>').join("");
+  const dots=coordinates.map((point,index)=>
+    '<circle class="chart-point" cx="'+point.x+'" cy="'+point.y+'" r="4.5"><title>'+points[index].weightKg+' kg · '+points[index].date+'</title></circle>'
+  ).join("");
+  const labels=points.map((point,index)=>
+    '<text class="chart-label" x="'+coordinates[index].x+'" y="'+(height-2)+'" text-anchor="middle">'+
+    new Date(point.date+"T12:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"})+'</text>'
+  ).join("");
+  const gradientId=targetId+"-gradient";
+  element.innerHTML=
+    '<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Weight trend chart">'+
+      '<defs><linearGradient id="'+gradientId+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--color-chart-fill)" stop-opacity=".34"/><stop offset="100%" stop-color="var(--color-chart-fill)" stop-opacity="0"/></linearGradient></defs>'+
+      grid+
+      '<path class="chart-area-fill" d="'+area+'" style="fill:url(#'+gradientId+')"/>'+
+      '<path class="chart-line" d="'+path+'"/>'+
+      dots+labels+
+    '</svg>';
+}
+
+function renderStats(data,rows){
+  const weightRows=rows.filter(row=>row.weightKg!=null);
+  const weight=weightRows.length?Number(weightRows[weightRows.length-1].weightKg):(data.profile.startingWeightKg??null);
+  const day=rows.find(row=>row.date===todayISO())||rows[rows.length-1]||null;
+  const goal=data.profile.goalWeightKg??null;
+  const start=data.profile.startingWeightKg??null;
+  const progress=(weight!==null&&goal!==null&&start!==null&&start!==goal)
+    ?Math.max(0,Math.min(100,(start-weight)/(start-goal)*100)):0;
+
+  $("currentWeight").innerHTML=(weight===null?"—":weight.toFixed(1))+" <small>kg</small>";
+  $("bodyWeight").innerHTML=(weight===null?"—":weight.toFixed(1))+" <small>kg</small>";
+  $("weightDelta").textContent=goal===null?"Goal not set":"Goal: "+goal+" kg";
+  $("weightProgress").style.width=progress+"%";
+  $("weightProgressText").textContent=(weight!==null&&goal!==null&&start!==null)
+    ?(weight<=goal?"Goal reached — maintain healthy habits":Math.max(0,weight-goal).toFixed(1)+" kg to goal")
+    :"Add a baseline and target to track progress";
+  $("remainingWeight").textContent=(weight!==null&&goal!==null)
+    ?Math.max(0,weight-goal).toFixed(1)+" kg to go"
+    :"Set a target";
+
+  $("todayCalories").innerHTML=(day?.caloriesKcal??"—")+" <small>kcal</small>";
+  $("todayProtein").innerHTML=(day?.proteinG??"—")+" <small>g</small>";
+  $("todayStudy").innerHTML=(day?.studyHours??"—")+" <small>hrs</small>";
+
+  const calorieTarget=data.profile.calorieTarget;
+  const proteinTarget=data.profile.proteinTargetG;
+  $("calorieProgress").style.width=(calorieTarget?Math.min(100,(day?.caloriesKcal||0)/calorieTarget*100):0)+"%";
+  $("proteinProgress").style.width=(proteinTarget?Math.min(100,(day?.proteinG||0)/proteinTarget*100):0)+"%";
+  $("calorieCaption").textContent=day
+    ?(calorieTarget?Math.round((day.caloriesKcal||0)/calorieTarget*100)+"% of target":"Target not set")
+    :"Add a daily log to begin";
+  $("proteinCaption").textContent=day
+    ?(proteinTarget?Math.round((day.proteinG||0)/proteinTarget*100)+"% of target":"Target not set")
+    :"Add a daily log to begin";
+  $("studyCaption").textContent=day?"Hours recorded on latest logged day":"Add a daily log to begin";
+  $("snapshotDate").textContent=day?formatDate(day.date):formatDate(todayISO());
+
+  $("habitSnapshot").innerHTML=day
+    ?habitSnapshotItems(day).map(([name,status])=>
+      '<div class="habit-item"><span>'+name+'</span><span class="status '+(status==="completed"?"":"off")+'">'+snapshotLabel(status)+'</span></div>'
+    ).join("")
+    :'<div class="empty-state compact">Your daily habits will appear here after your first log.</div>';
+}
+
+function renderBodyTable(rows){
+  $("bodyTable").innerHTML=rows.length
+    ?rows.slice().reverse().map(row=>'<tr><td>'+formatDate(row.date)+'</td><td>'+(row.weightKg??"—")+' kg</td><td>'+(row.caloriesKcal??"—")+'</td><td>'+(row.proteinG??"—")+' g</td></tr>').join("")
+    :'<tr><td colspan="4" class="empty-cell">Daily logs will appear here.</td></tr>';
+}
+
+function renderStudy(data,rows){
+  const studyRows=rows.filter(row=>row.studyHours!=null);
+  $("studyTable").innerHTML=studyRows.slice().reverse().map(row=>
+    '<tr><td>'+formatDate(row.date)+'</td><td>'+row.studyHours+' hrs</td><td>'+escapeHTML(row.notes||"—")+'</td></tr>'
+  ).join("")||'<tr><td colspan="3" class="empty-cell">Your study logs will appear here.</td></tr>';
+  $("allStudy").innerHTML=rows.reduce((sum,row)=>sum+(row.studyHours||0),0).toFixed(1)+' <small>hrs</small>';
+  const since=new Date();
+  since.setDate(since.getDate()-6);
+  const sinceISO=since.toISOString().slice(0,10);
+  $("weekStudy").innerHTML=rows.filter(row=>row.date>=sinceISO).reduce((sum,row)=>sum+(row.studyHours||0),0).toFixed(1)+' <small>hrs</small>';
+}
+
+function renderWeekly(data){
+  const weekly=data.weeklyReports||[];
+  $("weeklyCards").innerHTML=weekly.length
+    ?weekly.slice().reverse().map(item=>
+      '<article class="weekly-card"><h3>'+escapeHTML(item.weekLabel||item.week||"Weekly review")+'</h3><div class="weekly-metrics">'+
+      (item.averageWeightKg!=null?'<span>Avg weight <b>'+item.averageWeightKg+' kg</b></span>':"")+
+      (item.averageCalories!=null?'<span>Avg calories <b>'+item.averageCalories+'</b></span>':"")+
+      (item.averageProtein!=null?'<span>Avg protein <b>'+item.averageProtein+' g</b></span>':"")+
+      (item.studyHours!=null?'<span>Study <b>'+item.studyHours+' hrs</b></span>':"")+
+      '</div>'+(item.summary?'<p class="muted small-text">'+escapeHTML(item.summary)+'</p>':"")+'</article>'
+    ).join("")
+    :'<div class="empty-state">No weekly reviews added yet.</div>';
+}
+
+export function renderDashboard(data,logs){
+  renderStats(data,logs);
+  renderWeightChart("weightChart",logs);
+  renderWeightChart("bodyWeightChart",logs);
+  renderBodyTable(logs);
+  renderStudy(data,logs);
+  renderWeekly(data);
+  renderHaircare(logs);
+  renderSupplements(logs,data.profile);
+}

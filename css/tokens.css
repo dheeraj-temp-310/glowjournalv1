@@ -17,8 +17,8 @@
     --color-muted:#5e6d62;
     --color-subtle:#5e6d62;
     --color-glass:rgba(255,255,255,.62);
-    --color-glass-strong:rgba(255,255,255,.78);
-    --color-glass-soft:rgba(255,255,255,.44);
+    --color-glass-strong:rgba(255,255,255,.65);
+    --color-glass-soft:rgba(255,255,255,.58);
     --color-glass-border:rgba(255,255,255,.68);
     --color-glass-highlight:rgba(255,255,255,.78);
     --color-hover:rgba(0,0,0,.04);
@@ -66,8 +66,8 @@
     --color-chart-fill:#9fc1a7;
     --color-chart-grid:rgba(84,110,91,.14);
     --color-input:rgba(255,255,255,.54);
-    --color-dialog:rgba(255,255,255,.84);
-    --color-toast:rgba(255,255,255,.82);
+    --color-dialog:rgba(255,255,255,.65);
+    --color-toast:rgba(255,255,255,.65);
     --color-shadow:rgba(32,48,36,.06);
     --color-overlay:rgba(32,46,36,.16);
     --color-cursor-glow:rgba(113,141,121,.095);
@@ -114,8 +114,8 @@
       --color-muted:#bec8bd;
       --color-subtle:#9aa69a;
       --color-glass:rgba(30,32,30,.58);
-      --color-glass-strong:rgba(31,35,31,.82);
-      --color-glass-soft:rgba(30,32,30,.44);
+      --color-glass-strong:rgba(30,32,30,.64);
+      --color-glass-soft:rgba(30,32,30,.55);
       --color-glass-border:rgba(255,255,255,.13);
       --color-glass-highlight:rgba(255,255,255,.12);
       --color-hover:rgba(255,255,255,.05);
@@ -163,8 +163,8 @@
       --color-chart-fill:#91b69a;
       --color-chart-grid:rgba(230,240,230,.13);
       --color-input:rgba(255,255,255,.07);
-      --color-dialog:rgba(30,32,30,.92);
-      --color-toast:rgba(30,32,30,.90);
+      --color-dialog:rgba(30,32,30,.62);
+      --color-toast:rgba(30,32,30,.62);
       --color-shadow:rgba(0,0,0,.20);
       --color-overlay:rgba(0,0,0,.34);
       --color-cursor-glow:rgba(165,193,168,.065);

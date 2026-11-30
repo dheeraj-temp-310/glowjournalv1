@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#e9eee7" />
+  <meta name="description" content="A calm, personal dashboard for tracking your glow-up journey." />
+  <title>Glow Journal — Personal Progress</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/progress-data.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview"><span class="brand-mark">g.</span><span>glow journal<span class="brand-sub">YOUR PERSONAL PROGRESS SPACE</span></span></a>
+      <nav class="nav">
+        <a class="nav-link active" href="#overview" data-section="overview"><span>◫</span> Overview</a>
+        <a class="nav-link" href="#body" data-section="body"><span>◉</span> Weight & nutrition</a>
+        <a class="nav-link" href="#routines" data-section="routines"><span>✳</span> Hair & skincare</a>
+        <a class="nav-link" href="#study" data-section="study"><span>▤</span> Study</a>
+        <a class="nav-link" href="#supplements" data-section="supplements"><span>✣</span> Supplements</a>
+        <a class="nav-link" href="#weekly" data-section="weekly"><span>▥</span> Weekly reviews</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="side-note"><span class="tiny-dot"></span> Small steps, repeated.</div>
+        <button class="text-button" id="exportBtn">↓ Export my data</button>
+        <label class="text-button file-label">↑ Import data<input type="file" id="importInput" accept="application/json,.json" hidden></label>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+        <div><div class="eyebrow" id="todayLabel">YOUR JOURNEY</div><div class="top-title">A little better, every day.</div></div>
+        <div class="top-actions"><span class="local-pill"><span class="tiny-dot"></span> Personal dashboard</span><button class="primary-btn" id="addLogBtn">＋ Add daily log</button></div>
+      </header>
+
+      <section class="page-section" id="overview">
+        <div class="welcome-row">
+          <div><p class="eyebrow">YOUR OVERVIEW</p><h1>Make progress<br><em>feel visible.</em></h1><p class="muted intro">A gentle place to track the habits that add up over time.</p></div>
+          <div class="quote-card"><span class="quote-mark">“</span><p>Consistency is built from ordinary days.</p><span class="quote-caption">YOUR GLOW-UP JOURNEY</span></div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card featured"><div class="stat-top"><span>Current weight</span><span class="stat-icon">↗</span></div><div class="stat-value" id="currentWeight">— <small>kg</small></div><div class="stat-foot"><span id="weightDelta">Goal: set privately</span><span class="mini-tag">BODY</span></div><div class="progress-track"><div class="progress-fill" id="weightProgress" style="width:0%"></div></div><div class="progress-caption" id="weightProgressText">Add a private baseline and target in your local copy</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Today's calories</span><span class="stat-icon">◌</span></div><div class="stat-value" id="todayCalories">— <small>kcal</small></div><div class="stat-foot"><span>Target: set privately</span><span class="mini-tag">NUTRITION</span></div><div class="progress-track"><div class="progress-fill" id="calorieProgress"></div></div><div class="progress-caption" id="calorieCaption">Add a daily log to begin</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Today's protein</span><span class="stat-icon">⌁</span></div><div class="stat-value" id="todayProtein">— <small>g</small></div><div class="stat-foot"><span>Target: set privately</span><span class="mini-tag">NUTRITION</span></div><div class="progress-track"><div class="progress-fill" id="proteinProgress"></div></div><div class="progress-caption" id="proteinCaption">Add a daily log to begin</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Study today</span><span class="stat-icon">⌂</span></div><div class="stat-value" id="todayStudy">— <small>hrs</small></div><div class="stat-foot"><span>Hours logged</span><span class="mini-tag">FOCUS</span></div><div class="progress-track"><div class="progress-fill" id="studyProgress"></div></div><div class="progress-caption" id="studyCaption">Add a daily log to begin</div></article>
+        </div>
+
+        <div class="content-grid">
+          <article class="panel chart-panel"><div class="panel-heading"><div><p class="eyebrow">BODY TREND</p><h2>Your weight journey</h2></div><span class="subtle-chip">Daily entries</span></div><div id="weightChart" class="chart-area"><div class="empty-state">Your weight chart will grow as you add morning measurements.</div></div><div class="chart-legend"><span><i class="legend-dot sage"></i> Weight</span><span class="muted">Goal: set privately</span></div></article>
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">TODAY'S RHYTHM</p><h2>Habit snapshot</h2></div><span class="date-chip" id="snapshotDate">Today</span></div><div class="habit-list" id="habitSnapshot"><div class="empty-state compact">Your daily habits will appear here after your first log.</div></div></article>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">YOUR SYSTEM</p><h2>Track what matters</h2></div><span class="muted">Six parts of one journey</span></div>
+        <div class="module-grid">
+          <a class="module-card" href="#body"><span class="module-icon">◉</span><strong>Body & nutrition</strong><span>Weight, calories and protein</span><b>Explore →</b></a>
+          <a class="module-card" href="#routines"><span class="module-icon">✳</span><strong>Hair & skincare</strong><span>Daily and weekly routines</span><b>Explore →</b></a>
+          <a class="module-card" href="#study"><span class="module-icon">▤</span><strong>Study focus</strong><span>Daily hours and weekly totals</span><b>Explore →</b></a>
+          <a class="module-card" href="#supplements"><span class="module-icon">✣</span><strong>Supplements</strong><span>Track your prescribed schedule</span><b>Explore →</b></a>
+        </div>
+      </section>
+
+      <section class="page-section hidden" id="body">
+        <div class="page-heading"><p class="eyebrow">BODY & NUTRITION</p><h1>Progress, not perfection.</h1><p class="muted">Track morning weight and daily nutrition without judging individual days.</p></div>
+        <div class="stats-grid two">
+          <article class="stat-card"><div class="stat-top"><span>Current weight</span><span class="mini-tag">KG</span></div><div class="stat-value" id="bodyWeight">— <small>kg</small></div><div class="stat-foot"><span>Target: set privately</span><span id="remainingWeight">Set a private target</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Nutrition targets</span><span class="mini-tag">DAILY</span></div><div class="target-pair"><div><b>Set</b><small>kcal target privately</small></div><div><b>Set</b><small>protein target privately</small></div></div><div class="stat-foot"><span>Set your targets in your private copy</span></div></article>
+        </div>
+        <article class="panel"><div class="panel-heading"><div><p class="eyebrow">WEIGHT HISTORY</p><h2>Morning measurements</h2></div></div><div id="bodyWeightChart" class="chart-area"><div class="empty-state">No historical measurements yet. Add a measurement when ready.</div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Weight</th><th>Calories</th><th>Protein</th></tr></thead><tbody id="bodyTable"><tr><td colspan="4" class="empty-cell">Daily logs will appear here.</td></tr></tbody></table></div></article>
+      </section>
+
+      <section class="page-section hidden" id="routines">
+        <div class="page-heading"><p class="eyebrow">PERSONAL CARE</p><h1>Care, consistently.</h1><p class="muted">These are routine reminders from your notes, not medical instructions.</p></div>
+        <div class="content-grid">
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">HAIRCARE</p><h2>Your hair routine</h2></div><span class="subtle-chip">Track daily</span></div><div class="routine-row"><span class="routine-symbol">◌</span><div><b>Hair treatment</b><small>Track your own routine privately</small></div></div><div class="routine-row"><span class="routine-symbol">✳</span><div><b>Scalp care</b><small>Track your own routine privately</small></div></div><div class="routine-row"><span class="routine-symbol">✣</span><div><b>Hair supplement</b><small>Track your own routine privately</small></div></div></article>
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">SKINCARE</p><h2>Your skin routine</h2></div><span class="subtle-chip">Track daily / weekly</span></div><div class="routine-row"><span class="routine-symbol">○</span><div><b>Face wash</b><small>Daily</small></div></div><div class="routine-row"><span class="routine-symbol">◇</span><div><b>Weekly skincare</b><small>Track your own routine privately</small></div></div><div class="routine-row"><span class="routine-symbol">✧</span><div><b>Optional skincare tool</b><small>Follow appropriate product and professional safety guidance</small></div></div><div class="routine-row"><span class="routine-symbol">♡</span><div><b>Lip care</b><small>Track your own routine privately</small></div></div></article>
+        </div>
+        <div class="notice"><b>Care reminder:</b> Follow product instructions and appropriate professional guidance for any treatment or skincare tool. This dashboard is a habit tracker, not medical advice.</div>
+      </section>
+
+      <section class="page-section hidden" id="study">
+        <div class="page-heading"><p class="eyebrow">STUDY FOCUS</p><h1>Show up for your goals.</h1><p class="muted">Record focused study hours and look at the weekly pattern.</p></div>
+        <div class="stats-grid two"><article class="stat-card"><div class="stat-top"><span>Total hours logged</span><span class="mini-tag">ALL TIME</span></div><div class="stat-value" id="allStudy">0 <small>hrs</small></div><div class="stat-foot"><span>Across recorded days</span></div></article><article class="stat-card"><div class="stat-top"><span>Last 7 days</span><span class="mini-tag">WEEK</span></div><div class="stat-value" id="weekStudy">0 <small>hrs</small></div><div class="stat-foot"><span>Recorded study time</span></div></article></div>
+        <article class="panel"><div class="panel-heading"><div><p class="eyebrow">STUDY HISTORY</p><h2>Recent study sessions</h2></div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Hours</th><th>Note</th></tr></thead><tbody id="studyTable"><tr><td colspan="3" class="empty-cell">Your study logs will appear here.</td></tr></tbody></table></div></article>
+      </section>
+
+      <section class="page-section hidden" id="supplements">
+        <div class="page-heading"><p class="eyebrow">SUPPLEMENT TRACKER</p><h1>Keep your schedule visible.</h1><p class="muted">Track what you report taking. This page does not prescribe, adjust or validate doses.</p></div>
+        <div class="notice warning"><b>Privacy note:</b> Keep individual supplement names, doses and prescribed schedules in your private records rather than in this public source repository. Follow your clinician's instructions.</div>
+        <article class="panel"><div class="panel-heading"><div><p class="eyebrow">SCHEDULED SUPPLEMENT</p><h2>Private schedule tracker</h2></div><span class="subtle-chip">Details kept private</span></div><p class="muted">Your daily supplement check-ins and any prescribed timing are stored in your private Notion reports. This public website does not publish dose amounts or schedules.</p></article>
+        <div class="content-grid">
+          <article class="panel"><p class="eyebrow">OTHER SUPPLEMENTS</p><h2>Daily tracking</h2><div class="routine-row"><span class="routine-symbol">B</span><div><b>Daily supplement</b><small>Track completion in your private report</small></div></div><div class="routine-row"><span class="routine-symbol">Bi</span><div><b>Additional supplement</b><small>Track completion in your private report</small></div></div></article>
+          <article class="panel"><p class="eyebrow">TRACKING PRINCIPLE</p><h2>No dose guessing.</h2><p class="muted">The tracker can show your reported schedule and reminders. It cannot determine whether a supplement is needed, whether a dose is safe for you, or how to handle a missed dose.</p></article>
+        </div>
+      </section>
+
+      <section class="page-section hidden" id="weekly">
+        <div class="page-heading"><p class="eyebrow">WEEKLY REFLECTION</p><h1>Notice the patterns.</h1><p class="muted">Your weekly summary can be viewed in your private Notion archive.</p></div>
+        <article class="panel"><div class="panel-heading"><div><p class="eyebrow">WEEKLY HISTORY</p><h2>Weekly summaries</h2></div><span class="subtle-chip">Manual updates</span></div><div id="weeklyCards" class="weekly-grid"><div class="empty-state">No weekly reviews added yet. Ask your Glow Up Coach for a WEEKLY REPORT.</div></div></article>
+        <article class="panel update-help"><p class="eyebrow">HOW TO UPDATE</p><h2>Your Sunday workflow</h2><ol><li>Open your ChatGPT Glow Up Coach project.</li><li>Type <code>WEEKLY REPORT</code> and provide your seven daily reports.</li><li>Keep personal weekly measurements in your private Notion archive, not in this public repository.</li><li>Paste the new weekly object into <code>weeklyReports</code> in that file, then refresh this website.</li></ol><p class="muted small-text">Daily logs added through this website stay in this browser. Export your data regularly as a backup. Personal weekly reports should remain in your private Notion workspace.</p></article>
+      </section>
+
+      <footer class="footer">Made for steady progress <span>·</span> Your data stays in this browser unless you export it.</footer>
+    </main>
+  </div>
+
+  <dialog id="logDialog" class="log-dialog">
+    <form method="dialog" id="dailyForm">
+      <div class="dialog-head"><div><p class="eyebrow">DAILY CHECK-IN</p><h2>Add your day</h2></div><button class="close-btn" value="cancel" aria-label="Close">×</button></div>
+      <div class="form-grid">
+        <label>Date<input type="date" id="logDate" required></label>
+        <label>Morning weight (kg)<input type="number" id="logWeight" min="20" max="300" step="0.1" placeholder="Optional"></label>
+        <label>Calories (kcal)<input type="number" id="logCalories" min="0" max="10000" step="1" placeholder="Enter privately"></label>
+        <label>Protein (g)<input type="number" id="logProtein" min="0" max="500" step="1" placeholder="Enter privately"></label>
+        <label>Study hours<input type="number" id="logStudy" min="0" max="24" step="0.25" placeholder="e.g. 4.5"></label>
+        <label>Sleep (hours)<input type="number" id="logSleep" min="0" max="24" step="0.25" placeholder="Optional"></label>
+      </div>
+      <div class="check-section"><h3>Haircare & skincare</h3><div class="check-grid">
+        <label class="check"><input type="checkbox" id="hFaceWash"> Face wash</label>
+        <label class="check"><input type="checkbox" id="hHairTreatment"> Hair treatment</label>
+        <label class="check"><input type="checkbox" id="hScalpCare"> Scalp care</label>
+        <label class="check"><input type="checkbox" id="hHairSupplement"> Hair supplement</label>
+        <label class="check"><input type="checkbox" id="hWeeklyMask"> Weekly skincare</label>
+        <label class="check"><input type="checkbox" id="hExfoliation"> Exfoliation</label>
+        <label class="check"><input type="checkbox" id="hSkinTool"> Skincare tool</label>
+        <label class="check"><input type="checkbox" id="hLipCare"> Lip care</label>
+      </div></div>
+      <div class="check-section"><h3>Supplements</h3><div class="check-grid">
+        <label class="check"><input type="checkbox" id="sSupplementA"> Daily supplement</label>
+        <label class="check"><input type="checkbox" id="sScheduled"> Scheduled supplement (only if due)</label>
+      </div></div>
+      <label class="full-label">Notes / anything different<textarea id="logNotes" rows="3" placeholder="Optional: workout, mood, missed habits, reason, unusual day..."></textarea></label>
+      <div class="dialog-actions"><button type="button" class="secondary-btn" id="cancelLog">Cancel</button><button type="submit" class="primary-btn">Save daily log</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>

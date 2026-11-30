@@ -53,7 +53,7 @@ export function initNavigation(){
       void section.offsetWidth;
       section.classList.add("is-entering");
       if(writeHash)history.replaceState(null,"","#"+nextId);
-      closeSidebar(false);
+      closeSidebar(true);
       updateIndicator();
       window.scrollTo({top:0,behavior:reduceMotion.matches?"auto":"smooth"});
     };
@@ -88,7 +88,10 @@ export function initNavigation(){
     const id=window.location.hash.slice(1);
     if(id)updateSection(id,{transition:false});
   });
-  window.addEventListener("resize",updateIndicator,{passive:true});
+  window.addEventListener("resize",()=>{
+    updateIndicator();
+    if(window.innerWidth>760)closeSidebar(false);
+  },{passive:true});
   if("ResizeObserver" in window){
     const observer=new ResizeObserver(updateIndicator);
     observer.observe(nav);

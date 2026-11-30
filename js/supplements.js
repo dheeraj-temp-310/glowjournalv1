@@ -160,18 +160,93 @@ function renderHistoryTable(logs){
   }).join("");
 }
 
+const VITAMIN_D_WEEKLY_DATES=[
+  "2026-11-29",
+  "2026-12-06",
+  "2026-12-13",
+  "2026-12-20"
+];
+const VITAMIN_D_FORTNIGHTLY_DATES=[
+  "2027-01-03",
+  "2027-01-17",
+  "2027-01-31",
+  "2027-02-14"
+];
+const VITAMIN_D_FOUR_WEEK_START="2027-03-07";
+const VITAMIN_D_FOUR_WEEK_COUNT=100;
+const VITAMIN_D_INTERVAL_DAYS=28;
+
+function addDaysISO(date,days){
+  const [year,month,day]=date.split("-").map(Number);
+  return new Date(Date.UTC(year,month-1,day+days)).toISOString().slice(0,10);
+}
+
+function createDateSeries(start,count,intervalDays){
+  return Array.from({length:count},(_,index)=>addDaysISO(start,index*intervalDays));
+}
+
+function renderDatePills(dates){
+  return '<div class="vitamin-d-date-pills">'+dates.map(date=>
+    '<span class="vitamin-d-date-pill">'+formatDate(date)+'</span>'
+  ).join("")+'</div>';
+}
+
 function renderScheduleCards(profile){
   const section=document.getElementById("supplementSchedules");
   const container=document.getElementById("supplementScheduleCards");
   if(!section||!container)return;
-  const schedules=Array.isArray(profile?.supplements)?profile.supplements:[];
-  if(!schedules.length){
-    section.hidden=true;
-    container.innerHTML="";
-    return;
-  }
+
+  const fourWeekDates=createDateSeries(
+    VITAMIN_D_FOUR_WEEK_START,
+    VITAMIN_D_FOUR_WEEK_COUNT,
+    VITAMIN_D_INTERVAL_DAYS
+  );
+  const allDates=[
+    ...VITAMIN_D_WEEKLY_DATES,
+    ...VITAMIN_D_FORTNIGHTLY_DATES,
+    ...fourWeekDates
+  ];
+  const nextDate=allDates.find(date=>date>=todayISO())||null;
+  const finalFourWeekDate=fourWeekDates[fourWeekDates.length-1];
+  const fourWeekList=fourWeekDates.map((date,index)=>
+    '<li><span class="vitamin-d-dose-number">'+(index+1)+'</span><time datetime="'+date+'">'+formatDate(date)+'</time></li>'
+  ).join("");
+
+  const vitaminDCard=
+    '<article class="supplement-schedule-card vitamin-d-schedule-card">'+
+      '<div class="vitamin-d-schedule-top">'+
+        '<div><strong>Vitamin D</strong><span>Planned dates based on the schedule you provided</span></div>'+
+        '<span class="vitamin-d-next">'+(nextDate?'Next planned · '+formatDate(nextDate):'No upcoming dates')+'</span>'+
+      '</div>'+
+      '<div class="vitamin-d-phases">'+
+        '<section class="vitamin-d-phase">'+
+          '<span class="vitamin-d-phase-label">Phase 1 · Weekly</span>'+
+          '<strong>Every 7 days · 4 dates</strong>'+
+          renderDatePills(VITAMIN_D_WEEKLY_DATES)+
+        '</section>'+
+        '<section class="vitamin-d-phase">'+
+          '<span class="vitamin-d-phase-label">Phase 2 · Fortnightly</span>'+
+          '<strong>Every 14 days · 4 dates</strong>'+
+          renderDatePills(VITAMIN_D_FORTNIGHTLY_DATES)+
+        '</section>'+
+        '<section class="vitamin-d-phase vitamin-d-phase--monthly">'+
+          '<span class="vitamin-d-phase-label">Phase 3 · Four-week cycle</span>'+
+          '<strong>Every 28 days · 100 planned dates</strong>'+
+          '<span>Starts '+formatDate(VITAMIN_D_FOUR_WEEK_START)+' and ends '+formatDate(finalFourWeekDate)+'</span>'+
+          '<span>7 March 2027 is counted as date 1 of the 100.</span>'+
+        '</section>'+
+      '</div>'+
+      '<details class="vitamin-d-all-dates">'+
+        '<summary>View all 100 four-weekly dates</summary>'+
+        '<ol class="vitamin-d-date-list">'+fourWeekList+'</ol>'+
+      '</details>'+
+    '</article>';
+
+  const extraSchedules=(Array.isArray(profile?.supplements)?profile.supplements:[])
+    .filter(item=>String(item.name||"").toLowerCase()!=="vitamin d")
+    .map(item=>'<article class="supplement-schedule-card"><strong>'+escapeHTML(item.name||"")+'</strong>'+(item.dose?'<span>'+escapeHTML(item.dose)+'</span>':"")+(item.schedule?'<span>'+escapeHTML(item.schedule)+'</span>':"")+(item.note?'<p>'+escapeHTML(item.note)+'</p>':"")+'</article>');
   section.hidden=false;
-  container.innerHTML=schedules.map(item=>'<article class="supplement-schedule-card"><strong>'+escapeHTML(item.name||"")+'</strong>'+(item.dose?'<span>'+escapeHTML(item.dose)+'</span>':"")+(item.schedule?'<span>'+escapeHTML(item.schedule)+'</span>':"")+(item.note?'<p>'+escapeHTML(item.note)+'</p>':"")+'</article>').join("");
+  container.innerHTML=[vitaminDCard,...extraSchedules].join("");
 }
 
 export function renderSupplements(logs,profile){

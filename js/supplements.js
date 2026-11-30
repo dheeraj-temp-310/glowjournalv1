@@ -254,7 +254,7 @@ function renderDatePills(dates){
   ).join("")+'</div>';
 }
 
-function renderScheduleCards(profile){
+function renderScheduleCards(profile,logs=[]){
   const section=document.getElementById("supplementSchedules");
   const container=document.getElementById("supplementScheduleCards");
   if(!section||!container)return;
@@ -269,7 +269,10 @@ function renderScheduleCards(profile){
     ...VITAMIN_D_FORTNIGHTLY_DATES,
     ...fourWeekDates
   ];
-  const nextDate=allDates.find(date=>date>=todayISO())||null;
+  const today=todayISO();
+  const todayLog=logs.find(log=>log.date===today)||null;
+  const todayDoseTaken=isVitaminDScheduledDate(today)&&getHabitStatus(todayLog,"vitaminD")==="completed";
+  const nextDate=allDates.find(date=>todayDoseTaken?date>today:date>=today)||null;
   const finalFourWeekDate=fourWeekDates[fourWeekDates.length-1];
   const fourWeekList=fourWeekDates.map((date,index)=>
     '<li><span class="vitamin-d-dose-number">'+(index+1)+'</span><time datetime="'+date+'">'+formatDate(date)+'</time></li>'
@@ -321,5 +324,5 @@ export function renderSupplements(logs,profile){
     vitaminDScheduleCard(logs)
   ].join("");
   renderHistoryTable(logs);
-  renderScheduleCards(profile);
+  renderScheduleCards(profile,logs);
 }

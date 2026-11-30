@@ -123,9 +123,10 @@ function renderStats(data,rows){
   $("snapshotDate").textContent=day?formatDate(day.date):formatDate(todayISO());
 
   $("habitSnapshot").innerHTML=day
-    ?habitSnapshotItems(day).map(([name,status])=>
-      '<div class="habit-item"><span>'+name+'</span><span class="status '+(status==="completed"?"":"off")+'">'+snapshotLabel(status)+'</span></div>'
-    ).join("")
+    ?habitSnapshotItems(day).map(([name,status])=>{
+      const statusClass=status==="completed"?"taken":status==="not_completed"?"not-taken":status==="partial"?"partial":status==="not_due"?"not-due":"not-reported";
+      return '<div class="habit-item"><span>'+name+'</span><span class="status status-pill--'+statusClass+'">'+snapshotLabel(status)+'</span></div>';
+    }).join("")
     :'<div class="empty-state compact">Your daily habits will appear here after your first log.</div>';
 }
 

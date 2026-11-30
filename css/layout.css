@@ -10,8 +10,9 @@
     flex-direction:column;
     padding:var(--space-3) var(--space-2) var(--space-2);
     border:1px solid var(--color-glass-border);
-    border-radius:var(--radius-xl);
-    background:var(--color-glass);
+    border-radius:22px;
+    background:var(--color-glass); background-clip:padding-box;
+    isolation:isolate;
     -webkit-backdrop-filter:blur(var(--blur-glass)) saturate(180%);
     backdrop-filter:blur(var(--blur-glass)) saturate(180%);
     box-shadow:var(--shadow-glass),inset 0 1px 0 var(--color-glass-highlight);

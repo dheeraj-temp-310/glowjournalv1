@@ -72,6 +72,8 @@
   .top-actions { display:flex; align-items:center; gap:13px; }
   .mobile-menu { display:none; }
   .page-section { padding:36px 0 12px; }
+  .page-section#body { padding-top:40px; }
+  .body-summary-grid { margin-bottom:24px; }
   .page-heading { display:grid; gap:10px; margin:20px 0 28px; }
   .page-heading h1,.welcome-row h1 { margin:0; font-size:var(--type-display); font-weight:690; line-height:1.04; letter-spacing:-.065em; }
   .page-heading p:last-child { margin:0; }

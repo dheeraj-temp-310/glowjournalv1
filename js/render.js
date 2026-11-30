@@ -117,6 +117,8 @@ function renderStats(data,rows){
   const weightRows=rows.filter(row=>row.weightKg!=null);
   const weight=weightRows.length?Number(weightRows[weightRows.length-1].weightKg):(data.profile.startingWeightKg??null);
   const day=rows.find(row=>row.date===todayISO())||rows[rows.length-1]||null;
+  const latestCaloriesRow=rows.slice().reverse().find(row=>row.caloriesKcal!==null&&row.caloriesKcal!==undefined);
+  const latestProteinRow=rows.slice().reverse().find(row=>row.proteinG!==null&&row.proteinG!==undefined);
   const goal=data.profile.goalWeightKg??null;
   const start=data.profile.startingWeightKg??null;
   const averages=lastSevenAverages(rows);
@@ -132,6 +134,10 @@ function renderStats(data,rows){
 
   $("currentWeight").innerHTML=(weight===null?"—":weight.toFixed(1))+" <small>kg</small>";
   $("bodyWeight").innerHTML=(weight===null?"—":weight.toFixed(1))+" <small>kg</small>";
+  $("bodyLatestCalories").innerHTML=(latestCaloriesRow?latestCaloriesRow.caloriesKcal:"—")+" <small>kcal</small>";
+  $("bodyLatestProtein").innerHTML=(latestProteinRow?latestProteinRow.proteinG:"—")+" <small>g</small>";
+  $("bodyCaloriesDate").textContent=latestCaloriesRow?"Logged "+formatDate(latestCaloriesRow.date):"No calories logged yet";
+  $("bodyProteinDate").textContent=latestProteinRow?"Logged "+formatDate(latestProteinRow.date):"No protein logged yet";
   $("weightDelta").textContent=goal===null?"Goal not set":"Goal: "+goal+" kg";
   $("weightProgress").style.width=progress+"%";
   $("weightProgressText").textContent=(weight!==null&&goal!==null&&start!==null)

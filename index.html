@@ -63,7 +63,7 @@
         </div>
         <article class="panel task-detail-history">
           <div class="panel-heading"><div><p class="eyebrow">PAST ACTIVITY</p><h2>Full history</h2></div><span class="subtle-chip" id="taskDetailHistoryCount">—</span></div>
-          <div class="table-wrap"><table><thead><tr><th>Date</th><th>Day</th><th>Status</th></tr></thead><tbody id="taskDetailHistoryBody"><tr><td colspan="3" class="empty-cell">No history yet.</td></tr></tbody></table></div>
+          <div class="table-wrap"><table><thead><tr><th>Date</th><th>Day</th><th id="taskDetailHistoryStatusHeading">Status</th></tr></thead><tbody id="taskDetailHistoryBody"><tr><td colspan="3" class="empty-cell">No history yet.</td></tr></tbody></table></div>
         </article>
       </section>
 
@@ -97,14 +97,14 @@
             <div class="stat-foot"><span>Target not set</span><span id="remainingWeight">Set a target</span></div>
             <div class="stat-average" id="bodyWeightAverage7d">7-day average · —</div>
           </article>
-          <article class="stat-card">
-            <div class="stat-top"><span>Latest calories</span><span class="mini-tag">KCAL</span></div>
+          <article class="stat-card task-open metric-stat-card" data-task-id="calories" role="button" tabindex="0" aria-label="Open calories details">
+            <div class="stat-top"><span>Latest calories</span><span class="metric-card-action"><span class="mini-tag">KCAL</span><span aria-hidden="true">↗</span></span></div>
             <div class="stat-value" id="bodyLatestCalories">— <small>kcal</small></div>
             <div class="stat-foot"><span id="bodyCaloriesDate">Latest logged day</span></div>
             <div class="stat-average" id="bodyCaloriesAverage7d">7-day average · —</div>
           </article>
-          <article class="stat-card">
-            <div class="stat-top"><span>Latest protein</span><span class="mini-tag">GRAMS</span></div>
+          <article class="stat-card task-open metric-stat-card" data-task-id="protein" role="button" tabindex="0" aria-label="Open protein details">
+            <div class="stat-top"><span>Latest protein</span><span class="metric-card-action"><span class="mini-tag">GRAMS</span><span aria-hidden="true">↗</span></span></div>
             <div class="stat-value" id="bodyLatestProtein">— <small>g</small></div>
             <div class="stat-foot"><span id="bodyProteinDate">Latest logged day</span></div>
             <div class="stat-average" id="bodyProteinAverage7d">7-day average · —</div>

@@ -470,6 +470,10 @@
   .task-summary-card span { color:var(--color-muted); font-size:10px; }
   .task-summary-card strong { color:var(--color-text); font-size:17px; font-weight:700; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
   .task-detail-grid { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); gap:18px; margin-bottom:20px; align-items:start; }
+  .task-detail-grid > .panel { min-width:0; width:100%; box-sizing:border-box; }
+  .task-detail-schedule,.task-schedule-empty { min-width:0; max-width:100%; }
+  .task-schedule-empty p { max-width:100%; white-space:normal; overflow-wrap:anywhere; line-height:1.65; }
+  .metric-week-scroll { display:block; min-width:0; max-width:100%; overflow-x:auto; overscroll-behavior-inline:contain; }
   .task-week-visual { display:grid; gap:16px; }
   .task-week-summary { color:var(--color-muted); font-size:10px; line-height:1.7; }
   .metric-week-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:8px; align-items:end; }

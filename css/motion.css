@@ -30,9 +30,6 @@
     @keyframes fade-out-soft { to { opacity:0; filter:blur(2px); } }
     @keyframes fade-in-soft { from { opacity:0; filter:blur(2px); transform:translateY(7px); } to { opacity:1; filter:blur(0); transform:translateY(0); } }
   }
-  @media (hover:hover) and (pointer:fine) {
-    .stat-card:hover,.module-card:hover { border-color:var(--color-glass-highlight); box-shadow:var(--shadow-hover); }
-  }
   @media (pointer:coarse) {
     .stat-card::before,.stat-card::after,.module-card::before,.module-card::after { display:none; }
     .primary-btn:active,.secondary-btn:active,.close-btn:active { transform:scale(.985); }

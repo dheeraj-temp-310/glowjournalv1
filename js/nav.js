@@ -26,16 +26,20 @@ export function initNavigation(){
   }
 
   function closeSidebar(restoreFocus=false){
+    const wasOpen=sidebar.classList.contains("open");
     sidebar.classList.remove("open");
     backdrop.classList.remove("is-visible");
     menuButton.setAttribute("aria-expanded","false");
-    if(restoreFocus)menuButton.focus();
+    if(window.innerWidth<=760)sidebar.inert=true;
+    if(restoreFocus&&wasOpen&&window.innerWidth<=760)menuButton.focus();
   }
 
   function openSidebar(){
+    sidebar.inert=false;
     sidebar.classList.add("open");
     backdrop.classList.add("is-visible");
     menuButton.setAttribute("aria-expanded","true");
+    requestAnimationFrame(()=>nav.querySelector(".nav-link.active")?.focus());
   }
 
   function updateSection(id,{writeHash=false,transition=true}={}){
@@ -90,7 +94,12 @@ export function initNavigation(){
   });
   window.addEventListener("resize",()=>{
     updateIndicator();
-    if(window.innerWidth>760)closeSidebar(false);
+    if(window.innerWidth>760){
+      sidebar.inert=false;
+      closeSidebar(false);
+    }else if(!sidebar.classList.contains("open")){
+      sidebar.inert=true;
+    }
   },{passive:true});
   if("ResizeObserver" in window){
     const observer=new ResizeObserver(updateIndicator);
@@ -99,6 +108,7 @@ export function initNavigation(){
   }
   if(document.fonts?.ready)document.fonts.ready.then(updateIndicator);
   const initial=window.location.hash.slice(1)||"overview";
+  if(window.innerWidth<=760)sidebar.inert=true;
   updateSection(initial,{transition:false});
   requestAnimationFrame(updateIndicator);
 }

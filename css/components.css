@@ -189,10 +189,42 @@
   .task-open-chevron { color:var(--color-accent-strong); font-size:12px; opacity:.72; }
   .task-open:focus-visible { outline:2px solid var(--color-accent-strong); outline-offset:3px; border-radius:8px; }
   .habit-item.task-open {
-    width:100%; border:0; border-bottom:1px solid var(--color-line); background:transparent;
-    color:var(--color-text); font:inherit; text-align:left; cursor:pointer;
+    display:grid; grid-template-columns:minmax(0,1fr) auto 28px;
+    align-items:center; column-gap:12px;
+    width:100%; min-height:50px; margin:0 -10px; padding:8px 10px;
+    border:0; border-bottom:1px solid var(--color-line); border-radius:10px;
+    background:transparent; color:var(--color-text);
+    font-family:inherit; font-size:12px; font-weight:500; line-height:1.35;
+    text-align:left; cursor:pointer;
+    transition:background var(--duration-fast) ease,border-color var(--duration-fast) ease;
   }
-  .habit-item.task-open:hover { background:var(--color-hover); }
+  .habit-item.task-open:hover {
+    border-bottom-color:var(--color-glass-border);
+    background:var(--color-hover);
+  }
+  .habit-item.task-open > .status {
+    justify-self:end; min-height:28px; padding:6px 11px;
+    font-size:10px; line-height:1; font-weight:700;
+  }
+  .habit-item.task-open .task-open-chevron {
+    display:grid; width:26px; height:26px; place-items:center;
+    border:1px solid var(--color-line); border-radius:9px;
+    background:var(--color-glass-soft); color:var(--color-accent-strong);
+    font-size:13px; font-weight:700; line-height:1; opacity:.9;
+    transition:background var(--duration-fast) ease,border-color var(--duration-fast) ease,transform var(--duration-fast) ease;
+  }
+  .habit-item.task-open:hover .task-open-chevron {
+    border-color:var(--color-accent-strong); background:var(--color-accent-soft);
+    transform:translate(1px,-1px);
+  }
+  .habit-item.task-open:focus-visible {
+    outline:2px solid var(--color-accent-strong); outline-offset:2px;
+  }
+  @media(max-width:420px) {
+    .habit-item.task-open { grid-template-columns:minmax(0,1fr) auto 25px; column-gap:7px; }
+    .habit-item.task-open > .status { padding-inline:8px; font-size:9px; }
+    .habit-item.task-open .task-open-chevron { width:24px; height:24px; }
+  }
   .tracking-row:last-child { border-bottom:0; }
   .tracking-row__top { display:flex; min-height:32px; align-items:center; justify-content:space-between; gap:12px; }
   .tracking-row__name { font-size:13px; font-weight:640; letter-spacing:-.01em; }

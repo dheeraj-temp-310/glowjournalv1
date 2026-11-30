@@ -124,7 +124,7 @@ function supplementCard(item,logs,todayLog){
   return `
     <article class="supplement-card supplement-card--${item.className}">
       <div class="supplement-card__head">
-        <h2 class="supplement-card__title">${item.name}</h2>
+        <button type="button" class="supplement-card__title task-open" data-task-id="${item.key}" aria-label="Open ${item.name} details">${item.name}<span aria-hidden="true">↗</span></button>
         ${renderStatusPill(status,{supplement:true})}
       </div>
       <div class="supplement-card__metrics">
@@ -220,12 +220,20 @@ const VITAMIN_D_FOUR_WEEK_START="2027-03-07";
 const VITAMIN_D_FOUR_WEEK_COUNT=100;
 const VITAMIN_D_INTERVAL_DAYS=28;
 
+export function getVitaminDSchedule(){
+  const fourWeekly=createDateSeries(VITAMIN_D_FOUR_WEEK_START,VITAMIN_D_FOUR_WEEK_COUNT,VITAMIN_D_INTERVAL_DAYS);
+  return {
+    weekly:[...VITAMIN_D_WEEKLY_DATES],
+    fortnightly:[...VITAMIN_D_FORTNIGHTLY_DATES],
+    fourWeekly,
+    allDates:[...VITAMIN_D_WEEKLY_DATES,...VITAMIN_D_FORTNIGHTLY_DATES,...fourWeekly].sort(),
+    intervalDays:VITAMIN_D_INTERVAL_DAYS,
+    fourWeeklyCount:VITAMIN_D_FOUR_WEEK_COUNT
+  };
+}
+
 function allVitaminDDates(){
-  return [
-    ...VITAMIN_D_WEEKLY_DATES,
-    ...VITAMIN_D_FORTNIGHTLY_DATES,
-    ...createDateSeries(VITAMIN_D_FOUR_WEEK_START,VITAMIN_D_FOUR_WEEK_COUNT,VITAMIN_D_INTERVAL_DAYS)
-  ].sort();
+  return getVitaminDSchedule().allDates;
 }
 
 export function isVitaminDScheduledDate(date){
@@ -281,7 +289,7 @@ function renderScheduleCards(profile,logs=[]){
   const vitaminDCard=
     '<article class="supplement-schedule-card vitamin-d-schedule-card">'+
       '<div class="vitamin-d-schedule-top">'+
-        '<div><strong>Vitamin D</strong><span>Planned dates based on the schedule you provided</span></div>'+
+        '<div><button type="button" class="supplement-card__title task-open" data-task-id="vitaminD" aria-label="Open Vitamin D details">Vitamin D <span aria-hidden="true">↗</span></button><span>Planned dates based on the schedule you provided</span></div>'+
         '<span class="vitamin-d-next">'+(nextDate?'Next planned · '+formatDate(nextDate):'No upcoming dates')+'</span>'+
       '</div>'+
       '<div class="vitamin-d-phases">'+

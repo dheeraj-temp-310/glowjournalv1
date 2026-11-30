@@ -214,6 +214,11 @@ export function initTaskDetails(getLogs){
     sections.forEach(section=>section.classList.toggle("hidden",section.id!==parentSectionId));
     isOpen=false;
     currentTaskId=null;
+    const url=new URL(window.location.href);
+    if(url.searchParams.has("task")){
+      url.searchParams.delete("task");
+      history.replaceState(history.state,"",url);
+    }
     window.scrollTo({top:0,behavior:"smooth"});
   }
 

@@ -16,7 +16,13 @@
       "proteinG": 85,
       "studyHours": 1,
       "sleepHours": null,
-      "habits": {},
+      "habits": {
+        "faceWash": "not_completed",
+        "scalpMassage": "completed",
+        "charcoalMask": "completed",
+        "faceScrub": "not_due",
+        "gheeLips": "not_completed"
+      },
       "notes": ""
     }
   ],

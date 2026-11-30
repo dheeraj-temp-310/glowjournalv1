@@ -32,6 +32,8 @@
   }
   @media (pointer:coarse) {
     .stat-card::before,.stat-card::after,.module-card::before,.module-card::after { display:none; }
+    .text-button,.check { min-height:44px; }
+    .check { padding-block:4px; }
     .primary-btn:active,.secondary-btn:active,.close-btn:active { transform:scale(.985); }
   }
   @media (prefers-reduced-motion:reduce) {

@@ -1,7 +1,35 @@
-import {escapeHTML,formatDate,getHabitStatus,todayISO} from "./data.js";
+import {escapeHTML,formatDate,getHabitStatus,shiftDate,todayISO} from "./data.js";
 import {renderHaircare,renderSupplements} from "./supplements.js";
 
 const $=id=>document.getElementById(id);
+
+function averageForField(rows,field){
+  const values=rows
+    .map(row=>row[field])
+    .filter(value=>value!==null&&value!==undefined&&value!==""&&Number.isFinite(Number(value)))
+    .map(Number);
+  return {
+    average:values.length?values.reduce((sum,value)=>sum+value,0)/values.length:null,
+    count:values.length
+  };
+}
+
+function lastSevenAverages(rows){
+  const today=todayISO();
+  const start=shiftDate(today,-6);
+  const windowRows=rows.filter(row=>row.date>=start&&row.date<=today);
+  return {
+    weight:averageForField(windowRows,"weightKg"),
+    calories:averageForField(windowRows,"caloriesKcal"),
+    protein:averageForField(windowRows,"proteinG"),
+    study:averageForField(windowRows,"studyHours")
+  };
+}
+
+function averageLabel(label,result,unit,precision=0){
+  if(result.average===null)return label+" · —";
+  return label+" · "+result.average.toFixed(precision)+" "+unit+" · "+result.count+(result.count===1?" day":" days");
+}
 
 function habitSnapshotItems(log){
   return [
@@ -91,6 +119,14 @@ function renderStats(data,rows){
   const day=rows.find(row=>row.date===todayISO())||rows[rows.length-1]||null;
   const goal=data.profile.goalWeightKg??null;
   const start=data.profile.startingWeightKg??null;
+  const averages=lastSevenAverages(rows);
+  $("weightAverage7d").textContent=averageLabel("7-day average",averages.weight,"kg",1);
+  $("calorieAverage7d").textContent=averageLabel("7-day average",averages.calories,"kcal",0);
+  $("proteinAverage7d").textContent=averageLabel("7-day average",averages.protein,"g",1);
+  $("studyAverage7d").textContent=averageLabel("7-day average",averages.study,"hrs/day",1);
+  $("bodyWeightAverage7d").textContent=averageLabel("7-day average",averages.weight,"kg",1);
+  $("bodyCaloriesAverage7d").textContent=averageLabel("Calories · 7-day avg",averages.calories,"kcal",0);
+  $("bodyProteinAverage7d").textContent=averageLabel("Protein · 7-day avg",averages.protein,"g",1);
   const progress=(weight!==null&&goal!==null&&start!==null&&start!==goal)
     ?Math.max(0,Math.min(100,(start-weight)/(start-goal)*100)):0;
 
@@ -142,10 +178,12 @@ function renderStudy(data,rows){
     '<tr><td>'+formatDate(row.date)+'</td><td>'+row.studyHours+' hrs</td><td>'+escapeHTML(row.notes||"—")+'</td></tr>'
   ).join("")||'<tr><td colspan="3" class="empty-cell">Your study logs will appear here.</td></tr>';
   $("allStudy").innerHTML=rows.reduce((sum,row)=>sum+(row.studyHours||0),0).toFixed(1)+' <small>hrs</small>';
-  const since=new Date();
-  since.setDate(since.getDate()-6);
-  const sinceISO=since.toISOString().slice(0,10);
-  $("weekStudy").innerHTML=rows.filter(row=>row.date>=sinceISO).reduce((sum,row)=>sum+(row.studyHours||0),0).toFixed(1)+' <small>hrs</small>';
+  const sinceISO=shiftDate(todayISO(),-6);
+  const weekRows=rows.filter(row=>row.date>=sinceISO&&row.date<=todayISO());
+  $("weekStudy").innerHTML=weekRows.reduce((sum,row)=>sum+(row.studyHours||0),0).toFixed(1)+' <small>hrs</small>';
+  const average=averageForField(weekRows,"studyHours");
+  $("studyAveragePage").innerHTML=(average.average===null?"—":average.average.toFixed(1))+' <small>hrs</small>';
+  $("studyAverageDays").textContent=average.count+" of 7 days have a study entry";
 }
 
 function renderWeekly(data){

@@ -95,7 +95,9 @@ function currentStreak(logs,key){
   const byDate=new Map(logs.map(log=>[log.date,log]));
   const today=todayISO();
   let cursor=today;
-  if(getHabitStatus(byDate.get(cursor),key)!=="completed"){
+  const todayStatus=getHabitStatus(byDate.get(today),key);
+  if(todayStatus==="not_completed"||todayStatus==="partial")return 0;
+  if(todayStatus!=="completed"){
     cursor=shiftDate(today,-1);
     if(getHabitStatus(byDate.get(cursor),key)!=="completed")return 0;
   }

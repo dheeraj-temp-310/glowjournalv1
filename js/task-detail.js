@@ -126,17 +126,23 @@ function renderMetricSevenDayVisual(taskId,logs){
     const dateObject=new Date(day.date+"T12:00:00");
     const dayName=dateObject.toLocaleDateString("en-IN",{weekday:"short"});
     const dateLabel=dateObject.toLocaleDateString("en-IN",{day:"numeric",month:"short"});
-    const height=day.value===null?0:Math.max(8,Math.round(day.value/maximum*76));
-    return '<div class="metric-week-day">'+
-      '<div class="metric-week-value">'+(day.value===null?"—":escapeHTML(formatMetric(day.value,task)))+'</div>'+
-      '<div class="metric-week-bar-wrap"><span class="metric-week-bar'+(day.value===null?" is-empty":"")+'" style="--metric-bar-height:'+height+'px"></span></div>'+
-      '<strong>'+dayName+'</strong><time datetime="'+day.date+'">'+dateLabel+'</time>'+
+    const height=day.value===null?5:Math.max(8,Math.round(day.value/maximum*76));
+    const barStyle=day.value===null
+      ?"display:block;width:26px;height:5px;border:1px dashed var(--color-not-reported);border-radius:6px;background:transparent;"
+      :"display:block;width:26px;height:"+height+"px;border-radius:7px 7px 4px 4px;background:linear-gradient(180deg,var(--color-progress-end),var(--color-progress-start));box-shadow:0 2px 8px rgba(0,0,0,.14);";
+    return '<div class="metric-week-day" style="display:grid;grid-template-rows:24px 82px auto auto;justify-items:center;align-items:end;gap:7px;min-width:0;padding:10px 5px;border:1px solid var(--color-line);border-radius:12px;background:var(--color-glass-soft);text-align:center;">'+
+      '<div class="metric-week-value" style="align-self:center;color:var(--color-text);font-size:10px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;">'+(day.value===null?"—":escapeHTML(formatMetric(day.value,task)))+'</div>'+
+      '<div class="metric-week-bar-wrap" style="display:flex;width:100%;height:82px;align-items:flex-end;justify-content:center;"><span class="metric-week-bar'+(day.value===null?" is-empty":"")+'" style="'+barStyle+'"></span></div>'+
+      '<strong style="display:block;color:var(--color-text);font-size:11px;line-height:1.2;">'+dayName+'</strong>'+
+      '<time datetime="'+day.date+'" style="display:block;margin-top:3px;color:var(--color-muted);font-size:10px;line-height:1.2;white-space:nowrap;">'+dateLabel+'</time>'+
     '</div>';
   }).join("");
   $("taskDetailSevenDayCount").textContent=known.length+" / 7 days logged";
   $("taskDetailWeekVisual").innerHTML=
     '<div class="task-week-summary">7-day average · '+(average===null?"—":escapeHTML(formatMetric(average,task)))+' · '+known.length+' logged '+(known.length===1?"day":"days")+'</div>'+
-    '<div class="metric-week-grid">'+bars+'</div>'+
+    '<div class="metric-week-scroll" style="width:100%;max-width:100%;overflow-x:auto;padding:2px 0 6px;">'+
+      '<div class="metric-week-grid" style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:stretch;width:100%;min-width:620px;">'+bars+'</div>'+
+    '</div>'+
     '<div class="task-week-legend"><span><i class="task-legend-dot is-complete"></i> Logged value</span><span><i class="task-legend-dot is-neutral"></i> No entry</span></div>';
 }
 

@@ -71,7 +71,7 @@
   const fmtDate = value => value ? new Date(value + "T12:00:00").toLocaleDateString("en-IN", {day:"numeric", month:"short", year:"numeric"}) : "—";
   const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const toast = message => { const el=$("toast"); el.textContent=message; el.classList.add("show"); setTimeout(()=>el.classList.remove("show"),2400); };
-  const currentDay = () => allLogs().find(x => x.date === todayISO());
+  const currentDay = () => { const rows=allLogs(); return rows.find(x => x.date === todayISO()) || rows[rows.length-1] || null; };
   const currentWeight = () => { const a=allLogs().filter(x=>x.weightKg!=null); return a.length ? a[a.length-1].weightKg : (DATA.profile.startingWeightKg ?? null); };
   const habits = log => {
     const h = log?.habits || {};
@@ -116,8 +116,8 @@
     $("proteinProgress").style.width=(DATA.profile.proteinTargetG?Math.min(100,(day?.proteinG||0)/DATA.profile.proteinTargetG*100):0)+"%";
     $("calorieCaption").textContent=day?(DATA.profile.calorieTarget?Math.round((day.caloriesKcal||0)/DATA.profile.calorieTarget*100)+"% of private target":"Target not set in public source"):"Add a daily log to begin";
     $("proteinCaption").textContent=day?(DATA.profile.proteinTargetG?Math.round((day.proteinG||0)/DATA.profile.proteinTargetG*100)+"% of private target":"Target not set in public source"):"Add a daily log to begin";
-    $("studyCaption").textContent=day?"Hours recorded today":"Add a daily log to begin";
-    $("snapshotDate").textContent=fmtDate(todayISO());
+    $("studyCaption").textContent=day?"Hours recorded on latest logged day":"Add a daily log to begin";
+    $("snapshotDate").textContent=day ? fmtDate(day.date) : fmtDate(todayISO());
     $("habitSnapshot").innerHTML=day?habits(day).map(([name,val])=>'<div class="habit-item"><span>'+name+'</span><span class="status '+(val==="completed"?"": "off")+'">'+({completed:"Completed",partial:"Partial",not_completed:"Not completed",not_due:"Not due",not_reported:"Not reported"}[val]||"Not reported")+'</span></div>').join(""):'<div class="empty-state compact">Your daily habits will appear here after your first log.</div>';
     chart("weightChart",rows); chart("bodyWeightChart",rows);
     $("bodyTable").innerHTML=rows.length?rows.slice().reverse().map(x=>'<tr><td>'+fmtDate(x.date)+'</td><td>'+(x.weightKg??"—")+' kg</td><td>'+(x.caloriesKcal??"—")+'</td><td>'+(x.proteinG??"—")+' g</td></tr>').join(""):'<tr><td colspan="4" class="empty-cell">Daily logs will appear here.</td></tr>';

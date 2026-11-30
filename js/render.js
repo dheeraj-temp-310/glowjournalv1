@@ -33,16 +33,16 @@ function averageLabel(label,result,unit,precision=0){
 
 function habitSnapshotItems(log){
   return [
-    ["Face wash",getHabitStatus(log,"faceWash")],
-    ["Minoxidil",getHabitStatus(log,"minoxidil")],
-    ["Scalp massage",getHabitStatus(log,"scalpMassage")],
-    ["Biotin",getHabitStatus(log,"biotin")],
-    ["Charcoal mask",getHabitStatus(log,"charcoalMask")],
-    ["Face scrub",getHabitStatus(log,"faceScrub")],
-    ["Derma roller",getHabitStatus(log,"dermaRoller")],
-    ["Lip care",getHabitStatus(log,"lipCare")],
-    ["Vitamin B12",getHabitStatus(log,"vitaminB12")],
-    ["Vitamin D",getHabitStatus(log,"vitaminD")]
+    ["Face wash","faceWash",getHabitStatus(log,"faceWash")],
+    ["Minoxidil","minoxidil",getHabitStatus(log,"minoxidil")],
+    ["Scalp massage","scalpMassage",getHabitStatus(log,"scalpMassage")],
+    ["Biotin","biotin",getHabitStatus(log,"biotin")],
+    ["Charcoal mask","charcoalMask",getHabitStatus(log,"charcoalMask")],
+    ["Face scrub","faceScrub",getHabitStatus(log,"faceScrub")],
+    ["Derma roller","dermaRoller",getHabitStatus(log,"dermaRoller")],
+    ["Lip care","lipCare",getHabitStatus(log,"lipCare")],
+    ["Vitamin B12","vitaminB12",getHabitStatus(log,"vitaminB12")],
+    ["Vitamin D","vitaminD",getHabitStatus(log,"vitaminD")]
   ];
 }
 
@@ -159,9 +159,9 @@ function renderStats(data,rows){
   $("snapshotDate").textContent=day?formatDate(day.date):formatDate(todayISO());
 
   $("habitSnapshot").innerHTML=day
-    ?habitSnapshotItems(day).map(([name,status])=>{
+    ?habitSnapshotItems(day).map(([name,key,status])=>{
       const statusClass=status==="completed"?"taken":status==="not_completed"?"not-taken":status==="partial"?"partial":status==="not_due"?"not-due":"not-reported";
-      return '<div class="habit-item"><span>'+name+'</span><span class="status status-pill--'+statusClass+'">'+snapshotLabel(status)+'</span></div>';
+      return '<button type="button" class="habit-item task-open" data-task-id="'+key+'" aria-label="Open '+name+' details"><span>'+name+'</span><span class="status status-pill--'+statusClass+'">'+snapshotLabel(status)+'</span><span class="task-open-chevron" aria-hidden="true">↗</span></button>';
     }).join("")
     :'<div class="empty-state compact">Your daily habits will appear here after your first log.</div>';
 }

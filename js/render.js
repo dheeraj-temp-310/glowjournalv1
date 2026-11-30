@@ -36,9 +36,16 @@ function renderWeightChart(targetId,rows){
     return;
   }
   if(points.length===1){
-    element.innerHTML='<div class="empty-state"><strong>'+Number(points[0].weightKg).toFixed(1)+' kg</strong><br>'+formatDate(points[0].date)+'</div>';
+    element.classList.add("chart-area--single");
+    element.innerHTML=
+      '<div class="single-measurement">'+
+        '<span class="single-measurement__label">Latest measurement</span>'+
+        '<strong>'+Number(points[0].weightKg).toFixed(1)+' <small>kg</small></strong>'+
+        '<span class="single-measurement__date">'+formatDate(points[0].date)+'</span>'+
+      '</div>';
     return;
   }
+  element.classList.remove("chart-area--single");
   const values=points.map(point=>Number(point.weightKg));
   const min=Math.min(...values)-1;
   const max=Math.max(...values)+1;

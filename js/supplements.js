@@ -62,7 +62,7 @@ function renderTrackingRow(item,logs){
   const label=latest?habitStatusText(status)+" · "+formatDate(latest.date):habitStatusText(status);
   const className=status==="completed"?"taken":status==="not_completed"?"not-taken":status==="partial"?"partial":status==="not_due"?"not-due":"not-reported";
   const pill='<span class="status status-pill status-pill--'+className+'">'+escapeHTML(label)+'</span>';
-  return '<div class="tracking-row"><div class="tracking-row__top"><span class="tracking-row__name">'+item.name+'</span>'+pill+'</div><div class="tracking-row__history"><span>Last 7 days</span>'+renderDotStrip(logs,item.key)+'</div></div>';
+  return '<button type="button" class="tracking-row task-open" data-task-id="'+item.key+'" aria-label="Open '+escapeHTML(item.name)+' details"><span class="tracking-row__top"><span class="tracking-row__name">'+item.name+'</span>'+pill+'<span class="task-open-chevron" aria-hidden="true">↗</span></span><span class="tracking-row__history"><span>Last 7 days</span>'+renderDotStrip(logs,item.key)+'</span></button>';
 }
 
 export function renderHaircare(logs){

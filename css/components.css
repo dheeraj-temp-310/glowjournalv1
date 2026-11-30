@@ -259,6 +259,49 @@
   .supplement-schedule-card { display:grid; gap:8px; padding:16px; border:1px solid var(--color-glass-border); border-radius:var(--radius-md); background:var(--color-glass-soft); }
   .supplement-schedule-card strong { font-size:13px; }
   .supplement-schedule-card span,.supplement-schedule-card p { color:var(--color-muted); font-size:11px; }
+  .vitamin-d-schedule-card { grid-column:1/-1; gap:18px; }
+  .vitamin-d-schedule-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+  .vitamin-d-schedule-top > div { display:grid; gap:4px; }
+  .vitamin-d-schedule-top > div strong { font-size:17px; }
+  .vitamin-d-schedule-top > div span { color:var(--color-muted); font-size:11px; }
+  .vitamin-d-next {
+    display:inline-flex; min-height:32px; align-items:center; padding:7px 11px;
+    border:1px solid rgba(35,132,77,.34); border-radius:var(--radius-pill);
+    background:rgba(35,132,77,.16); color:var(--color-success) !important;
+    font-size:10px !important; font-weight:750;
+  }
+  .vitamin-d-phases { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+  .vitamin-d-phase {
+    display:grid; align-content:start; gap:10px; min-width:0; padding:15px;
+    border:1px solid var(--color-line); border-radius:13px; background:var(--color-glass);
+  }
+  .vitamin-d-phase-label { color:var(--color-accent-strong) !important; font-size:9px !important; font-weight:800; letter-spacing:1px; text-transform:uppercase; }
+  .vitamin-d-phase > strong { color:var(--color-text); font-size:12px; }
+  .vitamin-d-date-pills { display:flex; flex-wrap:wrap; gap:6px; }
+  .vitamin-d-date-pill {
+    display:inline-flex; align-items:center; padding:6px 8px;
+    border:1px solid var(--color-glass-border); border-radius:8px;
+    background:var(--color-glass-soft); color:var(--color-text) !important;
+    font-size:10px !important; font-variant-numeric:tabular-nums;
+  }
+  .vitamin-d-all-dates { border-top:1px solid var(--color-line); padding-top:13px; }
+  .vitamin-d-all-dates summary { color:var(--color-accent-strong); font-size:11px; font-weight:700; cursor:pointer; }
+  .vitamin-d-date-list {
+    display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px 12px;
+    max-height:320px; overflow:auto; margin:13px 0 0; padding:0 10px 0 0;
+    list-style:none;
+  }
+  .vitamin-d-date-list li {
+    display:flex; align-items:center; gap:8px; min-width:0;
+    padding:7px 8px; border:1px solid var(--color-line); border-radius:8px;
+    background:var(--color-glass);
+  }
+  .vitamin-d-dose-number {
+    display:grid; width:22px; height:22px; flex:0 0 22px; place-items:center;
+    border-radius:7px; background:var(--color-accent-soft); color:var(--color-accent-strong);
+    font-size:9px !important; font-weight:800;
+  }
+  .vitamin-d-date-list time { color:var(--color-text); font-size:10px; font-variant-numeric:tabular-nums; white-space:nowrap; }
   .supplement-footnote { margin-top:24px; color:var(--color-subtle); font-size:10px; text-align:center; }
 
   .table-wrap { overflow-x:auto; margin-top:16px; border-radius:var(--radius-md); }
@@ -330,5 +373,10 @@
     .sidebar,.topbar,.local-pill,.subtle-chip,.date-chip,.stat-card,.panel,.module-card,.weekly-card,.quote-card,.log-dialog,.toast,.supplement-card {
       background:var(--color-glass-strong);
     }
+  }
+  @media(max-width:760px) {
+    .vitamin-d-phases { grid-template-columns:1fr; }
+    .vitamin-d-date-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .vitamin-d-schedule-top { align-items:flex-start; flex-direction:column; }
   }
 }

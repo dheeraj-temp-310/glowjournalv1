@@ -1,5 +1,5 @@
-import {escapeHTML,formatDate,getHabitStatus,shiftDate,todayISO} from "./data.js?v=20261201-creatine-strength-1";
-import {getHabitStreakHealth,formatStreakCount} from "./streaks.js?v=20261201-creatine-strength-1";
+import {escapeHTML,formatDate,getHabitStatus,shiftDate,todayISO} from "./data.js?v=20261201-gym-restday-cards-3";
+import {getHabitStreakHealth,formatStreakCount} from "./streaks.js?v=20261201-gym-restday-cards-3";
 
 const HAIR_ITEMS=[
   {name:"Minoxidil",key:"minoxidil",group:"hair"},

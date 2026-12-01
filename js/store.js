@@ -61,8 +61,9 @@ export function createLogStore(data){
 
   function allLogs(){
     const merged=new Map();
-    (data.dailyLogs||[]).forEach(entry=>merged.set(entry.date,entry));
+    // Keep browser-only records, but let the latest GitHub JSON record win on matching dates.
     localLogs.forEach(entry=>merged.set(entry.date,entry));
+    (data.dailyLogs||[]).forEach(entry=>merged.set(entry.date,entry));
     return Array.from(merged.values()).sort((a,b)=>a.date.localeCompare(b.date));
   }
 

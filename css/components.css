@@ -2544,10 +2544,40 @@
   .task-completion-week-day__top strong{color:var(--color-text);font-size:11px;font-weight:700}
   .task-completion-week-day__top time{color:var(--color-muted);font-size:9px;white-space:nowrap}
   .task-completion-week-day__track{position:relative;width:100%;max-width:24px;height:58px;overflow:hidden;border:1px solid var(--color-line);border-radius:7px;background:rgba(120,140,127,.10)}
-  .task-completion-week-day__track span{position:absolute;right:0;bottom:0;left:0;display:block;height:0;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#84cba1,#248e5b);box-shadow:0 0 10px rgba(36,142,91,.16);transition:height .65s var(--ease-ios)}
-  .task-completion-week-day--mid .task-completion-week-day__track span{background:linear-gradient(180deg,#9bb8a1,#6e9b7a)}
-  .task-completion-week-day--low .task-completion-week-day__track span{background:linear-gradient(180deg,#d7ad71,#ba8545)}
-  .task-completion-week-day--zero .task-completion-week-day__track span,.task-completion-week-day--no-log .task-completion-week-day__track span{background:var(--color-not-reported);opacity:.35}
+  .task-completion-week-day__track span{
+    position:absolute;
+    right:0;
+    bottom:0;
+    left:0;
+    display:block;
+    height:0;
+    border-radius:5px 5px 2px 2px;
+    background:linear-gradient(180deg,#63b58a,var(--color-status-complete-bg));
+    box-shadow:0 0 10px rgba(36,142,91,.18);
+    transition:height .65s var(--ease-ios);
+  }
+  /* Match the weekly bars to the same complete / partial / missed palette used by task statuses. */
+  .task-completion-week-day--full .task-completion-week-day__track span{
+    background:linear-gradient(180deg,#63b58a,var(--color-status-complete-bg));
+    box-shadow:0 0 11px rgba(36,142,91,.24);
+  }
+  .task-completion-week-day--good .task-completion-week-day__track span{
+    background:linear-gradient(180deg,#8dcea3,#39875b);
+    box-shadow:0 0 10px rgba(57,135,91,.20);
+  }
+  .task-completion-week-day--mid .task-completion-week-day__track span{
+    background:linear-gradient(180deg,#e8c47f,var(--color-status-partial-bg));
+    box-shadow:0 0 10px rgba(148,96,15,.20);
+  }
+  .task-completion-week-day--low .task-completion-week-day__track span,
+  .task-completion-week-day--zero .task-completion-week-day__track span{
+    background:linear-gradient(180deg,#e98990,var(--color-status-missed-bg));
+    box-shadow:0 0 10px rgba(184,60,70,.22);
+  }
+  .task-completion-week-day--no-log .task-completion-week-day__track span{
+    background:var(--color-status-neutral-bg);
+    opacity:.35;
+  }
   .task-completion-week-day--no-log{border-style:dashed;background:var(--color-glass-soft)}
   .task-completion-week-day__count{color:var(--color-text);font-size:12px;font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}
   .task-completion-week-day__count small{color:var(--color-muted);font-size:9px;font-weight:550}

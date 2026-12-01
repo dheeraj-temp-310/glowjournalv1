@@ -1,4 +1,5 @@
 import {escapeHTML,formatDate,getHabitStatus,shiftDate,todayISO} from "./data.js";
+import {getHabitStreakHealth,formatStreakCount} from "./streaks.js";
 
 const HAIR_ITEMS=[
   {name:"Minoxidil",key:"minoxidil",group:"hair"},
@@ -65,7 +66,9 @@ function renderTrackingRow(item,logs){
   const label=latest?habitStatusText(status)+" · "+formatDate(latest.date):habitStatusText(status);
   const className=status==="completed"?"taken":status==="not_completed"?"not-taken":status==="partial"?"partial":status==="not_due"?"not-due":"not-reported";
   const pill='<span class="status status-pill status-pill--'+className+'">'+escapeHTML(label)+'</span>';
-  return '<button type="button" class="tracking-row task-open" data-task-id="'+item.key+'" aria-label="Open '+escapeHTML(item.name)+' details"><span class="tracking-row__top"><span class="tracking-row__name">'+item.name+'</span>'+pill+'<span class="task-open-chevron" aria-hidden="true">↗</span></span><span class="tracking-row__history"><span>Last 7 days</span>'+renderDotStrip(logs,item.key)+'</span></button>';
+  const streak=getHabitStreakHealth(logs,item.key);
+  const health='<span class="streak-health-chip streak-health--'+streak.health.key+'">'+streak.health.label+'</span>';
+  return '<button type="button" class="tracking-row task-open" data-task-id="'+item.key+'" aria-label="Open '+escapeHTML(item.name)+' details"><span class="tracking-row__top"><span class="tracking-row__name">'+item.name+'</span>'+pill+'<span class="task-open-chevron" aria-hidden="true">↗</span></span><span class="tracking-row__history"><span>Last 7 days</span>'+renderDotStrip(logs,item.key)+'</span><span class="tracking-row__streak">'+health+'<span>Current '+formatStreakCount(streak.current)+' · Best '+formatStreakCount(streak.best)+'</span></span></button>';
 }
 
 export function renderHaircare(logs){
@@ -89,24 +92,6 @@ function adherence(logs,key,days){
   return {percent:reported?Math.round(taken/reported*100):null,taken,reported};
 }
 
-function currentStreak(logs,key){
-  const byDate=new Map(logs.map(log=>[log.date,log]));
-  const today=todayISO();
-  let cursor=today;
-  const todayStatus=getHabitStatus(byDate.get(today),key);
-  if(todayStatus==="not_completed"||todayStatus==="partial")return 0;
-  if(todayStatus!=="completed"){
-    cursor=shiftDate(today,-1);
-    if(getHabitStatus(byDate.get(cursor),key)!=="completed")return 0;
-  }
-  let count=0;
-  while(getHabitStatus(byDate.get(cursor),key)==="completed"){
-    count++;
-    cursor=shiftDate(cursor,-1);
-  }
-  return count;
-}
-
 function supplementCard(item,logs,todayLog){
   const status=getHabitStatus(todayLog,item.key);
   const state=supplementState(status);
@@ -116,8 +101,9 @@ function supplementCard(item,logs,todayLog){
   const month=adherence(logs,item.key,30);
   const weekValue=week.percent===null?"—":week.percent+"%";
   const monthValue=month.percent===null?"—":month.percent+"%";
-  const streak=currentStreak(logs,item.key);
-  const streakLabel=streak+" "+(streak===1?"day":"days");
+  const streak=getHabitStreakHealth(logs,item.key);
+  const streakLabel=formatStreakCount(streak.current);
+  const streakHealth='<span class="streak-health-chip streak-health--'+streak.health.key+'">'+streak.health.label+'</span>';
   return `
     <article class="supplement-card supplement-card--${item.className}">
       <div class="supplement-card__head">
@@ -127,6 +113,8 @@ function supplementCard(item,logs,todayLog){
       <div class="supplement-card__metrics">
         <div class="supplement-metric"><span>Last taken</span><strong>${lastTaken?formatDate(lastTaken):"—"}</strong></div>
         <div class="supplement-metric"><span>Current streak</span><strong>${streakLabel}</strong></div>
+        <div class="supplement-metric"><span>Best streak</span><strong>${formatStreakCount(streak.best)}</strong></div>
+        <div class="supplement-metric"><span>Streak health</span><strong>${streakHealth}</strong></div>
         <div class="supplement-metric"><span>7-day adherence</span><strong>${weekValue}</strong></div>
         <div class="supplement-metric"><span>30-day adherence</span><strong>${monthValue}</strong></div>
       </div>
@@ -151,6 +139,8 @@ function vitaminDScheduleCard(logs){
     .map(log=>log.date)
     .sort();
   const lastTaken=completedDates.at(-1)||null;
+  const streak=getHabitStreakHealth(logs,"vitaminD",{scheduledDates:allDates});
+  const streakHealth='<span class="streak-health-chip streak-health--'+streak.health.key+'">'+streak.health.label+'</span>';
 
   let statusClass="not-due";
   let statusLabel="Not due";
@@ -164,14 +154,16 @@ function vitaminDScheduleCard(logs){
   return `
     <article class="supplement-card supplement-card--vitamin-d vitamin-d-scheduled-card">
       <div class="supplement-card__head">
-        <h2 class="supplement-card__title">Vitamin D</h2>
+        <button type="button" class="supplement-card__title task-open" data-task-id="vitaminD" aria-label="Open Vitamin D details">Vitamin D <span aria-hidden="true">↗</span></button>
         <span class="status status-pill status-pill--${statusClass}">${statusLabel}</span>
       </div>
       <div class="supplement-card__metrics">
         <div class="supplement-metric"><span>Last recorded dose</span><strong>${lastTaken?formatDate(lastTaken):"—"}</strong></div>
         <div class="supplement-metric"><span>Next scheduled dose</span><strong>${nextDate?formatDate(nextDate):"Schedule complete"}</strong></div>
+        <div class="supplement-metric"><span>Current dose streak</span><strong>${formatStreakCount(streak.current)}</strong></div>
+        <div class="supplement-metric"><span>Best dose streak</span><strong>${formatStreakCount(streak.best)}</strong></div>
+        <div class="supplement-metric"><span>Streak health</span><strong>${streakHealth}</strong></div>
         <div class="supplement-metric"><span>Current interval</span><strong>${vitaminDIntervalLabel(nextDate)}</strong></div>
-        <div class="supplement-metric"><span>Schedule</span><strong>100 four-weekly dates</strong></div>
       </div>
       <p class="vitamin-d-card-note">${dueToday?"This is a scheduled date. Record the dose only if taken.":"Vitamin D is not scheduled every day. The next planned date is shown above."}</p>
     </article>`;

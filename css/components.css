@@ -1877,7 +1877,7 @@
   @media(max-width:700px) {
     .study-chart-panel { padding:13px; border-radius:16px; margin-bottom:12px; }
     .study-chart-heading { gap:8px; align-items:flex-start; }
-    .study-chart-heading .panel-heading h2 { font-size:16px; }
+    .study-chart-heading h2 { font-size:16px; }
     .study-target-note { margin-top:4px; font-size:8px; }
     .study-hours-chart__grid { gap:4px; }
     .study-day { grid-template-rows:15px 68px auto auto auto; gap:4px; padding:6px 1px; border-radius:9px; }

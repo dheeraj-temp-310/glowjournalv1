@@ -110,4 +110,6 @@ export function initPersonalDevelopment({getLogs=()=>[]}={}){
       diaryCount.textContent="Unavailable";
       diaryList.innerHTML='<div class="personal-dev-empty"><strong>Diary list could not be loaded.</strong><p>Refresh the page to try again.</p></div>';
     });
+
+  return renderPractice;
 }

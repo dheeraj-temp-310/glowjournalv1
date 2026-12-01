@@ -24,6 +24,27 @@
         "gheeLips": "not_completed"
       },
       "notes": ""
+    },
+    {
+      "date": "2026-11-30",
+      "weightKg": 67.8,
+      "caloriesKcal": 2018,
+      "proteinG": 42,
+      "studyHours": 2,
+      "sleepHours": null,
+      "habits": {
+        "minoxidil": "completed",
+        "scalpMassage": "completed",
+        "biotin": "completed",
+        "faceWash": "not_completed",
+        "charcoalMask": "not_due",
+        "faceScrub": "not_due",
+        "dermaRoller": "not_due",
+        "gheeLips": "not_completed",
+        "b12": "completed",
+        "scheduledSupplement": null
+      },
+      "notes": "Reflection: Low productivity."
     }
   ],
   "weekly": []

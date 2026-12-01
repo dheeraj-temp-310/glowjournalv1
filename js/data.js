@@ -10,6 +10,7 @@ const HABIT_ALIASES={
   lipCare:["gheeLips","lipCare"],
   vitaminB12:["b12","supplementA"],
   creatine:["creatine"],
+  gym:["gym"],
   vitaminD:["vitaminD","scheduledSupplement"]
 };
 
@@ -21,6 +22,7 @@ export function normalizeStatus(value){
 }
 
 export function getHabitStatus(log,key){
+  if(key==="gym"&&log?.date&&new Date(log.date+"T12:00:00").getDay()===0)return "not_due";
   const habits=log?.habits||{};
   const aliases=HABIT_ALIASES[key]||[key];
   for(const alias of aliases){
@@ -94,6 +96,7 @@ export async function loadData(){
           gheeLips:normalizeStatus(item.habits?.gheeLips),
           b12:normalizeStatus(item.habits?.b12),
           creatine:normalizeStatus(item.habits?.creatine),
+          gym:normalizeStatus(item.habits?.gym),
           vitaminD:normalizeStatus(item.habits?.vitaminD??item.habits?.scheduledSupplement)
         }
       })):[],

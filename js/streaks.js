@@ -34,6 +34,7 @@ export function calculateStreakHealth(logs,{
 
   const statusAt=date=>{
     if(schedule&&!schedule.includes(date))return "not_due";
+    if(key==="gym"&&new Date(date+"T12:00:00").getDay()===0)return "not_due";
     const log=byDate.get(date);
     if(field){
       const value=log?.[field];

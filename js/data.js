@@ -11,6 +11,8 @@ const HABIT_ALIASES={
   vitaminB12:["b12","supplementA"],
   creatine:["creatine"],
   gym:["gym"],
+  tongueTwisters:["tongueTwisters"],
+  pencilExercise:["pencilExercise"],
   vitaminD:["vitaminD","scheduledSupplement"]
 };
 
@@ -97,6 +99,8 @@ export async function loadData(){
           b12:normalizeStatus(item.habits?.b12),
           creatine:normalizeStatus(item.habits?.creatine),
           gym:normalizeStatus(item.habits?.gym),
+          tongueTwisters:normalizeStatus(item.habits?.tongueTwisters),
+          pencilExercise:normalizeStatus(item.habits?.pencilExercise),
           vitaminD:normalizeStatus(item.habits?.vitaminD??item.habits?.scheduledSupplement)
         }
       })):[],

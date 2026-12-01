@@ -2879,4 +2879,66 @@
     .personal-dev-practice-status{font-size:8px}
   }
 
+
+  /* Personal Development · explicit habit status marks */
+  .personal-dev-practice-check{
+    grid-template-columns:20px minmax(0,1fr) auto;
+  }
+  .personal-dev-practice-check .personal-dev-practice-status{
+    display:inline-flex;
+    align-items:center;
+    justify-content:flex-end;
+    gap:6px;
+    min-height:28px;
+    padding:4px 8px 4px 5px;
+    border:1px solid var(--color-line);
+    border-radius:999px;
+    background:var(--color-glass-soft);
+    font-size:9px;
+    font-weight:750;
+  }
+  .personal-dev-practice-status i{
+    display:inline-grid;
+    width:19px;
+    height:19px;
+    flex:0 0 19px;
+    place-items:center;
+    border:1px solid currentColor;
+    border-radius:50%;
+    font-size:12px;
+    font-style:normal;
+    font-weight:900;
+    line-height:1;
+  }
+  .personal-dev-practice-status.is-complete{
+    border-color:rgba(36,142,91,.32);
+    background:rgba(36,142,91,.09);
+    color:#59b77d;
+  }
+  .personal-dev-practice-status.is-missed{
+    border-color:rgba(190,91,88,.28);
+    background:rgba(190,91,88,.08);
+    color:#d17d78;
+  }
+  .personal-dev-practice-status.is-partial{
+    border-color:rgba(190,145,75,.3);
+    background:rgba(190,145,75,.09);
+    color:#d2a45f;
+  }
+  .personal-dev-practice-status.is-unreported,
+  .personal-dev-practice-status.is-not-due{
+    color:var(--color-muted);
+  }
+  .personal-dev-practice-check input:checked{
+    border-color:#248e5b;
+    background:linear-gradient(145deg,#63b58a,#248e5b);
+  }
+  .personal-dev-practice-check input:checked::after{
+    border-color:#fff;
+  }
+  @media(max-width:480px){
+    .personal-dev-practice-check .personal-dev-practice-status{gap:4px;padding-inline:5px;font-size:8px}
+    .personal-dev-practice-status i{width:17px;height:17px;flex-basis:17px;font-size:11px}
+  }
+
 }

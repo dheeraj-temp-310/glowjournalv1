@@ -1,4 +1,40 @@
 {
   "schemaVersion": 1,
-  "entries": []
+  "entries": [
+    {
+      "id": "sample-jim-vandehei",
+      "date": "2026-05-15",
+      "title": "5 Practical Ways to Take Control of Your Life | Jim VandeHei | TED",
+      "url": "https://www.youtube.com/watch?v=a4sq1CKPl0E",
+      "sample": true
+    },
+    {
+      "id": "sample-brene-brown",
+      "date": "2011-01-03",
+      "title": "The Power of Vulnerability | Brené Brown | TED",
+      "url": "https://www.youtube.com/watch?v=iCvmsMzlF7o",
+      "sample": true
+    },
+    {
+      "id": "sample-mindfulness",
+      "date": "2015-12-07",
+      "title": "Why Mindfulness Is a Superpower: An Animation",
+      "url": "https://www.youtube.com/watch?v=w6T02g5hnT4",
+      "sample": true
+    },
+    {
+      "id": "sample-dan-pink",
+      "date": "2009-08-25",
+      "title": "The Puzzle of Motivation | Dan Pink | TED",
+      "url": "https://www.youtube.com/watch?v=rrkrvAUbU9Y",
+      "sample": true
+    },
+    {
+      "id": "sample-carol-dweck",
+      "date": "2014-12-17",
+      "title": "The Power of Believing That You Can Improve | Carol Dweck | TED",
+      "url": "https://www.youtube.com/watch?v=_X0mgOOSpLU",
+      "sample": true
+    }
+  ]
 }

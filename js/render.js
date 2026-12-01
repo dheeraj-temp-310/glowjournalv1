@@ -278,9 +278,9 @@ function renderStudyChart(rows,options={}){
     const dateObject=new Date(day.date+"T12:00:00");
     const weekday=dateObject.toLocaleDateString("en-IN",{weekday:"short"});
     const dateLabel=dateObject.toLocaleDateString("en-IN",{day:"numeric",month:"short"});
-    const percent=day.value===null?null:Math.round(day.value/target*100);
-    const level=percent===null?0:percent>=100?5:percent>=75?4:percent>=50?3:percent>=25?2:1;
-    const height=day.value===null?0:Math.max(day.value>0?5:2,Math.min(100,day.value/target*100));
+    const ratio=day.value===null?0:day.value/target;
+    const percent=day.value===null?null:Math.round(ratio*100);
+    const level=percent===null?0:ratio>=1?5:ratio>=.75?4:ratio>=.5?3:ratio>=.25?2:1;
     const label=day.value===null?"No entry":day.value.toFixed(1)+" hrs · "+percent+"% of "+target+"h target";
     return '<div class="study-day '+(day.value===null?"study-day--empty":"study-day--level-"+level)+'" title="'+escapeHTML(formatDate(day.date)+" · "+label)+'" aria-label="'+escapeHTML(formatDate(day.date)+" · "+label)+'">'+
       '<span class="study-day__value">'+(day.value===null?"—":day.value.toFixed(1))+(day.value===null?"":'<small>h</small>')+'</span>'+
@@ -292,6 +292,19 @@ function renderStudyChart(rows,options={}){
   }).join("");
   $(countId).textContent=logged.length+" / 7 days logged";
   $(targetId).textContent="Daily target · "+target+" hrs";
+  if(options.legend){
+    const quarter=target/4;
+    const hour=value=>Number.isInteger(value)?String(value):Number(value.toFixed(1)).toString();
+    const ranges=[
+      "<"+hour(quarter)+"h",
+      hour(quarter)+"–<"+hour(quarter*2)+"h",
+      hour(quarter*2)+"–<"+hour(quarter*3)+"h",
+      hour(quarter*3)+"–<"+hour(target)+"h",
+      "≥"+hour(target)+"h"
+    ];
+    $(options.legend).innerHTML=ranges.map((label,index)=>'<span><i class="level-'+(index+1)+'"></i> '+label+'</span>').join("")+
+      '<span><i class="level-empty"></i> No entry</span>';
+  }
   const averagePercent=average===null?null:Math.round(average/target*100);
   $(averageId).textContent=average===null
     ?"Logged-day average · —"
@@ -310,8 +323,8 @@ function renderStudy(data,rows){
   const sinceISO=shiftDate(todayISO(),-6);
   const weekRows=rows.filter(row=>row.date>=sinceISO&&row.date<=todayISO());
   const studyTarget=Number(data.profile.studyHoursTarget)||16;
-  renderStudyChart(rows,{targetHours:studyTarget});
-  renderStudyChart(rows,{chart:"overviewStudyHoursChart",count:"overviewStudyChartCount",average:"overviewStudyChartAverage",targetLabel:"overviewStudyDailyTarget",targetHours:studyTarget});
+  renderStudyChart(rows,{targetHours:studyTarget,legend:"studyTargetLegend"});
+  renderStudyChart(rows,{chart:"overviewStudyHoursChart",count:"overviewStudyChartCount",average:"overviewStudyChartAverage",targetLabel:"overviewStudyDailyTarget",targetHours:studyTarget,legend:"overviewStudyTargetLegend"});
   $("weekStudy").innerHTML=weekRows.reduce((sum,row)=>sum+(row.studyHours||0),0).toFixed(1)+' <small>hrs</small>';
   const average=averageForField(weekRows,"studyHours");
   $("studyAveragePage").innerHTML=(average.average===null?"—":average.average.toFixed(1))+' <small>hrs/day</small>';

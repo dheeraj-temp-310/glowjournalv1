@@ -116,49 +116,39 @@ function renderTaskCompletionChart(rows){
   const chart=$("overviewTaskCompletionChart");
   if(!chart)return;
   const today=todayISO();
-  const byDate=new Map(rows.map(row=>[row.date,row]));
-  const days=Array.from({length:7},(_,index)=>{
-    const date=shiftDate(today,index-6);
-    const log=byDate.get(date)||null;
-    const assigned=OVERVIEW_TASKS.filter(task=>taskIsAssigned(task,date,log));
-    const completed=assigned.filter(task=>getHabitStatus(log,task.key)==="completed").length;
-    const partial=assigned.filter(task=>getHabitStatus(log,task.key)==="partial").length;
-    const reported=assigned.filter(task=>["completed","not_completed","partial"].includes(getHabitStatus(log,task.key))).length;
-    const percent=assigned.length?Math.round(completed/assigned.length*100):0;
-    const level=reported===0?"empty":percent>=100?"full":percent>=75?"great":percent>=50?"good":percent>=25?"fair":"low";
-    const dateObject=new Date(date+"T12:00:00");
-    return {
-      date,
-      day:dateObject.toLocaleDateString("en-IN",{weekday:"short"}),
-      dateLabel:dateObject.toLocaleDateString("en-IN",{day:"numeric",month:"short"}),
-      assigned:assigned.length,
-      completed,
-      partial,
-      reported,
-      percent,
-      level
-    };
-  });
-  const totalAssigned=days.reduce((sum,day)=>sum+day.assigned,0);
-  const totalCompleted=days.reduce((sum,day)=>sum+day.completed,0);
-  const totalReported=days.reduce((sum,day)=>sum+day.reported,0);
-  const rate=totalAssigned?Math.round(totalCompleted/totalAssigned*100):0;
-  $("overviewTasksAssigned").textContent=String(totalAssigned);
-  $("overviewTasksCompleted").textContent=String(totalCompleted);
+  const log=rows.find(row=>row.date===today)||null;
+  const assigned=OVERVIEW_TASKS.filter(task=>taskIsAssigned(task,today,log));
+  const completed=assigned.filter(task=>getHabitStatus(log,task.key)==="completed").length;
+  const reported=assigned.filter(task=>["completed","not_completed","partial"].includes(getHabitStatus(log,task.key))).length;
+  const remaining=Math.max(0,assigned.length-completed);
+  const rate=assigned.length?Math.round(completed/assigned.length*100):0;
+  const dateLabel=new Date(today+"T12:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
+  $("overviewTaskCompletionDate").textContent=dateLabel+" · Today";
+  $("overviewTasksAssigned").textContent=String(assigned.length);
+  $("overviewTasksCompleted").textContent=String(completed);
   $("overviewTasksRate").textContent=rate+"%";
   $("overviewTaskCompletionRate").textContent=rate+"% completed";
-  chart.innerHTML='<div class="task-completion-days">'+days.map(day=>{
-    const noLog=day.reported===0;
-    const label=day.completed+" of "+day.assigned+" assigned · "+(noLog?"No task statuses logged":day.percent+"% completed");
-    return '<div class="task-completion-day task-completion-day--'+day.level+(noLog?" is-unreported":"")+'" title="'+escapeHTML(formatDate(day.date)+" · "+label)+'" aria-label="'+escapeHTML(formatDate(day.date)+" · "+label)+'">'+
-      '<span class="task-completion-day__count">'+day.completed+'<small>/'+day.assigned+'</small></span>'+
-      '<div class="task-completion-day__track" aria-hidden="true"><span class="task-completion-day__fill" style="--task-fill:'+day.percent+'%"></span></div>'+
-      '<strong>'+day.day+'</strong>'+
-      '<time datetime="'+day.date+'">'+day.dateLabel+'</time>'+
-      '<span class="task-completion-day__rate">'+(noLog?"No log":day.percent+"%")+'</span>'+
-    '</div>';
-  }).join("")+'</div>'+
-  '<div class="task-completion-footer"><span>'+totalCompleted+' of '+totalAssigned+' assigned tasks completed</span><span>'+Math.max(0,totalAssigned-totalCompleted)+' remaining · '+totalReported+' statuses reported</span></div>';
+  $("overviewTaskCompletionCount").textContent=completed+" / "+assigned.length+" completed";
+  $("overviewTaskCompletionFill").style.width=rate+"%";
+  const taskRows=OVERVIEW_TASKS.map(task=>{
+    const isAssigned=taskIsAssigned(task,today,log);
+    const status=isAssigned?getHabitStatus(log,task.key):"not_due";
+    const statusLabel={
+      completed:"Completed",
+      not_completed:"Not completed",
+      partial:"Partial",
+      not_due:"Not due",
+      not_reported:"Not reported"
+    }[status]||"Not reported";
+    const statusClass=status==="completed"?"taken":status==="not_completed"?"not-taken":status==="partial"?"partial":status==="not_due"?"not-due":"not-reported";
+    return '<button type="button" class="task-completion-row task-open" data-task-id="'+task.key+'" aria-label="Open '+escapeHTML(task.name)+' details">'+
+      '<span class="task-completion-row__name">'+escapeHTML(task.name)+'</span>'+
+      '<span class="status status-pill status-pill--'+statusClass+'">'+statusLabel+'</span>'+
+      '<span class="task-open-chevron" aria-hidden="true">↗</span>'+
+    '</button>';
+  }).join("");
+  chart.innerHTML='<div class="task-completion-task-grid">'+taskRows+'</div>'+
+    '<div class="task-completion-daily-footer"><span>'+assigned.length+' assigned today</span><span>'+completed+' completed · '+remaining+' remaining</span><span>'+reported+' statuses reported</span></div>';
 }
 
 function renderWeightChart(targetId,rows){

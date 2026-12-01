@@ -2579,4 +2579,78 @@
     .task-completion-week-day__count small,.task-completion-week-day__log{font-size:7px}
   }
 
+
+  /* Overview · seven-day-only task completion */
+  .task-completion-panel--weekly-only {
+    padding:18px;
+    background:
+      radial-gradient(ellipse at 0% 0%,rgba(67,151,104,.08),transparent 44%),
+      linear-gradient(145deg,var(--color-glass-strong),var(--color-glass-soft));
+  }
+  .task-completion-week-topline {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:12px;
+    color:var(--color-muted);
+    font-size:11px;
+    font-weight:750;
+    font-variant-numeric:tabular-nums;
+  }
+  .task-completion-week-topline strong:first-child { color:#76c99b; }
+  .task-completion-week-topline strong:last-child { color:var(--color-text); }
+  .task-completion-panel--weekly-only .task-completion-week-chart {
+    grid-template-columns:repeat(7,minmax(0,1fr));
+    gap:8px;
+  }
+  .task-completion-panel--weekly-only .task-completion-week-day {
+    grid-template-rows:auto 70px auto auto;
+    min-height:190px;
+    gap:8px;
+    padding:12px 5px;
+    border-radius:14px;
+  }
+  .task-completion-panel--weekly-only .task-completion-week-day__top strong { font-size:12px; }
+  .task-completion-panel--weekly-only .task-completion-week-day__top time { font-size:10px; }
+  .task-completion-panel--weekly-only .task-completion-week-day__track { height:70px; max-width:27px; border-radius:8px; }
+  .task-completion-panel--weekly-only .task-completion-week-day__count { font-size:12px; }
+  .task-completion-panel--weekly-only .task-completion-week-day__log { font-size:9px; }
+  .task-completion-panel--weekly-only .task-completion-week-foot {
+    margin-top:12px;
+    padding-top:10px;
+    font-size:10px;
+  }
+  @media(max-width:700px) {
+    .task-completion-panel--weekly-only { padding:13px; border-radius:16px; }
+    .task-completion-panel--weekly-only .task-completion-week-chart { gap:4px; }
+    .task-completion-panel--weekly-only .task-completion-week-day {
+      grid-template-rows:auto 48px auto auto;
+      min-height:152px;
+      gap:5px;
+      padding:7px 2px;
+      border-radius:9px;
+    }
+    .task-completion-panel--weekly-only .task-completion-week-day__top strong { font-size:9px; }
+    .task-completion-panel--weekly-only .task-completion-week-day__top time { font-size:8px; }
+    .task-completion-panel--weekly-only .task-completion-week-day__track { height:48px; max-width:17px; }
+    .task-completion-panel--weekly-only .task-completion-week-day__count { font-size:10px; }
+    .task-completion-panel--weekly-only .task-completion-week-day__count small { font-size:8px; }
+    .task-completion-panel--weekly-only .task-completion-week-day__log { font-size:8px; }
+    .task-completion-panel--weekly-only .task-completion-week-foot { font-size:9px; }
+  }
+  @media(max-width:380px) {
+    .task-completion-panel--weekly-only .task-completion-week-chart { gap:3px; }
+    .task-completion-panel--weekly-only .task-completion-week-day {
+      min-height:136px;
+      padding-inline:1px;
+    }
+    .task-completion-panel--weekly-only .task-completion-week-day__top strong { font-size:8px; }
+    .task-completion-panel--weekly-only .task-completion-week-day__top time { font-size:7px; }
+    .task-completion-panel--weekly-only .task-completion-week-day__track { max-width:14px; height:42px; }
+    .task-completion-panel--weekly-only .task-completion-week-day__count { font-size:9px; }
+    .task-completion-panel--weekly-only .task-completion-week-day__count small,
+    .task-completion-panel--weekly-only .task-completion-week-day__log { font-size:7px; }
+  }
+
 }

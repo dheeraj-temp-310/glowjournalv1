@@ -36,8 +36,8 @@
     <main class="main">
       <header class="topbar">
         <button class="mobile-menu" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-        <div><div class="eyebrow" id="todayLabel">YOUR JOURNEY</div><div class="top-title">A little better, every day.</div></div>
-        <div class="top-actions"><span class="local-pill"><span class="tiny-dot"></span> Personal dashboard</span><button class="primary-btn" id="addLogBtn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg> Add daily log</button></div>
+        <div class="topbar-copy"><div class="eyebrow" id="todayLabel">YOUR JOURNEY</div><div class="top-title"><span class="top-title-desktop">A little better, every day.</span><span class="top-title-mobile">Glow Journal</span></div></div>
+        <div class="top-actions"><span class="local-pill"><span class="tiny-dot"></span> Personal dashboard</span><button class="primary-btn" id="addLogBtn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span class="add-log-label-desktop">Add daily log</span><span class="add-log-label-mobile">Add log</span></button></div>
       </header>
 
       <section class="task-detail-page hidden" id="taskDetailPage" aria-labelledby="taskDetailTitle">
@@ -89,7 +89,7 @@
       </section>
 
       <section class="page-section hidden" id="body" aria-labelledby="bodyTitle">
-        <div class="page-heading body-page-heading"><div><p class="eyebrow">BODY & NUTRITION</p><h1 id="bodyTitle">Progress, not perfection.</h1><p class="muted">Track morning weight and daily nutrition without judging individual days.</p></div><button type="button" class="secondary-btn edit-targets-btn" id="editTargetsBtn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m4 16.5-.8 4.3 4.3-.8L19 8.5 15.5 5 4 16.5Z"/><path d="m13.8 6.7 3.5 3.5"/></svg>Edit targets</button></div>
+        <div class="page-heading body-page-heading"><div class="body-heading-topline"><p class="eyebrow">BODY & NUTRITION</p><button type="button" class="secondary-btn edit-targets-btn" id="editTargetsBtn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m4 16.5-.8 4.3 4.3-.8L19 8.5 15.5 5 4 16.5Z"/><path d="m13.8 6.7 3.5 3.5"/></svg>Edit targets</button></div><h1 id="bodyTitle">Progress, not perfection.</h1><p class="muted">Track morning weight and daily nutrition without judging individual days.</p></div>
         <div class="stats-grid three body-summary-grid">
           <article class="stat-card featured task-open metric-stat-card" data-task-id="weight" role="button" tabindex="0" aria-label="Open weight details">
             <div class="stat-top"><span>Current weight</span><span class="mini-tag">KG</span></div>

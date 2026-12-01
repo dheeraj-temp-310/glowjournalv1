@@ -111,7 +111,7 @@ function streakPanelMarkup(streak,taskId){
     '<div class="task-streak-ring" role="img" aria-label="'+streak.current+' day current streak. Best streak '+streak.best+' days.">'+
       '<svg viewBox="0 0 100 100" aria-hidden="true">'+
         '<circle class="task-streak-ring-track" cx="50" cy="50" r="36"/>'+
-        '<circle class="task-streak-ring-progress" cx="50" cy="50" r="36" style="stroke-dasharray:'+circumference+';stroke-dashoffset:'+offset+'"/>'+
+        '<circle class="task-streak-ring-progress" cx="50" cy="50" r="36" style="--streak-ring-offset:'+offset+';stroke-dasharray:'+circumference+';stroke-dashoffset:'+offset+'"/>'+
       '</svg>'+
       '<div class="task-streak-ring-center"><strong>'+streak.current+'</strong><span>DAY STREAK</span></div>'+
     '</div>'+

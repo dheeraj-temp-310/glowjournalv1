@@ -2834,4 +2834,53 @@
     .personal-dev-practice-list .dot-strip{gap:4px}
   }
 
+
+  /* Overview · numeric metric logging alongside task completion */
+  .task-completion-panel--weekly-only .task-completion-week-metrics{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin:-2px 0 13px;
+    padding:9px 11px;
+    border:1px solid var(--color-line);
+    border-radius:10px;
+    background:var(--color-glass-soft);
+    color:var(--color-muted);
+    font-size:10px;
+    font-weight:650;
+    font-variant-numeric:tabular-nums;
+  }
+  .task-completion-week-metrics strong{color:var(--color-accent-strong);font-weight:800}
+  .task-completion-week-metrics span{color:var(--color-text)}
+  .task-completion-panel--weekly-only .task-completion-week-day{
+    grid-template-rows:auto 70px auto auto auto;
+    min-height:211px;
+  }
+  .task-completion-week-day__metrics{
+    color:var(--color-accent-strong);
+    font-size:9px;
+    font-weight:700;
+    font-variant-numeric:tabular-nums;
+    white-space:nowrap;
+  }
+  @media(max-width:700px){
+    .task-completion-panel--weekly-only .task-completion-week-metrics{
+      margin-bottom:10px;
+      padding:8px 9px;
+      font-size:9px;
+    }
+    .task-completion-panel--weekly-only .task-completion-week-day{
+      grid-template-rows:auto 48px auto auto auto;
+      min-height:168px;
+    }
+    .task-completion-week-day__metrics{font-size:7px}
+  }
+  @media(max-width:380px){
+    .task-completion-panel--weekly-only .task-completion-week-day{
+      min-height:154px;
+    }
+    .task-completion-week-day__metrics{font-size:6px}
+  }
+
 }

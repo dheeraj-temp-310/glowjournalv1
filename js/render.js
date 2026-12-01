@@ -180,6 +180,11 @@ function renderStats(data,rows){
   $("bodyProteinDate").textContent=latestProteinRow?"Logged "+formatDate(latestProteinRow.date):"No protein logged yet";
   $("bodyPushupsDate").textContent=latestPushupsRow?"Logged "+formatDate(latestPushupsRow.date):"No push-ups logged yet";
   $("bodyPullupsDate").textContent=latestPullupsRow?"Logged "+formatDate(latestPullupsRow.date):"No pull-ups logged yet";
+  const creatineStatus=getHabitStatus(day,"creatine");
+  const creatineStatusClass=creatineStatus==="completed"?"taken":creatineStatus==="not_completed"?"not-taken":creatineStatus==="partial"?"partial":creatineStatus==="not_due"?"not-due":"not-reported";
+  $("bodyCreatineStatus").className="status status-pill status-pill--"+creatineStatusClass;
+  $("bodyCreatineStatus").textContent=snapshotLabel(creatineStatus);
+  $("bodyCreatineStatusDate").textContent=day?"Latest log · "+formatDate(day.date):"No daily log yet";
   $("weightDelta").textContent=goal===null?"Goal not set":"Goal: "+goal+" kg";
   $("weightChartGoalLegend").textContent=goal===null?"Goal not set":"Goal: "+goal+" kg";
   $("bodyWeightGoalLabel").textContent=goal===null?"Goal not set":"Goal: "+goal+" kg";

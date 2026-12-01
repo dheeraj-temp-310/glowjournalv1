@@ -182,6 +182,13 @@ function metricTargetStatus(taskId,value,target){
     if((ratio>=.7&&ratio<.85)||(ratio>1.05&&ratio<=1.15))return "partial";
     return "low";
   }
+  if(taskId==="study"){
+    if(ratio>=1)return "level-5";
+    if(ratio>=.75)return "level-4";
+    if(ratio>=.5)return "level-3";
+    if(ratio>=.25)return "level-2";
+    return "level-1";
+  }
   return "logged";
 }
 
@@ -189,7 +196,7 @@ function renderMetricSevenDayVisual(taskId,logs,targets={}){
   const task=metricConfig(taskId);
   const days=metricWeek(taskId,logs);
   const known=days.filter(day=>day.value!==null);
-  const target=taskId==="protein"?(targets.proteinTargetG??80):taskId==="calories"?(targets.calorieTarget??1550):null;
+  const target=taskId==="protein"?(targets.proteinTargetG??80):taskId==="calories"?(targets.calorieTarget??1550):taskId==="study"?(targets.studyHoursTarget??16):null;
   const targetLabel=target?formatMetric(target,task):null;
   const average=known.length?known.reduce((sum,day)=>sum+day.value,0)/known.length:null;
   const bars=days.map(day=>{
@@ -199,23 +206,33 @@ function renderMetricSevenDayVisual(taskId,logs,targets={}){
     const monthName=dateObject.toLocaleDateString("en-IN",{month:"short"});
     const state=metricTargetStatus(taskId,day.value,target);
     const ratio=target&&day.value!==null?day.value/target:0;
-    const height=day.value===null?4:Math.max(5,Math.round(Math.min(target?1.15:1, target?ratio:day.value/Math.max(1,...known.map(item=>item.value)))*68));
+    const height=day.value===null?4:Math.max(2,Math.round(Math.min(target?(taskId==="study"?1:1.15):1, target?ratio:day.value/Math.max(1,...known.map(item=>item.value)))*68));
     const number=day.value===null?"—":Number(day.value).toLocaleString("en-IN",{maximumFractionDigits:task.precision,minimumFractionDigits:task.precision});
     const label=day.value===null?"No entry":formatMetric(day.value,task);
     const progress=target&&day.value!==null?Math.round(ratio*100)+"% of target":state==="logged"?"Logged":state==="empty"?"No entry":state;
-    return '<div class="metric-week-day metric-week-day--'+state+'" title="'+escapeHTML(formatDate(day.date)+" · "+label+" · "+progress)+'">'+
+    return '<div class="metric-week-day'+(taskId==="study"?" metric-week-day--study":"")+' metric-week-day--'+state+'" title="'+escapeHTML(formatDate(day.date)+" · "+label+" · "+progress)+'">'+
       '<div class="metric-week-value">'+escapeHTML(number)+(day.value===null?"":'<small>'+escapeHTML(task.unit)+'</small>')+'</div>'+
       '<div class="metric-week-bar-wrap"><span class="metric-week-bar metric-week-bar--'+state+(day.value===null?" is-empty":"")+'" style="--metric-bar-height:'+height+'px"></span></div>'+
       '<strong>'+dayName+'</strong>'+
       '<time datetime="'+day.date+'"><span>'+dayNumber+'</span><small>'+monthName+'</small></time>'+
+      (taskId==="study"?'<span class="metric-week-progress">'+(day.value===null?"—":Math.round(ratio*100)+"%")+'</span>':"")+
     '</div>';
   }).join("");
   $("taskDetailSevenDayCount").textContent=known.length+" / 7 days logged";
-  const legend=target
-    ?'<div class="metric-week-legend"><span><i class="is-full"></i> On target</span><span><i class="is-partial"></i> Near target</span><span><i class="is-low"></i> Off target</span><span><i class="is-empty"></i> No entry</span></div>'
-    :'<div class="metric-week-legend"><span><i class="is-logged"></i> Logged</span><span><i class="is-empty"></i> No entry</span></div>';
+  const legend=taskId==="study"
+    ?'<div class="metric-week-legend study-metric-week-legend">'+[
+      ["level-1","<"+target/4+"h"],
+      ["level-2",target/4+"–<"+target/2+"h"],
+      ["level-3",target/2+"–<"+target*.75+"h"],
+      ["level-4",target*.75+"–<"+target+"h"],
+      ["level-5","≥"+target+"h"]
+    ].map(([level,label])=>'<span><i class="is-'+level+'"></i> '+label+'</span>').join("")+
+      '<span><i class="is-empty"></i> No entry</span></div>'
+    :target
+      ?'<div class="metric-week-legend"><span><i class="is-full"></i> On target</span><span><i class="is-partial"></i> Near target</span><span><i class="is-low"></i> Off target</span><span><i class="is-empty"></i> No entry</span></div>'
+      :'<div class="metric-week-legend"><span><i class="is-logged"></i> Logged</span><span><i class="is-empty"></i> No entry</span></div>';
   $("taskDetailWeekVisual").innerHTML=
-    '<div class="task-week-summary">7-day average · '+(average===null?"—":escapeHTML(formatMetric(average,task)))+' · '+known.length+' logged '+(known.length===1?"day":"days")+(targetLabel?' · Target '+escapeHTML(targetLabel):'')+'</div>'+
+    '<div class="task-week-summary">7-day average · '+(average===null?"—":escapeHTML(formatMetric(average,task)))+' · '+known.length+' logged '+(known.length===1?"day":"days")+(targetLabel?(taskId==="study"?' · Daily target ':' · Target ')+escapeHTML(targetLabel):'')+'</div>'+
     '<div class="metric-week-scroll"><div class="metric-week-grid">'+bars+'</div></div>'+
     legend;
 }

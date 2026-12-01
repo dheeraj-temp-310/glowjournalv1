@@ -1,6 +1,6 @@
 import {escapeHTML,formatDate,getHabitStatus,todayISO} from "./data.js?v=20261201-render-recovery-1";
-import {renderDotStrip} from "./supplements.js?v=20261201-render-recovery-1";
-import {getHabitStreakHealth,formatStreakCount} from "./streaks.js?v=20261201-gym-restday-cards-4";
+import {renderDotStrip} from "./supplements.js?v=20261201-pers-dev-haircare-2";
+import {getHabitStreakHealth,formatStreakCount} from "./streaks.js?v=20261201-pers-dev-haircare-2";
 
 const YOUTUBE_HOSTS=new Set(["youtube.com","www.youtube.com","m.youtube.com","youtu.be","www.youtube-nocookie.com"]);
 
@@ -100,7 +100,7 @@ export function initPersonalDevelopment({getLogs=()=>[]}={}){
     }).join("");
   }
 
-  fetch("./data/personal-development.json?v=20261201-pers-dev-clean-3",{cache:"no-store"})
+  fetch("./data/personal-development.json?v=20261201-pers-dev-haircare-2",{cache:"no-store"})
     .then(response=>{
       if(!response.ok)throw new Error("Could not load the public video diary list.");
       return response.json();

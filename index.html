@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/layout.css?v=20261201-overview-two-habit-snapshots-1" />
-  <link rel="stylesheet" href="css/components.css?v=20261201-pers-dev-1" />
+  <link rel="stylesheet" href="css/components.css?v=20261201-pers-dev-2" />
   <link rel="stylesheet" href="css/motion.css?v=20261201-detail-ios-2" />
 </head>
 <body>
@@ -206,31 +206,18 @@
         <div class="page-heading">
           <p class="eyebrow">PERSONAL DEVELOPMENT</p>
           <h1 id="personalDevTitle">Build yourself, daily.</h1>
-          <p class="muted">Small daily practices, plus a timeline of your video diaries.</p>
+          <p class="muted">A growing collection of your video diaries.</p>
         </div>
-        <div class="personal-dev-grid">
-          <article class="panel personal-dev-practice-panel">
-            <div class="panel-heading personal-dev-panel-heading">
-              <div><p class="eyebrow">DAILY PRACTICE</p><h2>Practice checklist</h2><span class="muted small-text">Two small habits to repeat every day.</span></div>
-              <div class="personal-dev-date-control"><label for="personalDevDate">DAY</label><input id="personalDevDate" type="date" /></div>
-            </div>
-            <div class="personal-dev-progress-meta"><strong id="personalDevTaskCount">0 / 2 done</strong><span id="personalDevTaskProgressText">0 of 2 daily practices completed</span></div>
-            <div class="personal-dev-progress-track"><span id="personalDevTaskFill"></span></div>
-            <div class="personal-dev-task-list" id="personalDevTaskList">
-              <div class="empty-state compact">Loading your daily practices…</div>
-            </div>
-            <p class="personal-dev-save-note" id="personalDevSaveNote">Checks are saved on this device.</p>
-          </article>
-          <article class="panel personal-dev-diary-panel">
-            <div class="panel-heading personal-dev-panel-heading">
-              <div><p class="eyebrow">VIDEO DIARY</p><h2>Your daily video log</h2><span class="muted small-text">A dated collection of your YouTube diaries.</span></div>
-              <span class="subtle-chip" id="personalDevDiaryCount">Loading…</span>
-            </div>
-            <div class="personal-dev-diary-list" id="personalDevDiaryList">
-              <div class="empty-state compact">Loading your video diaries…</div>
-            </div>
-          </article>
-        </div>
+        <article class="panel personal-dev-diary-panel">
+          <div class="panel-heading personal-dev-panel-heading">
+            <div><p class="eyebrow">VIDEO DIARY</p><h2>Your daily video log</h2><span class="muted small-text">Your YouTube diaries, arranged by date.</span></div>
+            <span class="subtle-chip" id="personalDevDiaryCount">Loading…</span>
+          </div>
+          <div class="personal-dev-diary-grid" id="personalDevDiaryList">
+            <div class="empty-state compact">Loading your video diaries…</div>
+          </div>
+          <p class="personal-dev-privacy-note">Five sample videos are included for testing. They are examples, not your personal diary entries.</p>
+        </article>
       </section>
 
       <section class="page-section hidden" id="supplements" aria-labelledby="supplementsTitle">
@@ -306,6 +293,10 @@
         <label class="check" id="gymOption"><input type="checkbox" id="logGym"> Gym session completed</label>
         <p class="check-hint" id="gymDayHint">Log a gym session when completed. Sunday is your rest day.</p>
       </div></div>
+      <div class="check-section"><h3>Personal development</h3><div class="check-grid">
+        <label class="check"><input type="checkbox" id="hTongueTwisters"> Practice tongue twisters</label>
+        <label class="check"><input type="checkbox" id="hPencilExercise"> Pencil exercise</label>
+      </div><p class="check-hint">Tick these here during your normal daily check-in.</p></div>
       <div class="check-section"><h3>Supplements</h3><div class="check-grid">
         <label class="check"><input type="checkbox" id="sSupplementA"> Daily supplement</label>
         <label class="check"><input type="checkbox" id="sCreatine"> Creatine taken</label>
@@ -317,6 +308,6 @@
     </form>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="js/main.js?v=20261201-pers-dev-1"></script>
+  <script type="module" src="js/main.js?v=20261201-pers-dev-2"></script>
 </body>
 </html>

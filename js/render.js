@@ -166,6 +166,7 @@ function renderStats(data,rows){
   $("bodyCaloriesDate").textContent=latestCaloriesRow?"Logged "+formatDate(latestCaloriesRow.date):"No calories logged yet";
   $("bodyProteinDate").textContent=latestProteinRow?"Logged "+formatDate(latestProteinRow.date):"No protein logged yet";
   $("weightDelta").textContent=goal===null?"Goal not set":"Goal: "+goal+" kg";
+  $("weightChartGoalLegend").textContent=goal===null?"Goal not set":"Goal: "+goal+" kg";
   $("bodyWeightGoalLabel").textContent=goal===null?"Goal not set":"Goal: "+goal+" kg";
   $("weightProgress").style.width=progress+"%";
   $("weightProgressText").textContent=weight===null

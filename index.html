@@ -79,6 +79,11 @@
           <article class="panel chart-panel"><div class="panel-heading"><div><p class="eyebrow">BODY TREND</p><h2>Your weight journey</h2></div><span class="subtle-chip">Daily entries</span></div><div id="weightChart" class="chart-area"><div class="empty-state">Your weight chart will grow as you add morning measurements.</div></div><div class="chart-legend"><span><i class="legend-dot sage"></i> Weight</span><span class="muted" id="weightChartGoalLegend">Goal: 62 kg</span></div></article>
           <article class="panel"><div class="panel-heading"><div><p class="eyebrow">TODAY'S RHYTHM</p><h2>Habit snapshot</h2></div><span class="date-chip" id="snapshotDate">Today</span></div><div class="habit-list" id="habitSnapshot"><div class="empty-state compact">Your daily habits will appear here after your first log.</div></div></article>
         </div>
+        <article class="panel study-chart-panel overview-study-chart-panel">
+          <div class="panel-heading"><div><p class="eyebrow">STUDY RHYTHM</p><h2>Your last 7 days</h2></div><span class="subtle-chip" id="overviewStudyChartCount">0 / 7 logged</span></div>
+          <div id="overviewStudyHoursChart" class="study-hours-chart" role="img" aria-label="Study hours over the last seven days"></div>
+          <div class="chart-legend"><span><i class="legend-dot sage"></i> Study hours logged</span><span class="muted" id="overviewStudyChartAverage">Logged-day average · —</span></div>
+        </article>
         <div class="section-heading"><div><p class="eyebrow">YOUR SYSTEM</p><h2>Track what matters</h2></div><span class="muted">Six parts of one journey</span></div>
         <div class="module-grid">
           <a class="module-card" href="#body"><span class="module-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 18.5h16"/><path d="M6.5 15.5 10 12l3 2 5-6"/><circle cx="18" cy="8" r="1.5"/></svg></span><strong>Body & nutrition</strong><span>Weight, calories and protein</span><b>Explore →</b></a>
@@ -132,7 +137,7 @@
           <div id="studyHoursChart" class="study-hours-chart" role="img" aria-label="Study hours over the last seven days"></div>
           <div class="chart-legend"><span><i class="legend-dot sage"></i> Study hours logged</span><span class="muted" id="studyChartAverage">7-day average · —</span></div>
         </article>
-        <article class="panel"><div class="panel-heading"><div><p class="eyebrow">STUDY HISTORY</p><h2>Recent study sessions</h2></div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Hours</th><th>Note</th></tr></thead><tbody id="studyTable"><tr><td colspan="3" class="empty-cell">Your study logs will appear here.</td></tr></tbody></div></article>
+        <article class="panel"><div class="panel-heading"><div><p class="eyebrow">STUDY HISTORY</p><h2>Recent study sessions</h2></div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Hours</th><th>Note</th></tr></thead><tbody id="studyTable"><tr><td colspan="3" class="empty-cell">Your study logs will appear here.</td></tr></tbody></table></div></article>
       </section>
 
       <section class="page-section hidden" id="supplements" aria-labelledby="supplementsTitle">

@@ -189,6 +189,65 @@ function renderTaskCompletionChart(rows){
     '</div>';
   }).join("");
 }
+
+export function renderWeightChart(targetId,rows){
+  const element=$(targetId);
+  if(!element)return;
+  const points=rows.filter(row=>row.weightKg!=null).slice(-12);
+  element.classList.remove("chart-area--single");
+  if(!points.length){
+    element.innerHTML='<div class="empty-state">Your weight chart will grow as you add morning measurements.</div>';
+    return;
+  }
+  if(points.length===1){
+    element.classList.add("chart-area--single");
+    element.innerHTML=
+      '<div class="single-measurement">'+
+        '<span class="single-measurement__label">Latest measurement</span>'+
+        '<strong>'+Number(points[0].weightKg).toFixed(1)+' <small>kg</small></strong>'+
+        '<span class="single-measurement__date">'+formatDate(points[0].date)+'</span>'+
+      '</div>';
+    return;
+  }
+  const values=points.map(point=>Number(point.weightKg));
+  const min=Math.min(...values)-1;
+  const max=Math.max(...values)+1;
+  const width=640,height=190,pad=24;
+  const coordinates=values.map((value,index)=>({
+    x:pad+index*(width-2*pad)/(values.length-1),
+    y:height-pad-(value-min)/(max-min)*(height-2*pad)
+  }));
+  const path=coordinates.reduce((result,point,index)=>{
+    if(index===0)return "M"+point.x+","+point.y;
+    const previous=coordinates[index-1];
+    const before=coordinates[index-2]||previous;
+    const next=coordinates[index+1]||point;
+    const c1x=previous.x+(point.x-before.x)/6;
+    const c1y=previous.y+(point.y-before.y)/6;
+    const c2x=point.x-(next.x-previous.x)/6;
+    const c2y=point.y-(next.y-previous.y)/6;
+    return result+" C "+c1x+","+c1y+" "+c2x+","+c2y+" "+point.x+","+point.y;
+  },"");
+  const area=path+" L "+coordinates[coordinates.length-1].x+","+(height-pad)+" L "+coordinates[0].x+","+(height-pad)+" Z";
+  const grid=[pad,(height+pad)/2,height-pad].map(y=>'<line class="chart-grid" x1="'+pad+'" y1="'+y+'" x2="'+(width-pad)+'" y2="'+y+'"/>').join("");
+  const dots=coordinates.map((point,index)=>
+    '<circle class="chart-point" cx="'+point.x+'" cy="'+point.y+'" r="4.5"><title>'+points[index].weightKg+' kg · '+points[index].date+'</title></circle>'
+  ).join("");
+  const labels=points.map((point,index)=>
+    '<text class="chart-label" x="'+coordinates[index].x+'" y="'+(height-2)+'" text-anchor="middle">'+
+    new Date(point.date+"T12:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"})+'</text>'
+  ).join("");
+  const gradientId=targetId+"-gradient";
+  element.innerHTML=
+    '<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Weight trend chart">'+
+      '<defs><linearGradient id="'+gradientId+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--color-chart-fill)" stop-opacity=".34"/><stop offset="100%" stop-color="var(--color-chart-fill)" stop-opacity="0"/></linearGradient></defs>'+
+      grid+
+      '<path class="chart-area-fill" d="'+area+'" style="fill:url(#'+gradientId+')"/>'+
+      '<path class="chart-line" d="'+path+'"/>'+
+      dots+labels+
+    '</svg>';
+}
+
 function renderStats(data,rows){
   const weightRows=rows.filter(row=>row.weightKg!=null);
   const weight=weightRows.length?Number(weightRows[weightRows.length-1].weightKg):(data.profile.startingWeightKg??null);

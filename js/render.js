@@ -133,8 +133,10 @@ function renderStats(data,rows){
   const weightRows=rows.filter(row=>row.weightKg!=null);
   const weight=weightRows.length?Number(weightRows[weightRows.length-1].weightKg):(data.profile.startingWeightKg??null);
   const day=rows.find(row=>row.date===todayISO())||rows[rows.length-1]||null;
+  const latestWeightRow=weightRows[weightRows.length-1]||null;
   const latestCaloriesRow=rows.slice().reverse().find(row=>row.caloriesKcal!==null&&row.caloriesKcal!==undefined);
   const latestProteinRow=rows.slice().reverse().find(row=>row.proteinG!==null&&row.proteinG!==undefined);
+  const latestStudyRow=rows.slice().reverse().find(row=>row.studyHours!==null&&row.studyHours!==undefined);
   const latestPushupsRow=rows.slice().reverse().find(row=>row.pushups!==null&&row.pushups!==undefined);
   const latestPullupsRow=rows.slice().reverse().find(row=>row.pullups!==null&&row.pullups!==undefined);
   const latestCreatineRow=rows.slice().reverse().find(row=>["completed","not_completed","partial"].includes(getHabitStatus(row,"creatine")))||null;
@@ -143,6 +145,7 @@ function renderStats(data,rows){
   const start=data.profile.startingWeightKg??null;
   const calorieTarget=data.profile.calorieTarget??1550;
   const proteinTarget=data.profile.proteinTargetG??80;
+  const studyTarget=data.profile.studyHoursTarget??16;
   const averages=lastSevenAverages(rows);
   const streaks={
     weight:getMetricStreakHealth(rows,"weightKg"),
@@ -165,10 +168,6 @@ function renderStats(data,rows){
   setStreakHealth("bodyPullupsStreakHealth",streaks.pullups);
   setStreakHealth("bodyCreatineStreakHealth",streaks.creatine);
   setStreakHealth("bodyGymStreakHealth",streaks.gym);
-  $("weightAverage7d").textContent=averageLabel("7-day average",averages.weight,"kg",1);
-  $("calorieAverage7d").textContent=averageLabel("7-day average",averages.calories,"kcal",0);
-  $("proteinAverage7d").textContent=averageLabel("7-day average",averages.protein,"g",1);
-  $("studyAverage7d").textContent=averageLabel("7-day average",averages.study,"hrs/day",1);
   $("bodyWeightAverage7d").textContent=averageLabel("7-day average",averages.weight,"kg",1);
   $("bodyCaloriesAverage7d").textContent=averageLabel("Calories · 7-day avg",averages.calories,"kcal",0);
   $("bodyProteinAverage7d").textContent=averageLabel("Protein · 7-day avg",averages.protein,"g",1);
@@ -177,7 +176,11 @@ function renderStats(data,rows){
   const progress=(weight!==null&&goal!==null&&start!==null&&start!==goal)
     ?Math.max(0,Math.min(100,(start-weight)/(start-goal)*100)):0;
 
-  $("currentWeight").innerHTML=(weight===null?"—":weight.toFixed(1))+" <small>kg</small>";
+  $("currentWeight").innerHTML=(averages.weight.average===null?"—":averages.weight.average.toFixed(1))+" <small>kg</small>";
+  $("latestWeightEntry").textContent=latestWeightRow
+    ?"Latest entry · "+Number(latestWeightRow.weightKg).toFixed(1)+" kg · "+formatDate(latestWeightRow.date)
+    :"Latest entry · No weight logged";
+  $("weightAverageDays").textContent=averages.weight.count+" / 7 days";
   $("bodyWeight").innerHTML=(weight===null?"—":weight.toFixed(1))+" <small>kg</small>";
   $("bodyLatestCalories").innerHTML=(latestCaloriesRow?latestCaloriesRow.caloriesKcal:"—")+" <small>kcal</small>";
   $("bodyLatestProtein").innerHTML=(latestProteinRow?latestProteinRow.proteinG:"—")+" <small>g</small>";
@@ -219,25 +222,40 @@ function renderStats(data,rows){
     ?(weight<=goal?"Goal reached":Math.max(0,weight-goal).toFixed(1)+" kg to go")
     :"Set a target";
 
-  $("todayCalories").innerHTML=(day?.caloriesKcal??"—")+" <small>kcal</small>";
-  $("todayProtein").innerHTML=(day?.proteinG??"—")+" <small>g</small>";
-  $("todayStudy").innerHTML=(day?.studyHours??"—")+" <small>hrs</small>";
+  $("todayCalories").innerHTML=(averages.calories.average===null?"—":Math.round(averages.calories.average).toLocaleString("en-IN"))+" <small>kcal</small>";
+  $("todayProtein").innerHTML=(averages.protein.average===null?"—":averages.protein.average.toFixed(1))+" <small>g</small>";
+  $("todayStudy").innerHTML=(averages.study.average===null?"—":averages.study.average.toFixed(1))+" <small>hrs/day</small>";
+  $("calorieAverageDays").textContent=averages.calories.count+" / 7 days";
+  $("proteinAverageDays").textContent=averages.protein.count+" / 7 days";
+  $("studyAverageDays").textContent=averages.study.count+" / 7 days";
+  $("latestCaloriesEntry").textContent=latestCaloriesRow
+    ?"Latest entry · "+Number(latestCaloriesRow.caloriesKcal).toLocaleString("en-IN")+" kcal · "+formatDate(latestCaloriesRow.date)
+    :"Latest entry · No calories logged";
+  $("latestProteinEntry").textContent=latestProteinRow
+    ?"Latest entry · "+Number(latestProteinRow.proteinG).toFixed(1)+" g · "+formatDate(latestProteinRow.date)
+    :"Latest entry · No protein logged";
+  $("latestStudyEntry").textContent=latestStudyRow
+    ?"Latest entry · "+Number(latestStudyRow.studyHours).toFixed(1)+" hrs · "+formatDate(latestStudyRow.date)
+    :"Latest entry · No study hours logged";
 
   $("calorieTargetLabel").textContent=calorieTarget.toLocaleString("en-IN")+" kcal target";
   $("proteinTargetLabel").textContent=proteinTarget+" g target";
+  $("studyTargetLabel").textContent=studyTarget+" hrs/day target";
   $("bodyCaloriesTargetLabel").textContent=calorieTarget.toLocaleString("en-IN")+" kcal target";
   $("bodyProteinTargetLabel").textContent=proteinTarget+" g target";
-  const caloriePercent=day?.caloriesKcal!=null?Math.round(day.caloriesKcal/calorieTarget*100):null;
-  const proteinPercent=day?.proteinG!=null?Math.round(day.proteinG/proteinTarget*100):null;
+  const caloriePercent=averages.calories.average!==null?Math.round(averages.calories.average/calorieTarget*100):null;
+  const proteinPercent=averages.protein.average!==null?Math.round(averages.protein.average/proteinTarget*100):null;
+  const studyPercent=averages.study.average!==null?Math.round(averages.study.average/studyTarget*100):null;
   $("calorieProgress").style.width=Math.min(100,caloriePercent??0)+"%";
   $("proteinProgress").style.width=Math.min(100,proteinPercent??0)+"%";
+  $("studyProgress").style.width=Math.min(100,studyPercent??0)+"%";
   $("bodyCaloriesTargetProgress").style.width=Math.min(100,caloriePercent??0)+"%";
   $("bodyProteinTargetProgress").style.width=Math.min(100,proteinPercent??0)+"%";
-  $("calorieCaption").textContent=caloriePercent===null?"No calorie entry for latest logged day":caloriePercent+"% of target";
-  $("proteinCaption").textContent=proteinPercent===null?"No protein entry for latest logged day":proteinPercent+"% of target";
+  $("calorieCaption").textContent=caloriePercent===null?"No entries in the last 7 days":caloriePercent+"% of daily target · 7-day average";
+  $("proteinCaption").textContent=proteinPercent===null?"No entries in the last 7 days":proteinPercent+"% of daily target · 7-day average";
+  $("studyCaption").textContent=studyPercent===null?"No study entries in the last 7 days":studyPercent+"% of 16-hour target · 7-day average";
   $("bodyCaloriesTargetCaption").textContent=caloriePercent===null?"No entry for latest logged day":caloriePercent+"% of daily target";
   $("bodyProteinTargetCaption").textContent=proteinPercent===null?"No entry for latest logged day":proteinPercent+"% of daily target";
-  $("studyCaption").textContent=day?"Hours recorded on latest logged day":"Add a daily log to begin";
   $("snapshotDate").textContent=day?formatDate(day.date):formatDate(todayISO());
 
   $("habitSnapshot").innerHTML=day

@@ -1819,4 +1819,65 @@
     .study-hours-chart__footer { font-size:7px; }
   }
 
+
+  .strength-tracking-panel {
+    margin:16px 0;
+    padding:20px;
+    border-color:color-mix(in srgb,var(--color-status-complete-bg) 20%,var(--color-glass-border));
+    background:
+      radial-gradient(ellipse at 0% 0%,color-mix(in srgb,var(--color-status-complete-bg) 9%,transparent),transparent 48%),
+      linear-gradient(145deg,var(--color-glass-strong),var(--color-glass-soft));
+  }
+  .strength-summary-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+  }
+  .strength-summary-grid .stat-card {
+    min-width:0;
+    min-height:142px;
+    padding:17px;
+  }
+  .strength-summary-grid .stat-value {
+    margin:10px 0;
+    font-size:30px;
+    font-variant-numeric:tabular-nums;
+  }
+  .strength-summary-grid .stat-average {
+    margin-top:7px;
+  }
+  .strength-summary-grid [data-task-id="pushups"] { --strength-accent:#86c99c; }
+  .strength-summary-grid [data-task-id="pullups"] { --strength-accent:#8fb9d8; }
+  .strength-summary-grid .stat-top::after {
+    content:"";
+    width:7px;
+    height:7px;
+    margin-left:auto;
+    border-radius:50%;
+    background:var(--strength-accent,#86c99c);
+    box-shadow:0 0 12px color-mix(in srgb,var(--strength-accent,#86c99c) 35%,transparent);
+  }
+  .strength-entry-grid { margin-top:10px; }
+  .strength-entry-grid label { min-width:0; }
+  .strength-entry-grid input { font-variant-numeric:tabular-nums; }
+  .supplement-card--creatine {
+    border-color:color-mix(in srgb,#80c99b 35%,var(--color-glass-border));
+    background:linear-gradient(145deg,color-mix(in srgb,#80c99b 10%,var(--color-glass-strong)),var(--color-glass-soft));
+  }
+  @media(max-width:600px) {
+    .strength-tracking-panel { margin:12px 0; padding:13px; border-radius:16px; }
+    .strength-tracking-panel .panel-heading { gap:8px; margin-bottom:10px; }
+    .strength-summary-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+    .strength-summary-grid .stat-card { min-height:0; padding:11px 9px; border-radius:13px; }
+    .strength-summary-grid .stat-value { margin:8px 0; font-size:clamp(19px,5vw,25px); }
+    .strength-summary-grid .stat-foot { font-size:8px; line-height:1.3; }
+    .strength-summary-grid .stat-average { min-height:28px; padding:5px 6px; font-size:8px; }
+    .strength-summary-grid .stat-streak { font-size:8px; }
+    .strength-entry-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+  }
+  @media(max-width:360px) {
+    .strength-summary-grid { grid-template-columns:minmax(0,1fr); }
+    .strength-entry-grid { grid-template-columns:minmax(0,1fr); }
+  }
+
 }

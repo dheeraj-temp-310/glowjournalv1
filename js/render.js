@@ -246,16 +246,18 @@ function renderStats(data,rows){
   const caloriePercent=averages.calories.average!==null?Math.round(averages.calories.average/calorieTarget*100):null;
   const proteinPercent=averages.protein.average!==null?Math.round(averages.protein.average/proteinTarget*100):null;
   const studyPercent=averages.study.average!==null?Math.round(averages.study.average/studyTarget*100):null;
+  const bodyCaloriePercent=day?.caloriesKcal!=null?Math.round(day.caloriesKcal/calorieTarget*100):null;
+  const bodyProteinPercent=day?.proteinG!=null?Math.round(day.proteinG/proteinTarget*100):null;
   $("calorieProgress").style.width=Math.min(100,caloriePercent??0)+"%";
   $("proteinProgress").style.width=Math.min(100,proteinPercent??0)+"%";
   $("studyProgress").style.width=Math.min(100,studyPercent??0)+"%";
-  $("bodyCaloriesTargetProgress").style.width=Math.min(100,caloriePercent??0)+"%";
-  $("bodyProteinTargetProgress").style.width=Math.min(100,proteinPercent??0)+"%";
+  $("bodyCaloriesTargetProgress").style.width=Math.min(100,bodyCaloriePercent??0)+"%";
+  $("bodyProteinTargetProgress").style.width=Math.min(100,bodyProteinPercent??0)+"%";
   $("calorieCaption").textContent=caloriePercent===null?"No entries in the last 7 days":caloriePercent+"% of daily target · 7-day average";
   $("proteinCaption").textContent=proteinPercent===null?"No entries in the last 7 days":proteinPercent+"% of daily target · 7-day average";
   $("studyCaption").textContent=studyPercent===null?"No study entries in the last 7 days":studyPercent+"% of 16-hour target · 7-day average";
-  $("bodyCaloriesTargetCaption").textContent=caloriePercent===null?"No entry for latest logged day":caloriePercent+"% of daily target";
-  $("bodyProteinTargetCaption").textContent=proteinPercent===null?"No entry for latest logged day":proteinPercent+"% of daily target";
+  $("bodyCaloriesTargetCaption").textContent=bodyCaloriePercent===null?"No entry for latest logged day":bodyCaloriePercent+"% of daily target";
+  $("bodyProteinTargetCaption").textContent=bodyProteinPercent===null?"No entry for latest logged day":bodyProteinPercent+"% of daily target";
   $("snapshotDate").textContent=day?formatDate(day.date):formatDate(todayISO());
 
   $("habitSnapshot").innerHTML=day

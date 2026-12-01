@@ -27,13 +27,13 @@
     },
     {
       "date": "2026-11-30",
-      "weightKg": 67.9,
-      "caloriesKcal": 2000,
-      "proteinG": 40,
+      "weightKg": 68,
+      "caloriesKcal": 2010,
+      "proteinG": 43,
       "studyHours": 2,
       "sleepHours": null,
-      "pushups": 5,
-      "pullups": 1,
+      "pushups": 10,
+      "pullups": 2,
       "habits": {
         "minoxidil": "completed",
         "scalpMassage": "completed",
@@ -46,7 +46,9 @@
         "b12": "completed",
         "creatine": "not_completed",
         "gym": "not_completed",
-        "scheduledSupplement": null
+        "scheduledSupplement": null,
+        "tongueTwisters": "completed",
+        "pencilExercise": "not_completed"
       },
       "notes": "Reflection: Low productivity."
     }

@@ -14,7 +14,8 @@ const HAIR_ITEMS=[
 
 const SUPPLEMENTS=[
   {name:"Biotin",key:"biotin",className:"biotin"},
-  {name:"Vitamin B12",key:"vitaminB12",className:"b12"}
+  {name:"Vitamin B12",key:"vitaminB12",className:"b12"},
+  {name:"Creatine",key:"creatine",className:"creatine"}
 ];
 
 function habitStatusText(status){
@@ -173,7 +174,7 @@ function renderHistoryTable(logs){
   const tbody=document.getElementById("supplementHistoryBody");
   if(!tbody)return;
   if(!logs.length){
-    tbody.innerHTML='<tr><td colspan="4" class="empty-cell">Your supplement history will appear here after your first log.</td></tr>';
+    tbody.innerHTML='<tr><td colspan="5" class="empty-cell">Your supplement history will appear here after your first log.</td></tr>';
     return;
   }
   const byDate=new Map(logs.map(log=>[log.date,log]));

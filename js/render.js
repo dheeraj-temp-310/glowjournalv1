@@ -196,10 +196,11 @@ function renderStats(data,rows){
   const creatineWeek=rows.filter(row=>row.date>=weekStart&&row.date<=todayISO()).map(row=>getHabitStatus(row,"creatine")).filter(status=>status==="completed"||status==="not_completed");
   const creatineTaken=creatineWeek.filter(status=>status==="completed").length;
   $("bodyCreatineWeekSummary").textContent="7D · "+creatineTaken+"/"+creatineWeek.length+" logged as taken";
-  const gymStatus=latestGymRow?getHabitStatus(latestGymRow,"gym"):"not_reported";
+  const todayIsGymRestDay=new Date(todayISO()+"T12:00:00").getDay()===0;
+  const gymStatus=todayIsGymRestDay?"not_due":latestGymRow?getHabitStatus(latestGymRow,"gym"):"not_reported";
   $("bodyGymValue").className="stat-value stat-status-value "+(gymStatus==="completed"?"is-taken":gymStatus==="not_completed"?"is-missed":gymStatus==="not_due"?"is-rest":"is-neutral");
   $("bodyGymValue").textContent=gymStatus==="completed"?"Done":gymStatus==="not_completed"?"Missed":gymStatus==="not_due"?"Rest day":"—";
-  $("bodyGymStatusDate").textContent=latestGymRow?"Logged "+formatDate(latestGymRow.date):"No gym entry yet";
+  $("bodyGymStatusDate").textContent=todayIsGymRestDay?"Sunday · Planned rest":latestGymRow?"Logged "+formatDate(latestGymRow.date):"No gym entry yet";
   const gymWeek=Array.from({length:7},(_,i)=>shiftDate(todayISO(),i-6)).map(date=>{
     if(new Date(date+"T12:00:00").getDay()===0)return "not_due";
     return getHabitStatus(rows.find(row=>row.date===date),"gym");

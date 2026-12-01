@@ -1,5 +1,5 @@
-import {escapeHTML,formatDate,getHabitStatus,shiftDate,todayISO} from "./data.js?v=20261201-gym-restday-cards-4";
-import {isVitaminDScheduledDate,renderHaircare,renderSupplements} from "./supplements.js?v=20261201-gym-restday-cards-4";
+import {escapeHTML,formatDate,getHabitStatus,shiftDate,todayISO} from "./data.js?v=20261201-render-recovery-1";
+import {isVitaminDScheduledDate,renderHaircare,renderSupplements} from "./supplements.js?v=20261201-render-recovery-1";
 import {getHabitStreakHealth,getMetricStreakHealth} from "./streaks.js?v=20261201-gym-restday-cards-4";
 
 const $=id=>document.getElementById(id);

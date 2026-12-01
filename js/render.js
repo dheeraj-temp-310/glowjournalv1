@@ -1,6 +1,6 @@
 import {escapeHTML,formatDate,getHabitStatus,shiftDate,todayISO} from "./data.js?v=20261201-creatine-strength-1";
 import {renderHaircare,renderSupplements} from "./supplements.js?v=20261201-creatine-strength-1";
-import {getMetricStreakHealth} from "./streaks.js?v=20261201-creatine-strength-1";
+import {getHabitStreakHealth,getMetricStreakHealth} from "./streaks.js?v=20261201-creatine-strength-1";
 
 const $=id=>document.getElementById(id);
 
@@ -151,8 +151,8 @@ function renderStats(data,rows){
     study:getMetricStreakHealth(rows,"studyHours"),
     pushups:getMetricStreakHealth(rows,"pushups"),
     pullups:getMetricStreakHealth(rows,"pullups"),
-    creatine:getMetricStreakHealth(rows,"creatine"),
-    gym:getMetricStreakHealth(rows,"gym")
+    creatine:getHabitStreakHealth(rows,"creatine"),
+    gym:getHabitStreakHealth(rows,"gym")
   };
   setStreakHealth("weightStreakHealth",streaks.weight);
   setStreakHealth("calorieStreakHealth",streaks.calories);
@@ -163,7 +163,7 @@ function renderStats(data,rows){
   setStreakHealth("bodyProteinStreakHealth",streaks.protein);
   setStreakHealth("bodyPushupsStreakHealth",streaks.pushups);
   setStreakHealth("bodyPullupsStreakHealth",streaks.pullups);
-  setStreakHealth("bodyCreatineStreakHealth",getMetricStreakHealth(rows,"creatine"));
+  setStreakHealth("bodyCreatineStreakHealth",streaks.creatine);
   setStreakHealth("bodyGymStreakHealth",streaks.gym);
   $("weightAverage7d").textContent=averageLabel("7-day average",averages.weight,"kg",1);
   $("calorieAverage7d").textContent=averageLabel("7-day average",averages.calories,"kcal",0);

@@ -1,4 +1,4 @@
-import {escapeHTML,formatDate} from "./data.js?v=20261201-render-recovery-1";
+import {escapeHTML,formatDate,getHabitStatus,todayISO} from "./data.js?v=20261201-render-recovery-1";
 
 const YOUTUBE_HOSTS=new Set(["youtube.com","www.youtube.com","m.youtube.com","youtu.be","www.youtube-nocookie.com"]);
 
@@ -25,10 +25,65 @@ function isValidDate(value){
   return !Number.isNaN(date.getTime())&&date.toISOString().slice(0,10)===value;
 }
 
-export function initPersonalDevelopment(){
+export function initPersonalDevelopment({getLogs=()=>[],upsert=()=>{},onChange=()=>{},notify=()=>{}}={}){
   const diaryList=document.getElementById("personalDevDiaryList");
   const diaryCount=document.getElementById("personalDevDiaryCount");
+  const practiceDate=document.getElementById("personalDevPracticeDate");
+  const practiceList=document.getElementById("personalDevPracticeList");
+  const practiceNote=document.getElementById("personalDevPracticeNote");
   if(!diaryList||!diaryCount)return;
+
+  const PRACTICE_TASKS=[
+    {key:"tongueTwisters",title:"Practice tongue twisters",detail:"Speech clarity and articulation"},
+    {key:"pencilExercise",title:"Pencil exercise",detail:"Speech and mouth-control practice"}
+  ];
+  const today=todayISO();
+
+  function renderPractice(){
+    if(!practiceDate||!practiceList)return;
+    const date=practiceDate.value||today;
+    const log=getLogs().find(entry=>entry.date===date)||null;
+    practiceList.innerHTML=PRACTICE_TASKS.map(task=>{
+      const status=getHabitStatus(log,task.key);
+      const checked=status==="completed";
+      const statusLabel=checked?"Completed":status==="not_completed"?"Not completed":status==="partial"?"Partial":"Not checked";
+      return '<label class="personal-dev-practice-row'+(checked?' is-complete':'')+'">'+
+        '<input type="checkbox" data-personal-dev-habit="'+task.key+'" '+(checked?'checked':'')+'>'+
+        '<span class="personal-dev-practice-row__check" aria-hidden="true"><span>✓</span></span>'+
+        '<span class="personal-dev-practice-row__copy"><strong>'+escapeHTML(task.title)+'</strong><small>'+escapeHTML(task.detail)+'</small></span>'+
+        '<span class="personal-dev-practice-row__status">'+statusLabel+'</span>'+
+      '</label>';
+    }).join("");
+    const completed=PRACTICE_TASKS.filter(task=>getHabitStatus(log,task.key)==="completed").length;
+    if(practiceNote)practiceNote.textContent=completed+" of 2 practices completed · Saved with your daily log for "+formatDate(date)+".";
+  }
+
+  function savePractice(key,checked){
+    const date=practiceDate?.value||today;
+    if(!PRACTICE_TASKS.some(task=>task.key===key)||!isValidDate(date)||date>today)return;
+    const current=getLogs().find(entry=>entry.date===date)||null;
+    const base=current?{...current}:{date,weightKg:null,caloriesKcal:null,proteinG:null,studyHours:null,sleepHours:null,pushups:null,pullups:null,notes:"",habits:{}};
+    upsert({...base,habits:{...(base.habits||{}),[key]:checked}});
+    onChange();
+    renderPractice();
+    notify((checked?"Completed: ":"Unchecked: ")+PRACTICE_TASKS.find(task=>task.key===key).title);
+  }
+
+  if(practiceDate&&practiceList){
+    practiceDate.max=today;
+    practiceDate.value=today;
+    practiceDate.addEventListener("change",()=>{
+      if(!isValidDate(practiceDate.value)||practiceDate.value>today)practiceDate.value=today;
+      renderPractice();
+    });
+    practiceList.addEventListener("change",event=>{
+      const input=event.target;
+      const key=input?.dataset?.personalDevHabit;
+      if(!key)return;
+      savePractice(key,input.checked);
+    });
+    renderPractice();
+  }
 
   function renderDiary(entries){
     const videos=entries

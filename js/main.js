@@ -1,6 +1,6 @@
 import {loadData,todayISO} from "./data.js?v=20261201-gym-restday-cards-4";
 import {createLogStore} from "./store.js?v=20261201-study-target16-colors-2";
-import {renderDashboard} from "./render.js?v=20261201-overview-7d-primary-2";
+import {renderDashboard} from "./render.js?v=20261201-overview-two-habit-snapshots-1";
 import {initNavigation} from "./nav.js";
 import {initPresentationFX} from "./fx.js";
 import {isVitaminDScheduledDate} from "./supplements.js?v=20261201-gym-restday-cards-4";

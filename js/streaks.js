@@ -1,4 +1,4 @@
-import {getHabitStatus,shiftDate,todayISO} from "./data.js?v=20261201-gym-restday-cards-3";
+import {getHabitStatus,shiftDate,todayISO} from "./data.js?v=20261201-gym-restday-cards-4";
 
 const DAY_MS=86400000;
 

@@ -112,34 +112,71 @@ function taskIsAssigned(task,date,log){
   return true;
 }
 
+let taskCompletionViewMode="today";
+let latestTaskCompletionRows=[];
+let taskCompletionViewBound=false;
+
 function renderTaskCompletionChart(rows){
   const chart=$("overviewTaskCompletionChart");
-  if(!chart)return;
+  const weekChart=$("overviewTaskWeekChart");
+  if(!chart||!weekChart)return;
+  latestTaskCompletionRows=rows;
   const today=todayISO();
-  const log=rows.find(row=>row.date===today)||null;
-  const assigned=OVERVIEW_TASKS.filter(task=>taskIsAssigned(task,today,log));
-  const completed=assigned.filter(task=>getHabitStatus(log,task.key)==="completed").length;
-  const reported=assigned.filter(task=>["completed","not_completed","partial"].includes(getHabitStatus(log,task.key))).length;
+  const byDate=new Map(rows.map(row=>[row.date,row]));
+  const todayLog=byDate.get(today)||null;
+  const previousLog=rows.filter(row=>row.date<today).sort((a,b)=>a.date.localeCompare(b.date)).slice(-1)[0]||null;
+  const todayTab=$("overviewTaskTodayTab");
+  const lastTab=$("overviewTaskLastLoggedTab");
+
+  if(!taskCompletionViewBound){
+    todayTab?.addEventListener("click",()=>{
+      taskCompletionViewMode="today";
+      renderTaskCompletionChart(latestTaskCompletionRows);
+    });
+    lastTab?.addEventListener("click",()=>{
+      if(lastTab.disabled)return;
+      taskCompletionViewMode="last";
+      renderTaskCompletionChart(latestTaskCompletionRows);
+    });
+    taskCompletionViewBound=true;
+  }
+  if(taskCompletionViewMode==="last"&&!previousLog)taskCompletionViewMode="today";
+  if(todayTab){
+    todayTab.classList.toggle("is-active",taskCompletionViewMode==="today");
+    todayTab.setAttribute("aria-pressed",String(taskCompletionViewMode==="today"));
+  }
+  if(lastTab){
+    lastTab.disabled=!previousLog;
+    lastTab.classList.toggle("is-active",taskCompletionViewMode==="last");
+    lastTab.setAttribute("aria-pressed",String(taskCompletionViewMode==="last"));
+  }
+
+  const selectedLog=taskCompletionViewMode==="last"?previousLog:todayLog;
+  const selectedDate=selectedLog?.date||today;
+  const assigned=OVERVIEW_TASKS.filter(task=>taskIsAssigned(task,selectedDate,selectedLog));
+  const completed=assigned.filter(task=>getHabitStatus(selectedLog,task.key)==="completed").length;
+  const reported=assigned.filter(task=>["completed","not_completed","partial"].includes(getHabitStatus(selectedLog,task.key))).length;
   const remaining=Math.max(0,assigned.length-completed);
   const rate=assigned.length?Math.round(completed/assigned.length*100):0;
-  const dateLabel=new Date(today+"T12:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
-  $("overviewTaskCompletionDate").textContent=dateLabel+" · Today";
+  const dateLabel=new Date(selectedDate+"T12:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
+  const selectedModeLabel=taskCompletionViewMode==="last"?"Last logged":"Today";
+
+  $("overviewTaskCompletionTitle").textContent=taskCompletionViewMode==="last"?"Last logged task progress":"Today's task progress";
+  $("overviewTaskCompletionSubtitle").textContent=taskCompletionViewMode==="last"?"Assigned vs completed on the last logged day":"Assigned today vs completed today";
+  $("overviewTaskCompletionDate").textContent=dateLabel+" · "+selectedModeLabel;
+  $("overviewTasksAssignedLabel").textContent=taskCompletionViewMode==="last"?"Assigned on last logged day":"Assigned today";
+  $("overviewTasksCompletedLabel").textContent=taskCompletionViewMode==="last"?"Completed on last logged day":"Completed today";
   $("overviewTasksAssigned").textContent=String(assigned.length);
   $("overviewTasksCompleted").textContent=String(completed);
   $("overviewTasksRate").textContent=rate+"%";
   $("overviewTaskCompletionRate").textContent=rate+"% completed";
   $("overviewTaskCompletionCount").textContent=completed+" / "+assigned.length+" completed";
   $("overviewTaskCompletionFill").style.width=rate+"%";
+
   const taskRows=OVERVIEW_TASKS.map(task=>{
-    const isAssigned=taskIsAssigned(task,today,log);
-    const status=isAssigned?getHabitStatus(log,task.key):"not_due";
-    const statusLabel={
-      completed:"Completed",
-      not_completed:"Not completed",
-      partial:"Partial",
-      not_due:"Not due",
-      not_reported:"Not reported"
-    }[status]||"Not reported";
+    const isAssigned=taskIsAssigned(task,selectedDate,selectedLog);
+    const status=isAssigned?getHabitStatus(selectedLog,task.key):"not_due";
+    const statusLabel={completed:"Completed",not_completed:"Not completed",partial:"Partial",not_due:"Not due",not_reported:"Not reported"}[status]||"Not reported";
     const statusClass=status==="completed"?"taken":status==="not_completed"?"not-taken":status==="partial"?"partial":status==="not_due"?"not-due":"not-reported";
     return '<button type="button" class="task-completion-row task-open" data-task-id="'+task.key+'" aria-label="Open '+escapeHTML(task.name)+' details">'+
       '<span class="task-completion-row__name">'+escapeHTML(task.name)+'</span>'+
@@ -148,9 +185,48 @@ function renderTaskCompletionChart(rows){
     '</button>';
   }).join("");
   chart.innerHTML='<div class="task-completion-task-grid">'+taskRows+'</div>'+
-    '<div class="task-completion-daily-footer"><span>'+assigned.length+' assigned today</span><span>'+completed+' completed · '+remaining+' remaining</span><span>'+reported+' statuses reported</span></div>';
-}
+    '<div class="task-completion-daily-footer"><span>'+assigned.length+' assigned '+(taskCompletionViewMode==="last"?"on last logged day":"today")+'</span><span>'+completed+' completed · '+remaining+' remaining</span><span>'+reported+' statuses reported</span></div>';
 
+  const weekDays=Array.from({length:7},(_,index)=>{
+    const date=shiftDate(today,index-6);
+    const log=byDate.get(date)||null;
+    const dayAssigned=OVERVIEW_TASKS.filter(task=>taskIsAssigned(task,date,log));
+    const dayCompleted=dayAssigned.filter(task=>getHabitStatus(log,task.key)==="completed").length;
+    const dayReported=dayAssigned.filter(task=>["completed","not_completed","partial"].includes(getHabitStatus(log,task.key))).length;
+    const percent=dayAssigned.length?Math.round(dayCompleted/dayAssigned.length*100):0;
+    return {date,log,assigned:dayAssigned.length,completed:dayCompleted,reported:dayReported,percent};
+  });
+  const weekAssigned=weekDays.reduce((sum,day)=>sum+day.assigned,0);
+  const weekCompleted=weekDays.reduce((sum,day)=>sum+day.completed,0);
+  const weekReported=weekDays.reduce((sum,day)=>sum+day.reported,0);
+  const weekLoggedDays=weekDays.filter(day=>!!day.log).length;
+  const weekRate=weekAssigned?Math.round(weekCompleted/weekAssigned*100):0;
+  const weekStart=weekDays[0].date;
+  $("overviewTaskWeekRange").textContent=
+    new Date(weekStart+"T12:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"})+
+    " – "+
+    new Date(today+"T12:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"});
+  $("overviewTaskWeekAssigned").textContent=String(weekAssigned);
+  $("overviewTaskWeekCompleted").textContent=String(weekCompleted);
+  $("overviewTaskWeekRate").textContent=weekRate+"%";
+  $("overviewTaskWeekFill").style.width=weekRate+"%";
+  $("overviewTaskWeekCount").textContent=weekCompleted+" / "+weekAssigned+" completed";
+  $("overviewTaskWeekRateLabel").textContent=weekRate+"% completed";
+  $("overviewTaskWeekFoot").textContent=weekLoggedDays+" of 7 days logged · "+weekReported+" of "+weekAssigned+" task statuses reported · Not-due tasks excluded";
+
+  weekChart.innerHTML=weekDays.map(day=>{
+    const dateObject=new Date(day.date+"T12:00:00");
+    const weekday=dateObject.toLocaleDateString("en-IN",{weekday:"short"});
+    const dateText=dateObject.toLocaleDateString("en-IN",{day:"numeric",month:"short"});
+    const dayClass=!day.log?"no-log":day.percent>=100?"full":day.percent>=70?"good":day.percent>=40?"mid":day.percent>0?"low":"zero";
+    return '<div class="task-completion-week-day task-completion-week-day--'+dayClass+'" title="'+dateText+': '+day.completed+' of '+day.assigned+' assigned tasks completed">'+
+      '<div class="task-completion-week-day__top"><strong>'+weekday+'</strong><time>'+dateText+'</time></div>'+
+      '<div class="task-completion-week-day__track"><span style="height:'+(day.assigned?day.percent:0)+'%"></span></div>'+
+      '<strong class="task-completion-week-day__count">'+day.completed+'<small>/ '+day.assigned+'</small></strong>'+
+      '<span class="task-completion-week-day__log">'+(day.log?"Logged":"No log")+'</span>'+
+    '</div>';
+  }).join("");
+}
 function renderWeightChart(targetId,rows){
   const element=$(targetId);
   if(!element)return;

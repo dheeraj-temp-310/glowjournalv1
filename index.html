@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/layout.css?v=20261201-overview-two-habit-snapshots-1" />
-  <link rel="stylesheet" href="css/components.css?v=20261201-render-recovery-1" />
+  <link rel="stylesheet" href="css/components.css?v=20261201-weight-detail-graph-1" />
   <link rel="stylesheet" href="css/motion.css?v=20261201-detail-ios-2" />
 </head>
 <body>
@@ -52,6 +52,13 @@
           <p class="muted" id="taskDetailDescription"></p>
         </div>
         <div class="task-detail-summary" id="taskDetailSummary"></div>
+        <article class="panel task-detail-weight-chart-panel" id="taskDetailWeightChartPanel" hidden aria-labelledby="taskDetailWeightChartTitle">
+          <div class="panel-heading">
+            <div><p class="eyebrow">WEIGHT TREND</p><h2 id="taskDetailWeightChartTitle">Your weight over time</h2><span class="muted small-text">Last 12 recorded morning measurements · kg</span></div>
+            <span class="subtle-chip">Historical trend</span>
+          </div>
+          <div id="taskDetailWeightChart" class="chart-area" role="img" aria-label="Line graph of your recorded weight measurements"></div>
+        </article>
         <div class="task-detail-grid">
           <article class="panel">
             <div class="panel-heading"><div><p class="eyebrow">VISUAL TRACKER</p><h2>Last 7 days</h2></div><span class="subtle-chip" id="taskDetailSevenDayCount">—</span></div>
@@ -308,6 +315,6 @@
     </form>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="js/main.js?v=20261201-render-recovery-1"></script>
+  <script type="module" src="js/main.js?v=20261201-weight-detail-graph-1"></script>
 </body>
 </html>

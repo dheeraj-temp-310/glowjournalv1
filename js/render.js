@@ -1,6 +1,6 @@
-import {escapeHTML,formatDate,getHabitStatus,shiftDate,todayISO} from "./data.js";
-import {renderHaircare,renderSupplements} from "./supplements.js?v=20261201-streak-health-1";
-import {getMetricStreakHealth} from "./streaks.js?v=20261201-streak-health-1";
+import {escapeHTML,formatDate,getHabitStatus,shiftDate,todayISO} from "./data.js?v=20261201-creatine-strength-1";
+import {renderHaircare,renderSupplements} from "./supplements.js?v=20261201-creatine-strength-1";
+import {getMetricStreakHealth} from "./streaks.js?v=20261201-creatine-strength-1";
 
 const $=id=>document.getElementById(id);
 

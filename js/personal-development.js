@@ -47,11 +47,10 @@ export function initPersonalDevelopment({getLogs=()=>[],upsert=()=>{},onChange=(
       const status=getHabitStatus(log,task.key);
       const checked=status==="completed";
       const statusLabel=checked?"Completed":status==="not_completed"?"Not completed":status==="partial"?"Partial":"Not checked";
-      return '<label class="personal-dev-practice-row'+(checked?' is-complete':'')+'">'+
+      return '<label class="check personal-dev-practice-check'+(checked?' is-complete':'')+'">'+
         '<input type="checkbox" data-personal-dev-habit="'+task.key+'" '+(checked?'checked':'')+'>'+
-        '<span class="personal-dev-practice-row__check" aria-hidden="true"><span>✓</span></span>'+
-        '<span class="personal-dev-practice-row__copy"><strong>'+escapeHTML(task.title)+'</strong><small>'+escapeHTML(task.detail)+'</small></span>'+
-        '<span class="personal-dev-practice-row__status">'+statusLabel+'</span>'+
+        '<span class="personal-dev-practice-copy"><strong>'+escapeHTML(task.title)+'</strong><small>'+escapeHTML(task.detail)+'</small></span>'+
+        '<span class="personal-dev-practice-status">'+statusLabel+'</span>'+
       '</label>';
     }).join("");
     const completed=PRACTICE_TASKS.filter(task=>getHabitStatus(log,task.key)==="completed").length;

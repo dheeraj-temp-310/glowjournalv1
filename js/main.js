@@ -5,7 +5,7 @@ import {initNavigation} from "./nav.js";
 import {initPresentationFX} from "./fx.js";
 import {isVitaminDScheduledDate} from "./supplements.js?v=20261201-render-recovery-1";
 import {initTaskDetails} from "./task-detail.js?v=20261201-weight-detail-graph-1";
-import {initPersonalDevelopment} from "./personal-development.js?v=20261201-render-recovery-1";
+import {initPersonalDevelopment} from "./personal-development.js?v=20261201-pers-dev-after-diary-1";
 
 const $=id=>document.getElementById(id);
 const safeNum=value=>value===""||value==null?null:Number(value);
@@ -212,7 +212,12 @@ async function start(){
   initNavigation();
   render();
   initTaskDetails(allLogs,store.getTargets);
-  initPersonalDevelopment();
+  initPersonalDevelopment({
+    getLogs:allLogs,
+    upsert:store.upsert,
+    onChange:render,
+    notify:toast
+  });
   initPresentationFX();
 
   if(dataLoadError)toast("Progress JSON could not be loaded. Check data/progress.json and refresh.");

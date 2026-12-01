@@ -1,4 +1,4 @@
-import {getHabitStatus,shiftDate,todayISO} from "./data.js";
+import {getHabitStatus,shiftDate,todayISO} from "./data.js?v=20261201-creatine-strength-1";
 
 const DAY_MS=86400000;
 

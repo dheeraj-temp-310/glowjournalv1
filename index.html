@@ -117,31 +117,41 @@
             <div class="stat-average" id="bodyProteinAverage7d">7-day average · —</div><div class="stat-streak" id="bodyProteinStreakHealth"></div>
           </article>
         </div>
-        <article class="panel strength-tracking-panel">
-          <div class="panel-heading"><div><p class="eyebrow">STRENGTH TRACKING</p><h2>Reps completed</h2><p class="muted small-text">Enter whole-number reps in each daily log.</p></div><span class="subtle-chip">Push-ups · Pull-ups</span></div>
-          <div class="strength-creatine-strip">
-            <div><strong>Creatine</strong><small id="bodyCreatineStatusDate">Latest daily log</small></div>
-            <span class="status status-pill status-pill--not-reported" id="bodyCreatineStatus">Not reported</span>
-            <button type="button" class="secondary-btn task-open" data-task-id="creatine" aria-label="Open Creatine tracking details">Details ↗</button>
-          </div>
-          <div class="stats-grid two strength-summary-grid">
-            <article class="stat-card task-open metric-stat-card" data-task-id="pushups" role="button" tabindex="0" aria-label="Open push-up history">
-              <div class="stat-top"><span>Push-ups</span><span class="mini-tag">REPS</span></div>
-              <div class="stat-value" id="bodyPushups">— <small>reps</small></div>
-              <div class="stat-foot"><span id="bodyPushupsDate">No push-ups logged yet</span></div>
-              <div class="stat-average" id="pushupsAverage7d">7D AVG · —</div>
-              <div class="stat-streak" id="bodyPushupsStreakHealth"></div>
-            </article>
-            <article class="stat-card task-open metric-stat-card" data-task-id="pullups" role="button" tabindex="0" aria-label="Open pull-up history">
-              <div class="stat-top"><span>Pull-ups</span><span class="mini-tag">REPS</span></div>
-              <div class="stat-value" id="bodyPullups">— <small>reps</small></div>
-              <div class="stat-foot"><span id="bodyPullupsDate">No pull-ups logged yet</span></div>
-              <div class="stat-average" id="pullupsAverage7d">7D AVG · —</div>
-              <div class="stat-streak" id="bodyPullupsStreakHealth"></div>
-            </article>
-          </div>
-        </article>
-        <article class="panel body-history-panel"><div class="panel-heading"><div><p class="eyebrow">WEIGHT TREND</p><h2>Morning measurements</h2></div><span class="subtle-chip">Last 12 entries</span></div><div id="bodyWeightChart" class="chart-area"><div class="empty-state">No historical measurements yet. Add a measurement when ready.</div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Weight</th><th>Calories</th><th>Protein</th><th>Push-ups</th><th>Pull-ups</th></tr></thead><tbody id="bodyTable"><tr><td colspan="6" class="empty-cell">Daily logs will appear here.</td></tr></tbody></table></div></article>
+        <div class="section-heading strength-section-heading">
+          <div><p class="eyebrow">STRENGTH & SUPPLEMENTS</p><h2>Training consistency.</h2><p class="muted small-text">Track Creatine, your daily reps and gym sessions.</p></div>
+          <span class="subtle-chip">Sunday · Rest day</span>
+        </div>
+        <div class="stats-grid four strength-summary-grid">
+          <article class="stat-card task-open metric-stat-card" data-task-id="creatine" role="button" tabindex="0" aria-label="Open Creatine details">
+            <div class="stat-top"><span>Creatine</span><span class="metric-card-action"><span class="mini-tag">SUPPLEMENT</span><span aria-hidden="true">↗</span></span></div>
+            <div class="stat-value" id="bodyCreatineValue">—</div>
+            <div class="stat-foot"><span id="bodyCreatineStatusDate">Latest daily log</span><span class="mini-tag">DAILY</span></div>
+            <div class="stat-average" id="bodyCreatineWeekSummary">7-day log · —</div>
+            <div class="stat-streak" id="bodyCreatineStreakHealth"></div>
+          </article>
+          <article class="stat-card task-open metric-stat-card" data-task-id="pushups" role="button" tabindex="0" aria-label="Open push-up history">
+            <div class="stat-top"><span>Push-ups</span><span class="metric-card-action"><span class="mini-tag">REPS</span><span aria-hidden="true">↗</span></span></div>
+            <div class="stat-value" id="bodyPushups">— <small>reps</small></div>
+            <div class="stat-foot"><span id="bodyPushupsDate">No push-ups logged yet</span></div>
+            <div class="stat-average" id="pushupsAverage7d">7D AVG · —</div>
+            <div class="stat-streak" id="bodyPushupsStreakHealth"></div>
+          </article>
+          <article class="stat-card task-open metric-stat-card" data-task-id="pullups" role="button" tabindex="0" aria-label="Open pull-up history">
+            <div class="stat-top"><span>Pull-ups</span><span class="metric-card-action"><span class="mini-tag">REPS</span><span aria-hidden="true">↗</span></span></div>
+            <div class="stat-value" id="bodyPullups">— <small>reps</small></div>
+            <div class="stat-foot"><span id="bodyPullupsDate">No pull-ups logged yet</span></div>
+            <div class="stat-average" id="pullupsAverage7d">7D AVG · —</div>
+            <div class="stat-streak" id="bodyPullupsStreakHealth"></div>
+          </article>
+          <article class="stat-card task-open metric-stat-card" data-task-id="gym" role="button" tabindex="0" aria-label="Open gym attendance details">
+            <div class="stat-top"><span>Gym</span><span class="metric-card-action"><span class="mini-tag">TRAINING</span><span aria-hidden="true">↗</span></span></div>
+            <div class="stat-value" id="bodyGymValue">—</div>
+            <div class="stat-foot"><span id="bodyGymStatusDate">Latest daily log</span><span class="mini-tag">SUN OFF</span></div>
+            <div class="stat-average" id="bodyGymWeekSummary">6 training days · Sunday rest</div>
+            <div class="stat-streak" id="bodyGymStreakHealth"></div>
+          </article>
+        </div>
+        <article class="panel body-history-panel"><div class="panel-heading"><div><p class="eyebrow">WEIGHT TREND</p><h2>Morning measurements</h2></div><span class="subtle-chip">Last 12 entries</span></div><div id="bodyWeightChart" class="chart-area"><div class="empty-state">No historical measurements yet. Add a measurement when ready.</div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Weight</th><th>Calories</th><th>Protein</th><th>Push-ups</th><th>Pull-ups</th><th>Gym</th></tr></thead><tbody id="bodyTable"><tr><td colspan="7" class="empty-cell">Daily logs will appear here.</td></tr></tbody></table></div></article>
       </section>
 
       <section class="page-section hidden" id="routines" aria-labelledby="routinesTitle">
@@ -231,6 +241,10 @@
       <div class="check-section"><h3>Strength training</h3><div class="form-grid strength-entry-grid">
         <label>Push-ups (reps)<input type="number" id="logPushups" min="0" max="300" step="1" inputmode="numeric" placeholder="e.g. 15"></label>
         <label>Pull-ups (reps)<input type="number" id="logPullups" min="0" max="100" step="1" inputmode="numeric" placeholder="e.g. 5"></label>
+      </div></div>
+      <div class="check-section"><h3>Training</h3><div class="check-grid">
+        <label class="check" id="gymOption"><input type="checkbox" id="logGym"> Gym session completed</label>
+        <p class="check-hint" id="gymDayHint">Log a gym session when completed. Sunday is your rest day.</p>
       </div></div>
       <div class="check-section"><h3>Supplements</h3><div class="check-grid">
         <label class="check"><input type="checkbox" id="sSupplementA"> Daily supplement</label>

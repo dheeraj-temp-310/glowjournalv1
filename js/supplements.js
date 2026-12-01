@@ -1,4 +1,4 @@
-import {escapeHTML,formatDate,getHabitStatus,shiftDate,todayISO} from "./data.js?v=20261201-gym-restday-cards-4";
+import {escapeHTML,formatDate,getHabitStatus,shiftDate,todayISO} from "./data.js?v=20261201-render-recovery-1";
 import {getHabitStreakHealth,formatStreakCount} from "./streaks.js?v=20261201-gym-restday-cards-4";
 
 const HAIR_ITEMS=[

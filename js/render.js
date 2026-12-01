@@ -246,7 +246,7 @@ function renderStudyChart(rows){
     :"Logged-day average · "+average.toFixed(1)+" hrs";
   $("studyHoursChart").innerHTML=
     '<div class="study-hours-chart__grid">'+bars+'</div>'+
-    '<div class="study-hours-chart__footer"><span>'+total.toFixed(1)+' hrs total this week</span><span>'+7-logged.length+' days without an entry</span></div>';
+    '<div class="study-hours-chart__footer"><span>'+total.toFixed(1)+' hrs total this week</span><span>'+(7-logged.length)+' days without an entry</span></div>';
 }
 
 function renderStudy(data,rows){

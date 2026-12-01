@@ -1864,6 +1864,10 @@
   .study-target-legend i.level-3 { background:#6fa6c2; }
   .study-target-legend i.level-4 { background:#74b998; }
   .study-target-legend i.level-5 { background:#248e5b; }
+  .study-target-legend i.level-empty {
+    border:1px dashed var(--color-not-reported);
+    background:transparent;
+  }
   .study-hours-chart__footer span:first-child { color:var(--color-text); }
   @keyframes study-bar-rise {
     from { transform:scaleY(.12); opacity:.45; }

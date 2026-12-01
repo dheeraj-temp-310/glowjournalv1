@@ -58,6 +58,8 @@ function habitSnapshotItems(log){
     ["Vitamin B12","vitaminB12",getHabitStatus(log,"vitaminB12")],
     ["Creatine","creatine",getHabitStatus(log,"creatine")],
     ["Gym","gym",getHabitStatus(log,"gym")],
+    ["Practice tongue twisters","tongueTwisters",getHabitStatus(log,"tongueTwisters")],
+    ["Pencil exercise","pencilExercise",getHabitStatus(log,"pencilExercise")],
     ["Vitamin D","vitaminD",getHabitStatus(log,"vitaminD")]
   ];
 }
@@ -98,6 +100,8 @@ const OVERVIEW_TASKS=[
   {key:"vitaminB12",name:"Vitamin B12",schedule:"daily"},
   {key:"creatine",name:"Creatine",schedule:"daily"},
   {key:"gym",name:"Gym",schedule:"gym"},
+  {key:"tongueTwisters",name:"Practice tongue twisters",schedule:"daily"},
+  {key:"pencilExercise",name:"Pencil exercise",schedule:"daily"},
   {key:"vitaminD",name:"Vitamin D",schedule:"vitaminD"}
 ];
 

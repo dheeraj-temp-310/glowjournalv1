@@ -48,7 +48,7 @@ export function initPersonalDevelopment({getLogs=()=>[],upsert=()=>{},onChange=(
       const checked=status==="completed";
       const statusLabel=checked?"Completed":status==="not_completed"?"Not completed":status==="partial"?"Partial":"Not checked";
       return '<label class="check personal-dev-practice-check'+(checked?' is-complete':'')+'">'+
-        '<input type="checkbox" data-personal-dev-habit="'+task.key+'" '+(checked?'checked':'')+'>'+
+        '<input type="checkbox" name="'+task.key+'" data-personal-dev-habit="'+task.key+'" '+(checked?'checked':'')+'>'+
         '<span class="personal-dev-practice-copy"><strong>'+escapeHTML(task.title)+'</strong><small>'+escapeHTML(task.detail)+'</small></span>'+
         '<span class="personal-dev-practice-status">'+statusLabel+'</span>'+
       '</label>';
@@ -77,7 +77,7 @@ export function initPersonalDevelopment({getLogs=()=>[],upsert=()=>{},onChange=(
     });
     practiceList.addEventListener("change",event=>{
       const input=event.target;
-      const key=input?.dataset?.personalDevHabit;
+      const key=input?.name||input?.getAttribute?.("data-personal-dev-habit")||input?.dataset?.personalDevHabit;
       if(!key)return;
       savePractice(key,input.checked);
     });

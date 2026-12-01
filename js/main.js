@@ -4,7 +4,7 @@ import {renderDashboard} from "./render.js?v=20261201-study-target16-colors-2";
 import {initNavigation} from "./nav.js";
 import {initPresentationFX} from "./fx.js";
 import {isVitaminDScheduledDate} from "./supplements.js?v=20261201-gym-restday-cards-4";
-import {initTaskDetails} from "./task-detail.js?v=20261201-gym-restday-cards-4";
+import {initTaskDetails} from "./task-detail.js?v=20261201-study-detail-colors-1";
 
 const $=id=>document.getElementById(id);
 const safeNum=value=>value===""||value==null?null:Number(value);

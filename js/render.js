@@ -227,7 +227,7 @@ function renderStats(data,rows){
   $("todayStudy").innerHTML=(averages.study.average===null?"—":averages.study.average.toFixed(1))+" <small>hrs/day</small>";
   $("calorieAverageDays").textContent=averages.calories.count+" / 7 days";
   $("proteinAverageDays").textContent=averages.protein.count+" / 7 days";
-  $("studyAverageDays").textContent=averages.study.count+" / 7 days";
+  $("overviewStudyAverageDays").textContent=averages.study.count+" / 7 days";
   $("latestCaloriesEntry").textContent=latestCaloriesRow
     ?"Latest entry · "+Number(latestCaloriesRow.caloriesKcal).toLocaleString("en-IN")+" kcal · "+formatDate(latestCaloriesRow.date)
     :"Latest entry · No calories logged";

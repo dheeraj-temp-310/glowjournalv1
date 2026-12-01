@@ -3,7 +3,8 @@ const TARGET_STORE="glowJournalTargetsV1";
 const DEFAULT_TARGETS={
   goalWeightKg:62,
   calorieTarget:1550,
-  proteinTargetG:80
+  proteinTargetG:80,
+  studyHoursTarget:16
 };
 
 function validTarget(value,min,max){
@@ -31,7 +32,8 @@ export function createLogStore(data){
     return {
       goalWeightKg:validTarget(localTargets.goalWeightKg??data.profile.goalWeightKg??DEFAULT_TARGETS.goalWeightKg,30,250)??DEFAULT_TARGETS.goalWeightKg,
       calorieTarget:validTarget(localTargets.calorieTarget??data.profile.calorieTarget??DEFAULT_TARGETS.calorieTarget,500,10000)??DEFAULT_TARGETS.calorieTarget,
-      proteinTargetG:validTarget(localTargets.proteinTargetG??data.profile.proteinTargetG??DEFAULT_TARGETS.proteinTargetG,10,500)??DEFAULT_TARGETS.proteinTargetG
+      proteinTargetG:validTarget(localTargets.proteinTargetG??data.profile.proteinTargetG??DEFAULT_TARGETS.proteinTargetG,10,500)??DEFAULT_TARGETS.proteinTargetG,
+      studyHoursTarget:validTarget(localTargets.studyHoursTarget??data.profile.studyHoursTarget??DEFAULT_TARGETS.studyHoursTarget,1,24)??DEFAULT_TARGETS.studyHoursTarget
     };
   }
 
@@ -39,10 +41,11 @@ export function createLogStore(data){
     const targets={
       goalWeightKg:validTarget(next.goalWeightKg,30,250),
       calorieTarget:validTarget(next.calorieTarget,500,10000),
-      proteinTargetG:validTarget(next.proteinTargetG,10,500)
+      proteinTargetG:validTarget(next.proteinTargetG,10,500),
+      studyHoursTarget:validTarget(next.studyHoursTarget,1,24)
     };
     if(Object.values(targets).some(value=>value===null)){
-      return {ok:false,error:new Error("Enter valid weight, calorie and protein targets.")};
+      return {ok:false,error:new Error("Enter valid weight, calorie, protein and study-hour targets.")};
     }
     localTargets=targets;
     Object.assign(data.profile,targets);

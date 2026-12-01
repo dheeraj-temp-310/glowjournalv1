@@ -1,4 +1,6 @@
 import {escapeHTML,formatDate,getHabitStatus,todayISO} from "./data.js?v=20261201-render-recovery-1";
+import {renderDotStrip} from "./supplements.js?v=20261201-render-recovery-1";
+import {getHabitStreakHealth,formatStreakCount} from "./streaks.js?v=20261201-gym-restday-cards-4";
 
 const YOUTUBE_HOSTS=new Set(["youtube.com","www.youtube.com","m.youtube.com","youtu.be","www.youtube-nocookie.com"]);
 
@@ -25,70 +27,47 @@ function isValidDate(value){
   return !Number.isNaN(date.getTime())&&date.toISOString().slice(0,10)===value;
 }
 
-export function initPersonalDevelopment({getLogs=()=>[],upsert=()=>{},onChange=()=>{},notify=()=>{}}={}){
+export function initPersonalDevelopment({getLogs=()=>[]}={}){
   const diaryList=document.getElementById("personalDevDiaryList");
   const diaryCount=document.getElementById("personalDevDiaryCount");
-  const practiceDate=document.getElementById("personalDevPracticeDate");
   const practiceList=document.getElementById("personalDevPracticeList");
-  const practiceNote=document.getElementById("personalDevPracticeNote");
-  if(!diaryList||!diaryCount)return;
+  if(!diaryList||!diaryCount)return ()=>{};
 
   const PRACTICE_TASKS=[
-    {key:"tongueTwisters",title:"Practice tongue twisters",detail:"Speech clarity and articulation"},
-    {key:"pencilExercise",title:"Pencil exercise",detail:"Speech and mouth-control practice"}
+    {key:"tongueTwisters",title:"Practice tongue twisters"},
+    {key:"pencilExercise",title:"Pencil exercise"}
   ];
-  const today=todayISO();
 
   function renderPractice(){
-    if(!practiceDate||!practiceList)return;
-    const date=practiceDate.value||today;
-    const log=getLogs().find(entry=>entry.date===date)||null;
+    if(!practiceList)return;
+    const logs=getLogs().slice().sort((a,b)=>a.date.localeCompare(b.date));
     practiceList.innerHTML=PRACTICE_TASKS.map(task=>{
-      const status=getHabitStatus(log,task.key);
-      const checked=status==="completed";
-      const statusMeta={
-        completed:{label:"Completed",mark:"✓",className:"is-complete"},
-        not_completed:{label:"Not completed",mark:"×",className:"is-missed"},
-        partial:{label:"Partial",mark:"½",className:"is-partial"},
-        not_due:{label:"Not due",mark:"–",className:"is-not-due"},
-        not_reported:{label:"Not logged",mark:"·",className:"is-unreported"}
-      }[status]||{label:"Not logged",mark:"·",className:"is-unreported"};
-      return '<label class="check personal-dev-practice-check'+(checked?' is-complete':'')+'">'+
-        '<input type="checkbox" name="'+task.key+'" data-personal-dev-habit="'+task.key+'" '+(checked?'checked':'')+'>'+
-        '<span class="personal-dev-practice-copy"><strong>'+escapeHTML(task.title)+'</strong><small>'+escapeHTML(task.detail)+'</small></span>'+
-        '<span class="personal-dev-practice-status '+statusMeta.className+'"><i aria-hidden="true">'+statusMeta.mark+'</i><span>'+statusMeta.label+'</span></span>'+
-      '</label>';
+      const latest=logs.slice().reverse().find(log=>getHabitStatus(log,task.key)!=="not_reported")||null;
+      const status=latest?getHabitStatus(latest,task.key):"not_reported";
+      const statusLabel={
+        completed:"Completed",
+        not_completed:"Not completed",
+        partial:"Partial",
+        not_due:"Not due",
+        not_reported:"Not reported"
+      }[status]||"Not reported";
+      const statusClass=status==="completed"?"taken":status==="not_completed"?"not-taken":status==="partial"?"partial":status==="not_due"?"not-due":"not-reported";
+      const pill='<span class="status status-pill status-pill--'+statusClass+'">'+
+        escapeHTML(latest?statusLabel+" · "+formatDate(latest.date):statusLabel)+'</span>';
+      const streak=getHabitStreakHealth(logs,task.key);
+      const health='<span class="streak-health-chip streak-health--'+streak.health.key+'">'+
+        escapeHTML(streak.health.label)+'</span>';
+      return '<button type="button" class="tracking-row task-open personal-dev-practice-row" data-task-id="'+task.key+'" aria-label="Open '+escapeHTML(task.title)+' details">'+
+        '<span class="tracking-row__top"><span class="tracking-row__name">'+escapeHTML(task.title)+'</span>'+pill+
+        '<span class="task-open-chevron" aria-hidden="true">↗</span></span>'+
+        '<span class="tracking-row__history"><span>Last 7 days</span>'+renderDotStrip(logs,task.key)+'</span>'+
+        '<span class="tracking-row__streak">'+health+'<span>Current '+formatStreakCount(streak.current)+
+        ' · Best '+formatStreakCount(streak.best)+'</span></span>'+
+      '</button>';
     }).join("");
-    const completed=PRACTICE_TASKS.filter(task=>getHabitStatus(log,task.key)==="completed").length;
-    if(practiceNote)practiceNote.textContent=completed+" of 2 practices completed · Saved with your daily log for "+formatDate(date)+".";
   }
 
-  function savePractice(key,checked){
-    const date=practiceDate?.value||today;
-    if(!PRACTICE_TASKS.some(task=>task.key===key)||!isValidDate(date)||date>today)return;
-    const current=getLogs().find(entry=>entry.date===date)||null;
-    const base=current?{...current}:{date,weightKg:null,caloriesKcal:null,proteinG:null,studyHours:null,sleepHours:null,pushups:null,pullups:null,notes:"",habits:{}};
-    upsert({...base,habits:{...(base.habits||{}),[key]:checked}});
-    onChange();
-    renderPractice();
-    notify((checked?"Completed: ":"Unchecked: ")+PRACTICE_TASKS.find(task=>task.key===key).title);
-  }
-
-  if(practiceDate&&practiceList){
-    practiceDate.max=today;
-    practiceDate.value=today;
-    practiceDate.addEventListener("change",()=>{
-      if(!isValidDate(practiceDate.value)||practiceDate.value>today)practiceDate.value=today;
-      renderPractice();
-    });
-    practiceList.addEventListener("change",event=>{
-      const input=event.target;
-      const key=input?.name||input?.getAttribute?.("data-personal-dev-habit")||input?.dataset?.personalDevHabit;
-      if(!key)return;
-      savePractice(key,input.checked);
-    });
-    renderPractice();
-  }
+  renderPractice();
 
   function renderDiary(entries){
     const videos=entries

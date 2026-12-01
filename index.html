@@ -117,7 +117,26 @@
             <div class="stat-average" id="bodyProteinAverage7d">7-day average · —</div><div class="stat-streak" id="bodyProteinStreakHealth"></div>
           </article>
         </div>
-        <article class="panel body-history-panel"><div class="panel-heading"><div><p class="eyebrow">WEIGHT TREND</p><h2>Morning measurements</h2></div><span class="subtle-chip">Last 12 entries</span></div><div id="bodyWeightChart" class="chart-area"><div class="empty-state">No historical measurements yet. Add a measurement when ready.</div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Weight</th><th>Calories</th><th>Protein</th></tr></thead><tbody id="bodyTable"><tr><td colspan="4" class="empty-cell">Daily logs will appear here.</td></tr></tbody></table></div></article>
+        <article class="panel strength-tracking-panel">
+          <div class="panel-heading"><div><p class="eyebrow">STRENGTH TRACKING</p><h2>Reps completed</h2><p class="muted small-text">Enter whole-number reps in each daily log.</p></div><span class="subtle-chip">Push-ups · Pull-ups</span></div>
+          <div class="stats-grid two strength-summary-grid">
+            <article class="stat-card task-open metric-stat-card" data-task-id="pushups" role="button" tabindex="0" aria-label="Open push-up history">
+              <div class="stat-top"><span>Push-ups</span><span class="mini-tag">REPS</span></div>
+              <div class="stat-value" id="bodyPushups">— <small>reps</small></div>
+              <div class="stat-foot"><span id="bodyPushupsDate">No push-ups logged yet</span></div>
+              <div class="stat-average" id="pushupsAverage7d">7D AVG · —</div>
+              <div class="stat-streak" id="bodyPushupsStreakHealth"></div>
+            </article>
+            <article class="stat-card task-open metric-stat-card" data-task-id="pullups" role="button" tabindex="0" aria-label="Open pull-up history">
+              <div class="stat-top"><span>Pull-ups</span><span class="mini-tag">REPS</span></div>
+              <div class="stat-value" id="bodyPullups">— <small>reps</small></div>
+              <div class="stat-foot"><span id="bodyPullupsDate">No pull-ups logged yet</span></div>
+              <div class="stat-average" id="pullupsAverage7d">7D AVG · —</div>
+              <div class="stat-streak" id="bodyPullupsStreakHealth"></div>
+            </article>
+          </div>
+        </article>
+        <article class="panel body-history-panel"><div class="panel-heading"><div><p class="eyebrow">WEIGHT TREND</p><h2>Morning measurements</h2></div><span class="subtle-chip">Last 12 entries</span></div><div id="bodyWeightChart" class="chart-area"><div class="empty-state">No historical measurements yet. Add a measurement when ready.</div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Weight</th><th>Calories</th><th>Protein</th><th>Push-ups</th><th>Pull-ups</th></tr></thead><tbody id="bodyTable"><tr><td colspan="6" class="empty-cell">Daily logs will appear here.</td></tr></tbody></table></div></article>
       </section>
 
       <section class="page-section hidden" id="routines" aria-labelledby="routinesTitle">
@@ -147,8 +166,8 @@
           <div class="panel-heading"><div><p class="eyebrow">HISTORY</p><h2>Last 14 days</h2></div></div>
           <div class="supplement-history">
             <table>
-              <thead><tr><th>Date</th><th>Biotin</th><th>Vitamin B12</th><th>Vitamin D (scheduled)</th></tr></thead>
-              <tbody id="supplementHistoryBody"><tr><td colspan="4" class="empty-cell">Your supplement history will appear here after your first log.</td></tr></tbody>
+              <thead><tr><th>Date</th><th>Biotin</th><th>Vitamin B12</th><th>Creatine</th><th>Vitamin D (scheduled)</th></tr></thead>
+              <tbody id="supplementHistoryBody"><tr><td colspan="5" class="empty-cell">Your supplement history will appear here after your first log.</td></tr></tbody>
             </table>
           </div>
         </article>
@@ -204,8 +223,13 @@
         <label class="check"><input type="checkbox" id="hSkinTool"> Skincare tool</label>
         <label class="check"><input type="checkbox" id="hLipCare"> Lip care</label>
       </div></div>
+      <div class="check-section"><h3>Strength training</h3><div class="form-grid strength-entry-grid">
+        <label>Push-ups (reps)<input type="number" id="logPushups" min="0" max="300" step="1" inputmode="numeric" placeholder="e.g. 15"></label>
+        <label>Pull-ups (reps)<input type="number" id="logPullups" min="0" max="100" step="1" inputmode="numeric" placeholder="e.g. 5"></label>
+      </div></div>
       <div class="check-section"><h3>Supplements</h3><div class="check-grid">
         <label class="check"><input type="checkbox" id="sSupplementA"> Daily supplement</label>
+        <label class="check"><input type="checkbox" id="sCreatine"> Creatine taken</label>
         <label class="check" id="scheduledVitaminDOption"><input type="checkbox" id="sScheduled" disabled> <span>Vitamin D (scheduled dates only)</span></label>
         <p class="check-hint" id="sScheduledHint">Choose a date to see whether Vitamin D is scheduled.</p>
       </div></div>

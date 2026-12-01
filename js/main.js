@@ -5,7 +5,7 @@ import {initNavigation} from "./nav.js";
 import {initPresentationFX} from "./fx.js";
 import {isVitaminDScheduledDate} from "./supplements.js?v=20261201-render-recovery-1";
 import {initTaskDetails} from "./task-detail.js?v=20261201-weight-detail-graph-1";
-import {initPersonalDevelopment} from "./personal-development.js?v=20261201-pers-dev-clean-3";
+import {initPersonalDevelopment} from "./personal-development.js?v=20261201-pers-dev-haircare-2";
 
 const $=id=>document.getElementById(id);
 const safeNum=value=>value===""||value==null?null:Number(value);
@@ -20,7 +20,11 @@ async function start(){
   const {data,dataLoadError}=await loadData();
   const store=createLogStore(data);
   const allLogs=()=>store.allLogs();
-  const render=()=>renderDashboard(data,allLogs());
+  let refreshPersonalDevelopment=()=>{};
+  const render=()=>{
+    renderDashboard(data,allLogs());
+    refreshPersonalDevelopment();
+  };
   const dialog=$("logDialog");
   const targetsDialog=$("targetsDialog");
 
@@ -212,12 +216,7 @@ async function start(){
   initNavigation();
   render();
   initTaskDetails(allLogs,store.getTargets);
-  initPersonalDevelopment({
-    getLogs:allLogs,
-    upsert:store.upsert,
-    onChange:render,
-    notify:toast
-  });
+  refreshPersonalDevelopment=initPersonalDevelopment({getLogs:allLogs});
   initPresentationFX();
 
   if(dataLoadError)toast("Progress JSON could not be loaded. Check data/progress.json and refresh.");

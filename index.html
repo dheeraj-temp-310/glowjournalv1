@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/layout.css?v=20261201-overview-two-habit-snapshots-1" />
-  <link rel="stylesheet" href="css/components.css?v=20261201-task-progress-daily-plus-week-2" />
+  <link rel="stylesheet" href="css/components.css?v=20261201-task-progress-week-only-1" />
   <link rel="stylesheet" href="css/motion.css?v=20261201-detail-ios-2" />
 </head>
 <body>
@@ -110,29 +110,6 @@
           <article class="panel habit-snapshot-panel"><div class="panel-heading"><div><p class="eyebrow">TODAY'S RHYTHM</p><h2>Habit snapshot</h2></div><span class="date-chip" id="snapshotDate">Today</span></div><div class="habit-list" id="habitSnapshot"><div class="empty-state compact">Your daily habits will appear here after your first log.</div></div></article>
           <article class="panel habit-snapshot-panel"><div class="panel-heading"><div><p class="eyebrow">LAST LOGGED</p><h2>Previous check-in</h2></div><span class="date-chip" id="lastSnapshotDate">—</span></div><div class="habit-list" id="lastHabitSnapshot"><div class="empty-state compact">Your previous daily check-in will appear here.</div></div></article>
         </div>
-        <article class="panel task-completion-panel task-completion-panel--daily">
-          <div class="panel-heading task-completion-heading">
-            <div><p class="eyebrow">TASK COMPLETION</p><h2 id="overviewTaskCompletionTitle">Today's task progress</h2><span class="muted small-text" id="overviewTaskCompletionSubtitle">Assigned today vs completed today</span></div>
-            <div class="task-completion-heading-actions">
-              <div class="task-completion-day-switch" role="group" aria-label="Choose task completion day">
-                <button type="button" class="task-completion-day-switch__button is-active" id="overviewTaskTodayTab" aria-pressed="true">Today</button>
-                <button type="button" class="task-completion-day-switch__button" id="overviewTaskLastLoggedTab" aria-pressed="false">Last logged</button>
-              </div>
-              <span class="subtle-chip" id="overviewTaskCompletionDate">Today</span>
-            </div>
-          </div>
-          <div class="task-completion-summary">
-            <div><span id="overviewTasksAssignedLabel">Assigned today</span><strong id="overviewTasksAssigned">—</strong></div>
-            <div><span id="overviewTasksCompletedLabel">Completed today</span><strong id="overviewTasksCompleted">—</strong></div>
-            <div><span>Completion rate</span><strong id="overviewTasksRate">—</strong></div>
-          </div>
-          <div class="task-completion-progress">
-            <div class="task-completion-progress__track"><span id="overviewTaskCompletionFill"></span></div>
-            <div class="task-completion-progress__labels"><strong id="overviewTaskCompletionCount">— / — completed</strong><strong id="overviewTaskCompletionRate">—</strong></div>
-          </div>
-          <div id="overviewTaskCompletionChart" class="task-completion-chart task-completion-chart--daily" aria-label="Selected day assigned tasks and their completion statuses"></div>
-          <div class="task-completion-legend"><span><i class="task-completion-legend__fill"></i> Completed</span><span><i class="task-completion-legend__missed"></i> Not completed</span><span><i class="task-completion-legend__track"></i> Not reported</span><span class="muted">Not-due tasks excluded from totals</span></div>
-        </article>
         <article class="panel task-completion-panel task-completion-panel--weekly-only" aria-label="Task completion over the last seven days">
           <div class="task-completion-week-topline" aria-live="polite">
             <strong id="overviewTaskWeekCount">— / — completed</strong>
@@ -308,6 +285,6 @@
     </form>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="js/main.js?v=20261201-task-progress-daily-plus-week-2"></script>
+  <script type="module" src="js/main.js?v=20261201-task-progress-week-only-1"></script>
 </body>
 </html>

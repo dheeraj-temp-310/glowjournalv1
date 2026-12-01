@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/layout.css?v=20261201-overview-two-habit-snapshots-1" />
-  <link rel="stylesheet" href="css/components.css?v=20261201-overview-task-daily-1" />
+  <link rel="stylesheet" href="css/components.css?v=20261201-task-progress-7day-2" />
   <link rel="stylesheet" href="css/motion.css?v=20261201-detail-ios-2" />
 </head>
 <body>
@@ -112,19 +112,42 @@
         </div>
         <article class="panel task-completion-panel task-completion-panel--daily">
           <div class="panel-heading task-completion-heading">
-            <div><p class="eyebrow">TASK COMPLETION</p><h2>Today's task progress</h2><span class="muted small-text">Assigned today vs completed today</span></div>
-            <span class="subtle-chip" id="overviewTaskCompletionDate">Today</span>
+            <div><p class="eyebrow">TASK COMPLETION</p><h2 id="overviewTaskCompletionTitle">Today's task progress</h2><span class="muted small-text" id="overviewTaskCompletionSubtitle">Assigned today vs completed today</span></div>
+            <div class="task-completion-heading-actions">
+              <div class="task-completion-day-switch" role="group" aria-label="Choose task completion day">
+                <button type="button" class="task-completion-day-switch__button is-active" id="overviewTaskTodayTab" aria-pressed="true">Today</button>
+                <button type="button" class="task-completion-day-switch__button" id="overviewTaskLastLoggedTab" aria-pressed="false">Last logged</button>
+              </div>
+              <span class="subtle-chip" id="overviewTaskCompletionDate">Today</span>
+            </div>
           </div>
           <div class="task-completion-summary">
-            <div><span>Assigned today</span><strong id="overviewTasksAssigned">—</strong></div>
-            <div><span>Completed today</span><strong id="overviewTasksCompleted">—</strong></div>
+            <div><span id="overviewTasksAssignedLabel">Assigned today</span><strong id="overviewTasksAssigned">—</strong></div>
+            <div><span id="overviewTasksCompletedLabel">Completed today</span><strong id="overviewTasksCompleted">—</strong></div>
             <div><span>Completion rate</span><strong id="overviewTasksRate">—</strong></div>
           </div>
           <div class="task-completion-progress">
             <div class="task-completion-progress__track"><span id="overviewTaskCompletionFill"></span></div>
             <div class="task-completion-progress__labels"><strong id="overviewTaskCompletionCount">— / — completed</strong><strong id="overviewTaskCompletionRate">—</strong></div>
           </div>
-          <div id="overviewTaskCompletionChart" class="task-completion-chart task-completion-chart--daily" aria-label="Today's assigned tasks and their completion statuses"></div>
+          <div id="overviewTaskCompletionChart" class="task-completion-chart task-completion-chart--daily" aria-label="Selected day assigned tasks and their completion statuses"></div>
+          <section class="task-completion-weekly" aria-labelledby="overviewTaskWeekTitle">
+            <div class="task-completion-weekly__heading">
+              <div><p class="eyebrow">LAST 7 DAYS</p><h3 id="overviewTaskWeekTitle">Seven-day task progress</h3><span class="muted small-text">Assigned tasks vs completed tasks across the week</span></div>
+              <span class="subtle-chip" id="overviewTaskWeekRange">—</span>
+            </div>
+            <div class="task-completion-summary task-completion-summary--week">
+              <div><span>Assigned tasks</span><strong id="overviewTaskWeekAssigned">—</strong></div>
+              <div><span>Completed tasks</span><strong id="overviewTaskWeekCompleted">—</strong></div>
+              <div><span>Completion rate</span><strong id="overviewTaskWeekRate">—</strong></div>
+            </div>
+            <div class="task-completion-progress task-completion-progress--week">
+              <div class="task-completion-progress__track"><span id="overviewTaskWeekFill"></span></div>
+              <div class="task-completion-progress__labels"><strong id="overviewTaskWeekCount">— / — completed</strong><strong id="overviewTaskWeekRateLabel">—</strong></div>
+            </div>
+            <div id="overviewTaskWeekChart" class="task-completion-week-chart" aria-label="Task completion by day for the last seven days"></div>
+            <div class="task-completion-week-foot" id="overviewTaskWeekFoot">Not-due tasks are excluded. Recurring tasks count once for each assigned day.</div>
+          </section>
           <div class="task-completion-legend"><span><i class="task-completion-legend__fill"></i> Completed</span><span><i class="task-completion-legend__missed"></i> Not completed</span><span><i class="task-completion-legend__track"></i> Not reported</span><span class="muted">Not-due tasks excluded from totals</span></div>
         </article>
       </section>
@@ -294,6 +317,6 @@
     </form>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="js/main.js?v=20261201-overview-task-daily-1"></script>
+  <script type="module" src="js/main.js?v=20261201-task-progress-7day-2"></script>
 </body>
 </html>

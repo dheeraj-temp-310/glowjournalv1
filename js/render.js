@@ -75,7 +75,7 @@ function snapshotLabel(status){
 function renderHabitSnapshot(listId,dateId,date,log,emptyText){
   const dateElement=$(dateId);
   const listElement=$(listId);
-  dateElement.textContent=log?formatDate(log.date):"—";
+  dateElement.textContent=formatDate(log?.date||date);
   if(!log){
     listElement.innerHTML='<div class="empty-state compact">'+escapeHTML(emptyText)+'</div>';
     return;
@@ -277,7 +277,7 @@ function renderStats(data,rows){
   const todayDate=todayISO();
   const todayLog=rows.find(row=>row.date===todayDate)||null;
   const previousLog=rows.filter(row=>row.date<todayDate).sort((a,b)=>a.date.localeCompare(b.date)).slice(-1)[0]||null;
-  renderHabitSnapshot("habitSnapshot","snapshotDate",todayDate,todayLog,"No habits logged today yet.");
+  renderHabitSnapshot("habitSnapshot","snapshotDate",todayDate,todayLog||{date:todayDate,habits:{}},"No habits logged today yet.");
   renderHabitSnapshot("lastHabitSnapshot","lastSnapshotDate",previousLog?.date||null,previousLog,"No previous check-in yet.");
 }
 

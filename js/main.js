@@ -70,6 +70,21 @@ async function start(){
     toast("Your targets have been saved on this device.");
   });
 
+  function isGymRestDay(date){
+    return !!date&&new Date(date+"T12:00:00").getDay()===0;
+  }
+
+  function updateGymControl(){
+    const restDay=isGymRestDay($("logDate").value);
+    const checkbox=$("logGym");
+    checkbox.disabled=restDay;
+    if(restDay)checkbox.checked=false;
+    $("gymOption").classList.toggle("is-disabled",restDay);
+    $("gymDayHint").textContent=restDay
+      ?"Sunday is your planned rest day. Gym is automatically marked Not due."
+      :"Tick Gym when you complete a session. Sunday is always a rest day.";
+  }
+
   function updateVitaminDControl(){
     const selectedDate=$("logDate").value;
     const isDue=!!selectedDate&&isVitaminDScheduledDate(selectedDate);
@@ -107,6 +122,7 @@ async function start(){
         lipCare:"hLipCare",
         supplementA:"sSupplementA",
         creatine:"sCreatine",
+        gym:"logGym",
         scheduledSupplement:"sScheduled"
       }).forEach(([key,id])=>{
         const value=habits[key];
@@ -116,10 +132,12 @@ async function start(){
       $("sScheduled").checked=savedVitaminD===true||savedVitaminD==="completed";
     }
     updateVitaminDControl();
+    updateGymControl();
     dialog.showModal();
   }
 
   $("logDate").addEventListener("change",updateVitaminDControl);
+  $("logDate").addEventListener("change",updateGymControl);
   $("addLogBtn").addEventListener("click",openDialog);
   $("cancelLog").addEventListener("click",closeDialogSmooth);
   dialog.querySelector(".close-btn").addEventListener("click",event=>{
@@ -156,6 +174,7 @@ async function start(){
         lipCare:$("hLipCare").checked,
         supplementA:$("sSupplementA").checked,
         creatine:$("sCreatine").checked,
+        gym:isGymRestDay(date)?"not_due":$("logGym").checked,
         scheduledSupplement:isVitaminDScheduledDate(date)?$("sScheduled").checked:null
       }
     };

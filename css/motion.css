@@ -30,6 +30,71 @@
     @keyframes fade-out-soft { to { opacity:0; filter:blur(2px); } }
     @keyframes fade-in-soft { from { opacity:0; filter:blur(2px); transform:translateY(7px); } to { opacity:1; filter:blur(0); transform:translateY(0); } }
   }
+  .task-detail-page:not(.hidden) .task-detail-back-row {
+    animation:task-detail-fade-up 420ms var(--ease-ios) both;
+  }
+  .task-detail-page:not(.hidden) .task-detail-heading {
+    animation:task-detail-hero-in 650ms var(--ease-ios) both;
+  }
+  .task-detail-page:not(.hidden) .task-summary-primary > * {
+    animation:task-detail-card-in 560ms var(--ease-ios) both;
+  }
+  .task-detail-page:not(.hidden) .task-summary-primary > :nth-child(2) { animation-delay:65ms; }
+  .task-detail-page:not(.hidden) .task-summary-primary > :nth-child(3) { animation-delay:120ms; }
+  .task-detail-page:not(.hidden) .task-streak-panel {
+    animation:task-detail-card-in 650ms var(--ease-ios) 130ms both;
+  }
+  .task-detail-page:not(.hidden) .task-streak-ring-progress {
+    animation:task-streak-ring-draw 950ms var(--ease-ios) 220ms both;
+  }
+  .task-detail-page:not(.hidden) .task-detail-grid > .panel {
+    animation:task-detail-card-in 620ms var(--ease-ios) 180ms both;
+  }
+  .task-detail-page:not(.hidden) .task-detail-grid > .panel:nth-child(2) { animation-delay:245ms; }
+  .task-detail-page:not(.hidden) .metric-week-day {
+    animation:task-detail-card-in 480ms var(--ease-ios) both;
+  }
+  .task-detail-page:not(.hidden) .metric-week-day:nth-child(2) { animation-delay:35ms; }
+  .task-detail-page:not(.hidden) .metric-week-day:nth-child(3) { animation-delay:70ms; }
+  .task-detail-page:not(.hidden) .metric-week-day:nth-child(4) { animation-delay:105ms; }
+  .task-detail-page:not(.hidden) .metric-week-day:nth-child(5) { animation-delay:140ms; }
+  .task-detail-page:not(.hidden) .metric-week-day:nth-child(6) { animation-delay:175ms; }
+  .task-detail-page:not(.hidden) .metric-week-day:nth-child(7) { animation-delay:210ms; }
+  .task-detail-page:not(.hidden) .metric-week-bar:not(.is-empty) {
+    transform-origin:bottom;
+    animation:task-metric-bar-grow 760ms var(--ease-ios) both;
+  }
+  .task-detail-page:not(.hidden) .task-detail-history {
+    animation:task-detail-card-in 650ms var(--ease-ios) 260ms both;
+  }
+  .task-detail-page:not(.hidden) .task-detail-history tbody tr {
+    animation:task-detail-fade-up 420ms var(--ease-ios) both;
+  }
+  .task-detail-page:not(.hidden) .task-detail-history tbody tr:nth-child(2) { animation-delay:35ms; }
+  .task-detail-page:not(.hidden) .task-detail-history tbody tr:nth-child(3) { animation-delay:70ms; }
+  .task-detail-page:not(.hidden) .task-detail-history tbody tr:nth-child(4) { animation-delay:105ms; }
+
+  @keyframes task-detail-fade-up {
+    from { opacity:0; transform:translateY(8px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+  @keyframes task-detail-hero-in {
+    from { opacity:0; transform:translateY(14px) scale(.988); filter:blur(5px); }
+    to { opacity:1; transform:translateY(0) scale(1); filter:blur(0); }
+  }
+  @keyframes task-detail-card-in {
+    from { opacity:0; transform:translateY(12px) scale(.985); }
+    to { opacity:1; transform:translateY(0) scale(1); }
+  }
+  @keyframes task-streak-ring-draw {
+    from { stroke-dashoffset:226.2; }
+    to { stroke-dashoffset:var(--streak-ring-offset); }
+  }
+  @keyframes task-metric-bar-grow {
+    from { transform:scaleY(.04); opacity:.35; }
+    to { transform:scaleY(1); opacity:1; }
+  }
+
   @media (pointer:coarse) {
     .stat-card::before,.stat-card::after,.module-card::before,.module-card::after { display:none; }
     .text-button,.check { min-height:44px; }

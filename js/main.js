@@ -1,11 +1,11 @@
-import {loadData,todayISO} from "./data.js?v=20261201-gym-restday-cards-4";
+import {loadData,todayISO} from "./data.js?v=20261201-render-recovery-1";
 import {createLogStore} from "./store.js?v=20261201-study-target16-colors-2";
-import {renderDashboard} from "./render.js?v=20261201-task-progress-week-only-1";
+import {renderDashboard} from "./render.js?v=20261201-render-recovery-1";
 import {initNavigation} from "./nav.js";
 import {initPresentationFX} from "./fx.js";
-import {isVitaminDScheduledDate} from "./supplements.js?v=20261201-gym-restday-cards-4";
-import {initTaskDetails} from "./task-detail.js?v=20261201-study-detail-colors-1";
-import {initPersonalDevelopment} from "./personal-development.js?v=20261201-pers-dev-gallery-2";
+import {isVitaminDScheduledDate} from "./supplements.js?v=20261201-render-recovery-1";
+import {initTaskDetails} from "./task-detail.js?v=20261201-render-recovery-1";
+import {initPersonalDevelopment} from "./personal-development.js?v=20261201-render-recovery-1";
 
 const $=id=>document.getElementById(id);
 const safeNum=value=>value===""||value==null?null:Number(value);

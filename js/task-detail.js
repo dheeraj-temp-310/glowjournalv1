@@ -13,6 +13,7 @@ const TASKS={
   lipCare:{name:"Lip care",category:"Skincare",description:"Your lip-care check-ins and recorded history."},
   vitaminB12:{name:"Vitamin B12",category:"Supplement",description:"Your Vitamin B12 check-ins and recorded history."},
   creatine:{name:"Creatine",category:"Supplement",description:"Your daily creatine check-ins and recorded history."},
+  gym:{name:"Gym",category:"Strength training",description:"Your gym attendance, Monday to Saturday. Sunday is an automatic rest day."},
   vitaminD:{name:"Vitamin D",category:"Scheduled supplement",description:"Your staged Vitamin D schedule, planned dates and recorded doses."},
   calories:{name:"Calories",category:"Nutrition",type:"metric",field:"caloriesKcal",unit:"kcal",precision:0,description:"Daily calorie intake, seven-day trend and complete logged history."},
   protein:{name:"Protein",category:"Nutrition",type:"metric",field:"proteinG",unit:"g",precision:1,description:"Daily protein intake, seven-day trend and complete logged history."},
@@ -66,6 +67,7 @@ function statusDetails(status){
 }
 
 function getTaskStatus(taskId,date,byDate){
+  if(taskId==="gym"&&new Date(date+"T12:00:00").getDay()===0)return "not_due";
   if(taskId==="vitaminD"&&!isVitaminDScheduledDate(date))return "not_due";
   const status=getHabitStatus(byDate.get(date),taskId);
   if(taskId==="vitaminD"&&date===todayISO()&&status==="not_reported")return "due";
@@ -155,7 +157,7 @@ function renderSummary(taskId,logs){
     cells=[
       ["Last completed",completed?formatDate(completed):"—"],
       ["Recorded days",String(taskLogs.length)],
-      [taskId==="vitaminD"?"Next scheduled dose":"Future schedule",taskId==="vitaminD"?(next?formatDate(next):"Schedule complete"):"Not configured"]
+      [taskId==="vitaminD"?"Next scheduled dose":taskId==="gym"?"Training days":"Future schedule",taskId==="vitaminD"?(next?formatDate(next):"Schedule complete"):taskId==="gym"?"Monday–Saturday · Sunday off":"Not configured"]
     ];
   }
   const streak=taskStreak(taskId,logs);
@@ -246,11 +248,12 @@ function renderSevenDayVisual(taskId,logs,targets){
   }).join("");
   const summary=[completed+" completed",missed+" missed",partial+" partial"];
   if(taskId==="vitaminD")summary.push(notDue+" not due");
+  else if(taskId==="gym")summary.push(notDue+" rest day");
   else summary.push(notReported+" not reported");
   const scheduledDays=7-notDue;
   $("taskDetailSevenDayCount").textContent=taskId==="vitaminD"
     ?completed+" / "+scheduledDays+" scheduled completed"
-    :completed+" / 7 completed";
+    :taskId==="gym"?completed+" / "+scheduledDays+" training days completed":completed+" / 7 completed";
   $("taskDetailWeekVisual").innerHTML=
     '<div class="task-week-summary">'+summary.join(" · ")+'</div>'+
     '<div class="task-week-grid">'+days+'</div>'+
@@ -258,7 +261,7 @@ function renderSevenDayVisual(taskId,logs,targets){
       '<span><i class="task-legend-dot is-complete"></i> Completed</span>'+
       '<span><i class="task-legend-dot is-missed"></i> Missed</span>'+
       '<span><i class="task-legend-dot is-partial"></i> Partial</span>'+
-      '<span><i class="task-legend-dot is-neutral"></i> Not reported / not due</span>'+
+      '<span><i class="task-legend-dot is-neutral"></i> '+(taskId==="gym"?"Sunday rest / not reported":"Not reported / not due")+'</span>'+
     '</div>';
 }
 
@@ -291,6 +294,18 @@ function renderVitaminDSchedule(){
     '<details class="task-schedule-all"><summary>View full Vitamin D schedule</summary><ol>'+allDates+'</ol></details>';
 }
 
+function renderGymSchedule(){
+  return '<div class="task-schedule-empty gym-schedule-card">'+
+    '<span class="task-schedule-empty-mark">Gym</span>'+
+    '<strong>Training days · Monday to Saturday</strong>'+
+    '<p>Log a Gym session on training days. Every Sunday is automatically marked as a rest day and is excluded from your Gym streak.</p>'+
+    '<div class="gym-week-strip">'+
+      ["Mon","Tue","Wed","Thu","Fri","Sat"].map(day=>'<span>'+day+'</span>').join("")+
+      '<span class="is-rest">Sun · Rest</span>'+
+    '</div>'+
+    '</div>';
+}
+
 function renderGenericSchedule(){
   return '<div class="task-schedule-empty">'+
     '<span class="task-schedule-empty-mark">↗</span>'+
@@ -307,7 +322,7 @@ function renderSchedule(taskId){
       '<strong>Daily entries</strong><p>Record '+escapeHTML(metric.name.toLowerCase())+' in each daily log. There is no separate future dose schedule for this metric.</p></div>';
     return;
   }
-  $("taskDetailSchedule").innerHTML=taskId==="vitaminD"?renderVitaminDSchedule():renderGenericSchedule();
+  $("taskDetailSchedule").innerHTML=taskId==="vitaminD"?renderVitaminDSchedule():taskId==="gym"?renderGymSchedule():renderGenericSchedule();
 }
 
 function renderHistory(taskId,logs){
@@ -327,6 +342,10 @@ function renderHistory(taskId,logs){
   const dates=new Set(logs.map(log=>log.date).filter(date=>date<=today));
   if(taskId==="vitaminD"){
     getVitaminDSchedule().allDates.filter(date=>date<=today).forEach(date=>dates.add(date));
+  }
+  if(taskId==="gym"&&logs.length){
+    const first=logs.reduce((earliest,log)=>log.date<earliest?log.date:earliest,logs[0].date);
+    for(let date=first;date<=today;date=shiftDate(date,1))dates.add(date);
   }
   const ordered=Array.from(dates).sort((a,b)=>b.localeCompare(a));
   $("taskDetailHistoryCount").textContent=ordered.length+" dates";

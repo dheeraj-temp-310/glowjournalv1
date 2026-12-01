@@ -1,6 +1,6 @@
 import {escapeHTML,formatDate,getHabitStatus,shiftDate,todayISO} from "./data.js";
-import {getVitaminDSchedule,isVitaminDScheduledDate} from "./supplements.js";
-import {getHabitStreakHealth,getMetricStreakHealth,formatStreakCount} from "./streaks.js";
+import {getVitaminDSchedule,isVitaminDScheduledDate} from "./supplements.js?v=20261201-streak-health-1";
+import {getHabitStreakHealth,getMetricStreakHealth,formatStreakCount} from "./streaks.js?v=20261201-streak-health-1";
 
 const TASKS={
   faceWash:{name:"Face wash",category:"Skincare",description:"Your face-wash check-ins and recorded history."},

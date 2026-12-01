@@ -1,5 +1,6 @@
 import {escapeHTML,formatDate,getHabitStatus,shiftDate,todayISO} from "./data.js";
 import {getVitaminDSchedule,isVitaminDScheduledDate} from "./supplements.js";
+import {getHabitStreakHealth,getMetricStreakHealth,formatStreakCount} from "./streaks.js";
 
 const TASKS={
   faceWash:{name:"Face wash",category:"Skincare",description:"Your face-wash check-ins and recorded history."},
@@ -13,7 +14,9 @@ const TASKS={
   vitaminB12:{name:"Vitamin B12",category:"Supplement",description:"Your Vitamin B12 check-ins and recorded history."},
   vitaminD:{name:"Vitamin D",category:"Scheduled supplement",description:"Your staged Vitamin D schedule, planned dates and recorded doses."},
   calories:{name:"Calories",category:"Nutrition",type:"metric",field:"caloriesKcal",unit:"kcal",precision:0,description:"Daily calorie intake, seven-day trend and complete logged history."},
-  protein:{name:"Protein",category:"Nutrition",type:"metric",field:"proteinG",unit:"g",precision:1,description:"Daily protein intake, seven-day trend and complete logged history."}
+  protein:{name:"Protein",category:"Nutrition",type:"metric",field:"proteinG",unit:"g",precision:1,description:"Daily protein intake, seven-day trend and complete logged history."},
+  weight:{name:"Weight",category:"Body",type:"metric",field:"weightKg",unit:"kg",precision:1,description:"Daily weight measurements, seven-day trend and complete history."},
+  study:{name:"Study hours",category:"Focus",type:"metric",field:"studyHours",unit:"hrs",precision:1,description:"Daily study time, seven-day trend and complete study history."}
 };
 
 const $=id=>document.getElementById(id);
@@ -82,6 +85,20 @@ function getNextDose(logs){
   return schedule.allDates.find(date=>doneToday?date>today:date>=today)||null;
 }
 
+function taskStreak(taskId,logs){
+  if(metricConfig(taskId)){
+    return getMetricStreakHealth(logs,TASKS[taskId].field);
+  }
+  if(taskId==="vitaminD"){
+    return getHabitStreakHealth(logs,taskId,{scheduledDates:getVitaminDSchedule().allDates});
+  }
+  return getHabitStreakHealth(logs,taskId);
+}
+
+function streakSummaryMarkup(streak){
+  return '<span class="streak-health-chip streak-health--'+streak.health.key+'">'+streak.health.label+'</span>';
+}
+
 function renderSummary(taskId,logs){
   const metric=metricConfig(taskId);
   if(metric){
@@ -89,13 +106,17 @@ function renderSummary(taskId,logs){
     const week=metricWeek(taskId,logs).filter(day=>day.value!==null);
     const latest=values[values.length-1]||null;
     const average=week.length?week.reduce((sum,day)=>sum+day.value,0)/week.length:null;
+    const streak=taskStreak(taskId,logs);
     const cells=[
       ["Latest recorded",latest?formatMetric(latest.value,metric):"—"],
       ["7-day average",average===null?"—":formatMetric(average,metric)],
-      ["Days with entries",week.length+" of 7 days"]
+      ["Days with entries",week.length+" of 7 days"],
+      ["Current streak",formatStreakCount(streak.current)],
+      ["Best streak",formatStreakCount(streak.best)],
+      ["Streak health",streak.health.label]
     ];
     $("taskDetailSummary").innerHTML=cells.map(([label,value])=>
-      '<article class="task-summary-card"><span>'+label+'</span><strong>'+escapeHTML(value)+'</strong></article>'
+      '<article class="task-summary-card"><span>'+label+'</span><strong>'+escapeHTML(value)+'</strong>'+(label==="Streak health"?streakSummaryMarkup(streak):"")+'</article>'
     ).join("");
     return;
   }
@@ -106,13 +127,17 @@ function renderSummary(taskId,logs){
     return status==="completed"||status==="not_completed"||status==="partial";
   });
   const next=taskId==="vitaminD"?getNextDose(logs):null;
+  const streak=taskStreak(taskId,logs);
   const cells=[
     ["Last completed",completed?formatDate(completed):"—"],
+    ["Current streak",formatStreakCount(streak.current)],
+    ["Best streak",formatStreakCount(streak.best)],
+    ["Streak health",streak.health.label],
     ["Recorded days",String(taskLogs.length)],
     [taskId==="vitaminD"?"Next scheduled dose":"Future schedule",taskId==="vitaminD"?(next?formatDate(next):"Schedule complete"):"Not configured"]
   ];
   $("taskDetailSummary").innerHTML=cells.map(([label,value])=>
-    '<article class="task-summary-card"><span>'+label+'</span><strong>'+escapeHTML(value)+'</strong></article>'
+    '<article class="task-summary-card"><span>'+label+'</span><strong>'+escapeHTML(value)+'</strong>'+(label==="Streak health"?streakSummaryMarkup(streak):"")+'</article>'
   ).join("");
 }
 

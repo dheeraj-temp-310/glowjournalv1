@@ -1820,79 +1820,101 @@
   }
 
 
-  .strength-tracking-panel {
-    margin:16px 0;
-    padding:20px;
-    border-color:color-mix(in srgb,var(--color-status-complete-bg) 20%,var(--color-glass-border));
-    background:
-      radial-gradient(ellipse at 0% 0%,color-mix(in srgb,var(--color-status-complete-bg) 9%,transparent),transparent 48%),
-      linear-gradient(145deg,var(--color-glass-strong),var(--color-glass-soft));
-  }
-  .strength-summary-grid {
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:12px;
-  }
-  .strength-creatine-strip {
+  .strength-section-heading {
     display:flex;
-    align-items:center;
-    flex-wrap:wrap;
-    gap:9px 12px;
-    margin:0 0 13px;
-    padding:10px 12px;
-    border:1px solid var(--color-glass-border);
-    border-radius:12px;
-    background:var(--color-glass-soft);
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:16px;
+    margin:22px 0 12px;
   }
-  .strength-creatine-strip > div { display:grid; gap:3px; margin-right:auto; }
-  .strength-creatine-strip > div strong { color:var(--color-text); font-size:11px; }
-  .strength-creatine-strip > div small { color:var(--color-muted); font-size:8px; }
-  .strength-creatine-strip .status { flex:0 0 auto; }
-  .strength-creatine-strip .secondary-btn { min-height:30px; padding:5px 9px; font-size:9px; }
+  .strength-section-heading > div { min-width:0; }
+  .strength-section-heading h2 { margin:2px 0 4px; font-size:var(--type-lg); letter-spacing:-.04em; }
+  .strength-section-heading .muted { margin:0; font-size:10px; }
+  .stats-grid.strength-summary-grid {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:12px;
+    margin-bottom:18px;
+  }
   .strength-summary-grid .stat-card {
     min-width:0;
-    min-height:142px;
-    padding:17px;
+    min-height:160px;
+    padding:var(--space-2);
   }
   .strength-summary-grid .stat-value {
-    margin:10px 0;
-    font-size:30px;
     font-variant-numeric:tabular-nums;
   }
   .strength-summary-grid .stat-average {
-    margin-top:7px;
+    margin-top:10px;
   }
-  .strength-summary-grid [data-task-id="pushups"] { --strength-accent:#86c99c; }
-  .strength-summary-grid [data-task-id="pullups"] { --strength-accent:#8fb9d8; }
-  .strength-summary-grid .stat-top::after {
-    content:"";
-    width:7px;
-    height:7px;
-    margin-left:auto;
-    border-radius:50%;
-    background:var(--strength-accent,#86c99c);
-    box-shadow:0 0 12px color-mix(in srgb,var(--strength-accent,#86c99c) 35%,transparent);
+  .strength-summary-grid .stat-status-value {
+    font-size:27px;
+    letter-spacing:-.045em;
+    overflow-wrap:anywhere;
   }
+  .strength-summary-grid .stat-status-value.is-taken { color:var(--color-status-complete-bg); }
+  .strength-summary-grid .stat-status-value.is-missed { color:var(--color-status-missed-bg); }
+  .strength-summary-grid .stat-status-value.is-rest { color:var(--color-accent-strong); }
+  .strength-summary-grid .stat-status-value.is-neutral { color:var(--color-muted); }
   .strength-entry-grid { margin-top:10px; }
   .strength-entry-grid label { min-width:0; }
   .strength-entry-grid input { font-variant-numeric:tabular-nums; }
+  .gym-week-strip {
+    display:grid;
+    grid-template-columns:repeat(7,minmax(0,1fr));
+    gap:6px;
+    margin-top:14px;
+  }
+  .gym-week-strip span {
+    display:grid;
+    min-height:34px;
+    place-items:center;
+    border:1px solid var(--color-line);
+    border-radius:9px;
+    background:var(--color-glass-soft);
+    color:var(--color-text);
+    font-size:9px;
+    font-weight:700;
+  }
+  .gym-week-strip .is-rest {
+    border-style:dashed;
+    background:var(--color-status-neutral-bg);
+    color:var(--color-status-neutral-fg);
+    font-size:8px;
+  }
+  .gym-schedule-card .task-schedule-empty-mark {
+    display:grid;
+    width:38px;
+    height:38px;
+    place-items:center;
+    border-radius:12px;
+    background:var(--color-accent-soft);
+    color:var(--color-accent-strong);
+    font-size:10px;
+    font-weight:800;
+  }
   .supplement-card--creatine {
     border-color:color-mix(in srgb,#80c99b 35%,var(--color-glass-border));
     background:linear-gradient(145deg,color-mix(in srgb,#80c99b 10%,var(--color-glass-strong)),var(--color-glass-soft));
   }
+  @media(max-width:1100px) {
+    .stats-grid.strength-summary-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  }
   @media(max-width:600px) {
-    .strength-tracking-panel { margin:12px 0; padding:13px; border-radius:16px; }
-    .strength-tracking-panel .panel-heading { gap:8px; margin-bottom:10px; }
-    .strength-summary-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
-    .strength-summary-grid .stat-card { min-height:0; padding:11px 9px; border-radius:13px; }
-    .strength-summary-grid .stat-value { margin:8px 0; font-size:clamp(19px,5vw,25px); }
-    .strength-summary-grid .stat-foot { font-size:8px; line-height:1.3; }
-    .strength-summary-grid .stat-average { min-height:28px; padding:5px 6px; font-size:8px; }
-    .strength-summary-grid .stat-streak { font-size:8px; }
+    .strength-section-heading { align-items:flex-start; gap:8px; margin:18px 0 10px; }
+    .strength-section-heading h2 { font-size:16px; }
+    .strength-section-heading .muted { font-size:9px; }
+    .stats-grid.strength-summary-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-bottom:14px; }
+    .strength-summary-grid .stat-card { min-height:0; padding:12px 10px; border-radius:14px; }
+    .strength-summary-grid .stat-value { margin:9px 0 8px; font-size:clamp(20px,5.4vw,27px); }
+    .strength-summary-grid .stat-status-value { font-size:clamp(17px,4.5vw,22px); }
+    .strength-summary-grid .stat-top { font-size:9px; }
+    .strength-summary-grid .stat-foot { flex-wrap:wrap; gap:4px; font-size:8px; }
+    .strength-summary-grid .stat-average { min-height:30px; margin-top:7px; padding:5px 7px; font-size:8px; }
+    .strength-summary-grid .stat-streak { gap:4px 6px; margin-top:6px; font-size:8px; }
     .strength-entry-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
   }
   @media(max-width:360px) {
-    .strength-summary-grid { grid-template-columns:minmax(0,1fr); }
+    .stats-grid.strength-summary-grid { grid-template-columns:minmax(0,1fr); }
     .strength-entry-grid { grid-template-columns:minmax(0,1fr); }
   }
 

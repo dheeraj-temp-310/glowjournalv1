@@ -104,6 +104,21 @@ const OVERVIEW_TASKS=[
   {key:"pencilExercise",name:"Pencil exercise",schedule:"daily"},
   {key:"vitaminD",name:"Vitamin D",schedule:"vitaminD"}
 ];
+const OVERVIEW_METRICS=[
+  {key:"weightKg",name:"Weight"},
+  {key:"caloriesKcal",name:"Calories"},
+  {key:"proteinG",name:"Protein"},
+  {key:"studyHours",name:"Study hours"},
+  {key:"sleepHours",name:"Sleep hours"},
+  {key:"pushups",name:"Push-ups"},
+  {key:"pullups",name:"Pull-ups"}
+];
+
+function metricIsLogged(log,field){
+  const value=log?.[field];
+  return value!==null&&value!==undefined&&value!==""&&Number.isFinite(Number(value));
+}
+
 
 function taskIsAssigned(task,date,log){
   const status=log?getHabitStatus(log,task.key):"not_reported";
@@ -128,90 +143,51 @@ function renderTaskCompletionChart(rows){
     const dayAssigned=OVERVIEW_TASKS.filter(task=>taskIsAssigned(task,date,log));
     const dayCompleted=dayAssigned.filter(task=>getHabitStatus(log,task.key)==="completed").length;
     const dayReported=dayAssigned.filter(task=>["completed","not_completed","partial"].includes(getHabitStatus(log,task.key))).length;
+    const dayMetricsLogged=OVERVIEW_METRICS.filter(metric=>metricIsLogged(log,metric.key)).length;
     const percent=dayAssigned.length?Math.round(dayCompleted/dayAssigned.length*100):0;
-    return {date,log,assigned:dayAssigned.length,completed:dayCompleted,reported:dayReported,percent};
+    return {
+      date,log,
+      assigned:dayAssigned.length,
+      completed:dayCompleted,
+      reported:dayReported,
+      metricsLogged:dayMetricsLogged,
+      percent
+    };
   });
 
   const weekAssigned=weekDays.reduce((sum,day)=>sum+day.assigned,0);
   const weekCompleted=weekDays.reduce((sum,day)=>sum+day.completed,0);
   const weekReported=weekDays.reduce((sum,day)=>sum+day.reported,0);
+  const weekMetricsLogged=weekDays.reduce((sum,day)=>sum+day.metricsLogged,0);
+  const weekMetricsTotal=weekDays.length*OVERVIEW_METRICS.length;
   const weekLoggedDays=weekDays.filter(day=>!!day.log).length;
   const weekRate=weekAssigned?Math.round(weekCompleted/weekAssigned*100):0;
+  const weekMetricRate=weekMetricsTotal?Math.round(weekMetricsLogged/weekMetricsTotal*100):0;
 
-  $("overviewTaskWeekCount").textContent=weekCompleted+" / "+weekAssigned+" completed";
-  $("overviewTaskWeekRateLabel").textContent=weekRate+"% completed";
-  $("overviewTaskWeekFoot").textContent=weekLoggedDays+" of 7 days logged · "+weekReported+" of "+weekAssigned+" task statuses reported · Not-due tasks excluded";
+  $("overviewTaskWeekCount").textContent=weekCompleted+" / "+weekAssigned+" tasks completed";
+  $("overviewTaskWeekRateLabel").textContent=weekRate+"% task completion";
+  $("overviewTaskWeekMetricCount").textContent=weekMetricsLogged+" / "+weekMetricsTotal+" metrics logged";
+  $("overviewTaskWeekMetricRate").textContent=weekMetricRate+"% logged";
+  $("overviewTaskWeekFoot").textContent=
+    weekLoggedDays+" of 7 days logged · "+
+    weekReported+" of "+weekAssigned+" task statuses reported · "+
+    weekMetricsLogged+" of "+weekMetricsTotal+" numeric metrics logged · "+
+    "Not-due tasks excluded";
 
   weekChart.innerHTML=weekDays.map(day=>{
     const dateObject=new Date(day.date+"T12:00:00");
     const weekday=dateObject.toLocaleDateString("en-IN",{weekday:"short"});
     const dateText=dateObject.toLocaleDateString("en-IN",{day:"numeric",month:"short"});
     const dayClass=!day.log?"no-log":day.percent>=100?"full":day.percent>=70?"good":day.percent>=40?"mid":day.percent>0?"low":"zero";
-    return '<div class="task-completion-week-day task-completion-week-day--'+dayClass+'" title="'+dateText+': '+day.completed+' of '+day.assigned+' assigned tasks completed">'+
+    const metricsTitle=day.metricsLogged+" of "+OVERVIEW_METRICS.length+" metrics logged";
+    return '<div class="task-completion-week-day task-completion-week-day--'+dayClass+'" title="'+dateText+': '+day.completed+' of '+day.assigned+' tasks completed · '+metricsTitle+'">'+
       '<div class="task-completion-week-day__top"><strong>'+weekday+'</strong><time>'+dateText+'</time></div>'+
       '<div class="task-completion-week-day__track"><span style="height:'+(day.assigned?day.percent:0)+'%"></span></div>'+
-      '<strong class="task-completion-week-day__count">'+day.completed+'<small>/ '+day.assigned+'</small></strong>'+
+      '<strong class="task-completion-week-day__count">'+day.completed+'<small>/ '+day.assigned+' tasks</small></strong>'+
+      '<span class="task-completion-week-day__metrics">Metrics '+day.metricsLogged+'/'+OVERVIEW_METRICS.length+' logged</span>'+
       '<span class="task-completion-week-day__log">'+(day.log?"Logged":"No log")+'</span>'+
     '</div>';
   }).join("");
-}
-
-export function renderWeightChart(targetId,rows){
-  const element=$(targetId);
-  if(!element)return;
-  const points=rows.filter(row=>row.weightKg!=null).slice(-12);
-  element.classList.remove("chart-area--single");
-  if(!points.length){
-    element.innerHTML='<div class="empty-state">Your weight chart will grow as you add morning measurements.</div>';
-    return;
-  }
-  if(points.length===1){
-    element.classList.add("chart-area--single");
-    element.innerHTML=
-      '<div class="single-measurement">'+
-        '<span class="single-measurement__label">Latest measurement</span>'+
-        '<strong>'+Number(points[0].weightKg).toFixed(1)+' <small>kg</small></strong>'+
-        '<span class="single-measurement__date">'+formatDate(points[0].date)+'</span>'+
-      '</div>';
-    return;
-  }
-  const values=points.map(point=>Number(point.weightKg));
-  const min=Math.min(...values)-1;
-  const max=Math.max(...values)+1;
-  const width=640,height=190,pad=24;
-  const coordinates=values.map((value,index)=>({
-    x:pad+index*(width-2*pad)/(values.length-1),
-    y:height-pad-(value-min)/(max-min)*(height-2*pad)
-  }));
-  const path=coordinates.reduce((result,point,index)=>{
-    if(index===0)return "M"+point.x+","+point.y;
-    const previous=coordinates[index-1];
-    const before=coordinates[index-2]||previous;
-    const next=coordinates[index+1]||point;
-    const c1x=previous.x+(point.x-before.x)/6;
-    const c1y=previous.y+(point.y-before.y)/6;
-    const c2x=point.x-(next.x-previous.x)/6;
-    const c2y=point.y-(next.y-previous.y)/6;
-    return result+" C "+c1x+","+c1y+" "+c2x+","+c2y+" "+point.x+","+point.y;
-  },"");
-  const area=path+" L "+coordinates[coordinates.length-1].x+","+(height-pad)+" L "+coordinates[0].x+","+(height-pad)+" Z";
-  const grid=[pad,(height+pad)/2,height-pad].map(y=>'<line class="chart-grid" x1="'+pad+'" y1="'+y+'" x2="'+(width-pad)+'" y2="'+y+'"/>').join("");
-  const dots=coordinates.map((point,index)=>
-    '<circle class="chart-point" cx="'+point.x+'" cy="'+point.y+'" r="4.5"><title>'+points[index].weightKg+' kg · '+points[index].date+'</title></circle>'
-  ).join("");
-  const labels=points.map((point,index)=>
-    '<text class="chart-label" x="'+coordinates[index].x+'" y="'+(height-2)+'" text-anchor="middle">'+
-    new Date(point.date+"T12:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"})+'</text>'
-  ).join("");
-  const gradientId=targetId+"-gradient";
-  element.innerHTML=
-    '<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Weight trend chart">'+
-      '<defs><linearGradient id="'+gradientId+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--color-chart-fill)" stop-opacity=".34"/><stop offset="100%" stop-color="var(--color-chart-fill)" stop-opacity="0"/></linearGradient></defs>'+
-      grid+
-      '<path class="chart-area-fill" d="'+area+'" style="fill:url(#'+gradientId+')"/>'+
-      '<path class="chart-line" d="'+path+'"/>'+
-      dots+labels+
-    '</svg>';
 }
 function renderStats(data,rows){
   const weightRows=rows.filter(row=>row.weightKg!=null);

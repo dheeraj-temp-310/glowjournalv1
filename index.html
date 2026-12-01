@@ -112,7 +112,7 @@
             <div class="stat-average" id="bodyProteinAverage7d">7-day average · —</div><div class="stat-streak" id="bodyProteinStreakHealth"></div>
           </article>
         </div>
-        <article class="panel body-history-panel"><div class="panel-heading"><div><p class="eyebrow">WEIGHT HISTORY</p><h2>Morning measurements</h2></div></div><div id="bodyWeightChart" class="chart-area"><div class="empty-state">No historical measurements yet. Add a measurement when ready.</div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Weight</th><th>Calories</th><th>Protein</th></tr></thead><tbody id="bodyTable"><tr><td colspan="4" class="empty-cell">Daily logs will appear here.</td></tr></tbody></table></div></article>
+        <article class="panel body-history-panel"><div class="panel-heading"><div><p class="eyebrow">WEIGHT TREND</p><h2>Morning measurements</h2></div><span class="subtle-chip">Last 12 entries</span></div><div id="bodyWeightChart" class="chart-area"><div class="empty-state">No historical measurements yet. Add a measurement when ready.</div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Weight</th><th>Calories</th><th>Protein</th></tr></thead><tbody id="bodyTable"><tr><td colspan="4" class="empty-cell">Daily logs will appear here.</td></tr></tbody></table></div></article>
       </section>
 
       <section class="page-section hidden" id="routines" aria-labelledby="routinesTitle">
@@ -127,7 +127,12 @@
       <section class="page-section hidden" id="study" aria-labelledby="studyTitle">
         <div class="page-heading"><p class="eyebrow">STUDY FOCUS</p><h1 id="studyTitle">Show up for your goals.</h1><p class="muted">Record focused study hours and look at the weekly pattern.</p></div>
         <div class="stats-grid three"><article class="stat-card task-open metric-stat-card" data-task-id="study" role="button" tabindex="0" aria-label="Open study details"><div class="stat-top"><span>Total hours logged</span><span class="mini-tag">ALL TIME ↗</span></div><div class="stat-value" id="allStudy">0 <small>hrs</small></div><div class="stat-foot"><span>Across recorded days</span></div></article><article class="stat-card task-open metric-stat-card" data-task-id="study" role="button" tabindex="0" aria-label="Open study details"><div class="stat-top"><span>Last 7 days total</span><span class="mini-tag">WEEK ↗</span></div><div class="stat-value" id="weekStudy">0 <small>hrs</small></div><div class="stat-foot"><span>Recorded study time</span></div></article><article class="stat-card task-open metric-stat-card" data-task-id="study" role="button" tabindex="0" aria-label="Open study details"><div class="stat-top"><span>7-day average</span><span class="mini-tag">PER LOGGED DAY ↗</span></div><div class="stat-value" id="studyAveragePage">— <small>hrs</small></div><div class="stat-foot"><span id="studyAverageDays">Based on recorded days</span></div><div class="stat-streak" id="studyPageStreakHealth"></div></article></div>
-        <article class="panel"><div class="panel-heading"><div><p class="eyebrow">STUDY HISTORY</p><h2>Recent study sessions</h2></div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Hours</th><th>Note</th></tr></thead><tbody id="studyTable"><tr><td colspan="3" class="empty-cell">Your study logs will appear here.</td></tr></tbody></table></div></article>
+        <article class="panel study-chart-panel">
+          <div class="panel-heading"><div><p class="eyebrow">STUDY TREND</p><h2>Last 7 days</h2></div><span class="subtle-chip" id="studyChartCount">0 / 7 logged</span></div>
+          <div id="studyHoursChart" class="study-hours-chart" role="img" aria-label="Study hours over the last seven days"></div>
+          <div class="chart-legend"><span><i class="legend-dot sage"></i> Study hours logged</span><span class="muted" id="studyChartAverage">7-day average · —</span></div>
+        </article>
+        <article class="panel"><div class="panel-heading"><div><p class="eyebrow">STUDY HISTORY</p><h2>Recent study sessions</h2></div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Hours</th><th>Note</th></tr></thead><tbody id="studyTable"><tr><td colspan="3" class="empty-cell">Your study logs will appear here.</td></tr></tbody></div></article>
       </section>
 
       <section class="page-section hidden" id="supplements" aria-labelledby="supplementsTitle">

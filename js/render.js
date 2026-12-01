@@ -112,82 +112,12 @@ function taskIsAssigned(task,date,log){
   return true;
 }
 
-let taskCompletionViewMode="today";
-let latestTaskCompletionRows=[];
-let taskCompletionViewBound=false;
-
 function renderTaskCompletionChart(rows){
-  const chart=$("overviewTaskCompletionChart");
   const weekChart=$("overviewTaskWeekChart");
-  if(!chart||!weekChart)return;
+  if(!weekChart)return;
 
-  latestTaskCompletionRows=rows;
   const today=todayISO();
   const byDate=new Map(rows.map(row=>[row.date,row]));
-  const todayLog=byDate.get(today)||null;
-  const previousLog=rows.filter(row=>row.date<today).sort((a,b)=>a.date.localeCompare(b.date)).slice(-1)[0]||null;
-  const todayTab=$("overviewTaskTodayTab");
-  const lastTab=$("overviewTaskLastLoggedTab");
-
-  if(!taskCompletionViewBound){
-    todayTab?.addEventListener("click",()=>{
-      taskCompletionViewMode="today";
-      renderTaskCompletionChart(latestTaskCompletionRows);
-    });
-    lastTab?.addEventListener("click",()=>{
-      if(lastTab.disabled)return;
-      taskCompletionViewMode="last";
-      renderTaskCompletionChart(latestTaskCompletionRows);
-    });
-    taskCompletionViewBound=true;
-  }
-  if(taskCompletionViewMode==="last"&&!previousLog)taskCompletionViewMode="today";
-  if(todayTab){
-    todayTab.classList.toggle("is-active",taskCompletionViewMode==="today");
-    todayTab.setAttribute("aria-pressed",String(taskCompletionViewMode==="today"));
-  }
-  if(lastTab){
-    lastTab.disabled=!previousLog;
-    lastTab.classList.toggle("is-active",taskCompletionViewMode==="last");
-    lastTab.setAttribute("aria-pressed",String(taskCompletionViewMode==="last"));
-  }
-
-  const selectedLog=taskCompletionViewMode==="last"?previousLog:todayLog;
-  const selectedDate=selectedLog?.date||today;
-  const assigned=OVERVIEW_TASKS.filter(task=>taskIsAssigned(task,selectedDate,selectedLog));
-  const completed=assigned.filter(task=>getHabitStatus(selectedLog,task.key)==="completed").length;
-  const reported=assigned.filter(task=>["completed","not_completed","partial"].includes(getHabitStatus(selectedLog,task.key))).length;
-  const remaining=Math.max(0,assigned.length-completed);
-  const rate=assigned.length?Math.round(completed/assigned.length*100):0;
-  const dateLabel=new Date(selectedDate+"T12:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
-  const selectedModeLabel=taskCompletionViewMode==="last"?"Last logged":"Today";
-
-  $("overviewTaskCompletionTitle").textContent=taskCompletionViewMode==="last"?"Last logged task progress":"Today's task progress";
-  $("overviewTaskCompletionSubtitle").textContent=taskCompletionViewMode==="last"?"Assigned vs completed on the last logged day":"Assigned today vs completed today";
-  $("overviewTaskCompletionDate").textContent=dateLabel+" · "+selectedModeLabel;
-  $("overviewTasksAssignedLabel").textContent=taskCompletionViewMode==="last"?"Assigned on last logged day":"Assigned today";
-  $("overviewTasksCompletedLabel").textContent=taskCompletionViewMode==="last"?"Completed on last logged day":"Completed today";
-  $("overviewTasksAssigned").textContent=String(assigned.length);
-  $("overviewTasksCompleted").textContent=String(completed);
-  $("overviewTasksRate").textContent=rate+"%";
-  $("overviewTaskCompletionRate").textContent=rate+"% completed";
-  $("overviewTaskCompletionCount").textContent=completed+" / "+assigned.length+" completed";
-  $("overviewTaskCompletionFill").style.width=rate+"%";
-
-  const taskRows=OVERVIEW_TASKS.map(task=>{
-    const isAssigned=taskIsAssigned(task,selectedDate,selectedLog);
-    const status=isAssigned?getHabitStatus(selectedLog,task.key):"not_due";
-    const statusLabel={completed:"Completed",not_completed:"Not completed",partial:"Partial",not_due:"Not due",not_reported:"Not reported"}[status]||"Not reported";
-    const statusClass=status==="completed"?"taken":status==="not_completed"?"not-taken":status==="partial"?"partial":status==="not_due"?"not-due":"not-reported";
-    return '<button type="button" class="task-completion-row task-open" data-task-id="'+task.key+'" aria-label="Open '+escapeHTML(task.name)+' details">'+
-      '<span class="task-completion-row__name">'+escapeHTML(task.name)+'</span>'+
-      '<span class="status status-pill status-pill--'+statusClass+'">'+statusLabel+'</span>'+
-      '<span class="task-open-chevron" aria-hidden="true">↗</span>'+
-    '</button>';
-  }).join("");
-  chart.innerHTML='<div class="task-completion-task-grid">'+taskRows+'</div>'+
-    '<div class="task-completion-daily-footer"><span>'+assigned.length+' assigned '+(taskCompletionViewMode==="last"?"on last logged day":"today")+'</span><span>'+completed+' completed · '+remaining+' remaining</span><span>'+reported+' statuses reported</span></div>';
-
   const weekDays=Array.from({length:7},(_,index)=>{
     const date=shiftDate(today,index-6);
     const log=byDate.get(date)||null;
@@ -197,6 +127,7 @@ function renderTaskCompletionChart(rows){
     const percent=dayAssigned.length?Math.round(dayCompleted/dayAssigned.length*100):0;
     return {date,log,assigned:dayAssigned.length,completed:dayCompleted,reported:dayReported,percent};
   });
+
   const weekAssigned=weekDays.reduce((sum,day)=>sum+day.assigned,0);
   const weekCompleted=weekDays.reduce((sum,day)=>sum+day.completed,0);
   const weekReported=weekDays.reduce((sum,day)=>sum+day.reported,0);

@@ -21,6 +21,7 @@ async function start(){
   const allLogs=()=>store.allLogs();
   const render=()=>renderDashboard(data,allLogs());
   const dialog=$("logDialog");
+  const targetsDialog=$("targetsDialog");
 
   function closeDialogSmooth(){
     if(!dialog.open||dialog.classList.contains("is-closing"))return;
@@ -30,6 +31,44 @@ async function start(){
       dialog.classList.remove("is-closing");
     },400);
   }
+
+  function openTargetsDialog(){
+    const targets=store.getTargets();
+    $("targetWeight").value=targets.goalWeightKg;
+    $("targetCalories").value=targets.calorieTarget;
+    $("targetProtein").value=targets.proteinTargetG;
+    targetsDialog.showModal();
+  }
+
+  function closeTargetsDialog(){
+    if(targetsDialog.open)targetsDialog.close();
+  }
+
+  $("editTargetsBtn").addEventListener("click",openTargetsDialog);
+  $("cancelTargets").addEventListener("click",closeTargetsDialog);
+  targetsDialog.querySelector(".close-btn").addEventListener("click",event=>{
+    event.preventDefault();
+    closeTargetsDialog();
+  });
+  targetsDialog.addEventListener("cancel",event=>{
+    event.preventDefault();
+    closeTargetsDialog();
+  });
+  $("targetsForm").addEventListener("submit",event=>{
+    event.preventDefault();
+    const result=store.updateTargets({
+      goalWeightKg:safeNum($("targetWeight").value),
+      calorieTarget:safeNum($("targetCalories").value),
+      proteinTargetG:safeNum($("targetProtein").value)
+    });
+    if(!result.ok){
+      toast("Enter valid targets before saving.");
+      return;
+    }
+    closeTargetsDialog();
+    render();
+    toast("Your targets have been saved on this device.");
+  });
 
   function updateVitaminDControl(){
     const selectedDate=$("logDate").value;

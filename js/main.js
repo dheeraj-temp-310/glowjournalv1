@@ -92,6 +92,8 @@ async function start(){
       $("logProtein").value=old.proteinG??"";
       $("logStudy").value=old.studyHours??"";
       $("logSleep").value=old.sleepHours??"";
+      $("logPushups").value=old.pushups??"";
+      $("logPullups").value=old.pullups??"";
       $("logNotes").value=old.notes||"";
       const habits=old.habits||{};
       Object.entries({
@@ -104,10 +106,11 @@ async function start(){
         skinTool:"hSkinTool",
         lipCare:"hLipCare",
         supplementA:"sSupplementA",
+        creatine:"sCreatine",
         scheduledSupplement:"sScheduled"
       }).forEach(([key,id])=>{
         const value=habits[key];
-        $(id).checked=!!value;
+        $(id).checked=value===true||value==="completed";
       });
       const savedVitaminD=habits.scheduledSupplement??habits.vitaminD;
       $("sScheduled").checked=savedVitaminD===true||savedVitaminD==="completed";
@@ -139,6 +142,8 @@ async function start(){
       proteinG:safeNum($("logProtein").value),
       studyHours:safeNum($("logStudy").value),
       sleepHours:safeNum($("logSleep").value),
+      pushups:safeNum($("logPushups").value),
+      pullups:safeNum($("logPullups").value),
       notes:$("logNotes").value.trim(),
       habits:{
         faceWash:$("hFaceWash").checked,
@@ -150,6 +155,7 @@ async function start(){
         skinTool:$("hSkinTool").checked,
         lipCare:$("hLipCare").checked,
         supplementA:$("sSupplementA").checked,
+        creatine:$("sCreatine").checked,
         scheduledSupplement:isVitaminDScheduledDate(date)?$("sScheduled").checked:null
       }
     };

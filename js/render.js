@@ -156,7 +156,7 @@ function renderTaskCompletionChart(rows){
   }).join("");
 }
 
-function renderWeightChart(targetId,rows){
+export function renderWeightChart(targetId,rows){
   const element=$(targetId);
   if(!element)return;
   const points=rows.filter(row=>row.weightKg!=null).slice(-12);

@@ -1,6 +1,6 @@
-import {escapeHTML,formatDate,getHabitStatus,shiftDate,todayISO} from "./data.js?v=20261201-gym-restday-cards-3";
-import {getVitaminDSchedule,isVitaminDScheduledDate} from "./supplements.js?v=20261201-gym-restday-cards-3";
-import {getHabitStreakHealth,getMetricStreakHealth,formatStreakCount} from "./streaks.js?v=20261201-gym-restday-cards-3";
+import {escapeHTML,formatDate,getHabitStatus,shiftDate,todayISO} from "./data.js?v=20261201-gym-restday-cards-4";
+import {getVitaminDSchedule,isVitaminDScheduledDate} from "./supplements.js?v=20261201-gym-restday-cards-4";
+import {getHabitStreakHealth,getMetricStreakHealth,formatStreakCount} from "./streaks.js?v=20261201-gym-restday-cards-4";
 
 const TASKS={
   faceWash:{name:"Face wash",category:"Skincare",description:"Your face-wash check-ins and recorded history."},

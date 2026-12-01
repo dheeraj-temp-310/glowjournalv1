@@ -2522,4 +2522,61 @@
     .task-completion-row .status { max-width:112px; font-size:7px; }
   }
 
+
+  /* Overview · rolling seven-day task completion */
+  .task-completion-heading-actions{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:0 0 auto}
+  .task-completion-day-switch{display:inline-flex;align-items:center;gap:3px;padding:3px;border:1px solid var(--color-line);border-radius:999px;background:var(--color-glass-soft)}
+  .task-completion-day-switch__button{min-height:32px;padding:6px 11px;border:0;border-radius:999px;background:transparent;color:var(--color-muted);font-size:11px;font-weight:650;cursor:pointer;transition:background .2s ease,color .2s ease,box-shadow .2s ease}
+  .task-completion-day-switch__button.is-active{background:var(--color-glass-strong);color:var(--color-text);box-shadow:0 1px 4px rgba(24,40,28,.10),inset 0 1px 0 var(--color-glass-highlight)}
+  .task-completion-day-switch__button:disabled{opacity:.38;cursor:not-allowed}
+  .task-completion-weekly{margin-top:22px;padding-top:20px;border-top:1px solid var(--color-line)}
+  .task-completion-weekly__heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .task-completion-weekly__heading h3{margin:2px 0 4px;color:var(--color-text);font-size:17px;font-weight:700;letter-spacing:-.02em}
+  .task-completion-weekly__heading .small-text{margin:0}
+  .task-completion-summary--week{margin-bottom:12px}
+  .task-completion-summary--week > div:nth-child(2) strong{color:#76c99b}
+  .task-completion-summary--week > div:nth-child(3) strong{color:var(--color-accent-strong)}
+  .task-completion-progress--week{margin-bottom:14px}
+  .task-completion-progress--week .task-completion-progress__track{height:10px}
+  .task-completion-week-chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;min-width:0}
+  .task-completion-week-day{display:grid;grid-template-rows:auto 58px auto auto;justify-items:center;align-items:center;gap:6px;min-width:0;padding:10px 5px;border:1px solid var(--color-line);border-radius:12px;background:var(--color-glass-soft);text-align:center}
+  .task-completion-week-day__top{display:grid;gap:2px;justify-items:center;min-width:0}
+  .task-completion-week-day__top strong{color:var(--color-text);font-size:11px;font-weight:700}
+  .task-completion-week-day__top time{color:var(--color-muted);font-size:9px;white-space:nowrap}
+  .task-completion-week-day__track{position:relative;width:100%;max-width:24px;height:58px;overflow:hidden;border:1px solid var(--color-line);border-radius:7px;background:rgba(120,140,127,.10)}
+  .task-completion-week-day__track span{position:absolute;right:0;bottom:0;left:0;display:block;height:0;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#84cba1,#248e5b);box-shadow:0 0 10px rgba(36,142,91,.16);transition:height .65s var(--ease-ios)}
+  .task-completion-week-day--mid .task-completion-week-day__track span{background:linear-gradient(180deg,#9bb8a1,#6e9b7a)}
+  .task-completion-week-day--low .task-completion-week-day__track span{background:linear-gradient(180deg,#d7ad71,#ba8545)}
+  .task-completion-week-day--zero .task-completion-week-day__track span,.task-completion-week-day--no-log .task-completion-week-day__track span{background:var(--color-not-reported);opacity:.35}
+  .task-completion-week-day--no-log{border-style:dashed;background:var(--color-glass-soft)}
+  .task-completion-week-day__count{color:var(--color-text);font-size:12px;font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .task-completion-week-day__count small{color:var(--color-muted);font-size:9px;font-weight:550}
+  .task-completion-week-day__log{color:var(--color-muted);font-size:9px;white-space:nowrap}
+  .task-completion-week-foot{margin-top:12px;padding-top:10px;border-top:1px solid var(--color-line);color:var(--color-muted);font-size:10px;line-height:1.5}
+  @media(max-width:700px){
+    .task-completion-heading-actions{align-items:flex-end;gap:6px}
+    .task-completion-day-switch__button{min-height:32px;padding:6px 9px;font-size:10px}
+    .task-completion-weekly{margin-top:18px;padding-top:16px}
+    .task-completion-weekly__heading h3{font-size:15px}
+    .task-completion-week-chart{gap:4px}
+    .task-completion-week-day{grid-template-rows:auto 48px auto auto;gap:5px;padding:7px 2px;border-radius:9px}
+    .task-completion-week-day__top strong{font-size:9px}
+    .task-completion-week-day__top time{font-size:8px}
+    .task-completion-week-day__track{height:48px;max-width:17px}
+    .task-completion-week-day__count{font-size:10px}
+    .task-completion-week-day__count small{font-size:8px}
+    .task-completion-week-day__log{font-size:8px}
+    .task-completion-week-foot{font-size:9px}
+  }
+  @media(max-width:380px){
+    .task-completion-heading-actions .subtle-chip{font-size:9px;padding:5px 7px}
+    .task-completion-week-chart{gap:3px}
+    .task-completion-week-day{padding-inline:1px}
+    .task-completion-week-day__top strong{font-size:8px}
+    .task-completion-week-day__top time{font-size:7px}
+    .task-completion-week-day__track{max-width:14px;height:42px}
+    .task-completion-week-day__count{font-size:9px}
+    .task-completion-week-day__count small,.task-completion-week-day__log{font-size:7px}
+  }
+
 }

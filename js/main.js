@@ -1,10 +1,10 @@
-import {loadData,todayISO} from "./data.js";
+import {loadData,todayISO} from "./data.js?v=20261201-creatine-strength-1";
 import {createLogStore} from "./store.js?v=20261201-targets-mobile-1";
-import {renderDashboard} from "./render.js?v=20261201-study-graph-visible-2";
+import {renderDashboard} from "./render.js?v=20261201-creatine-strength-1";
 import {initNavigation} from "./nav.js";
 import {initPresentationFX} from "./fx.js";
-import {isVitaminDScheduledDate} from "./supplements.js?v=20261201-streak-health-1";
-import {initTaskDetails} from "./task-detail.js?v=20261201-chart-mobile-colors-1";
+import {isVitaminDScheduledDate} from "./supplements.js?v=20261201-creatine-strength-1";
+import {initTaskDetails} from "./task-detail.js?v=20261201-creatine-strength-1";
 
 const $=id=>document.getElementById(id);
 const safeNum=value=>value===""||value==null?null:Number(value);

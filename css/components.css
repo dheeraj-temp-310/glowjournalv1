@@ -2653,4 +2653,98 @@
     .task-completion-panel--weekly-only .task-completion-week-day__log { font-size:7px; }
   }
 
+
+  /* Personal Development */
+  .personal-dev-grid{
+    display:grid;
+    grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+    align-items:start;
+    gap:18px;
+  }
+  .personal-dev-grid>.panel{min-width:0;height:100%;padding:20px}
+  .personal-dev-panel-heading{align-items:flex-start;gap:14px;margin-bottom:16px}
+  .personal-dev-panel-heading h2{margin:2px 0 4px;font-size:var(--type-lg);letter-spacing:-.035em}
+  .personal-dev-panel-heading .small-text{margin:0;line-height:1.5}
+  .personal-dev-date-control{display:grid;gap:5px;flex:0 0 auto}
+  .personal-dev-date-control label{color:var(--color-muted);font-size:8px;font-weight:800;letter-spacing:.12em}
+  .personal-dev-date-control input{
+    width:142px;min-height:36px;padding:7px 9px;border:1px solid var(--color-line);
+    border-radius:10px;background:var(--color-glass-soft);color:var(--color-text);
+    font:inherit;font-size:10px;color-scheme:light dark;
+  }
+  .personal-dev-progress-meta{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 8px}
+  .personal-dev-progress-meta strong{color:var(--color-text);font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
+  .personal-dev-progress-meta span{color:var(--color-muted);font-size:9px;text-align:right}
+  .personal-dev-progress-track{height:8px;overflow:hidden;border:1px solid var(--color-line);border-radius:999px;background:rgba(120,140,127,.13)}
+  .personal-dev-progress-track>span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#7fc49a,#248e5b);transition:width .35s var(--ease-ios)}
+  .personal-dev-task-list{display:grid;gap:9px;margin-top:15px}
+  .personal-dev-task{
+    position:relative;display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;
+    gap:11px;min-height:68px;padding:12px 13px;border:1px solid var(--color-line);
+    border-radius:13px;background:var(--color-glass-soft);cursor:pointer;
+    transition:background .18s ease,border-color .18s ease,transform .18s ease;
+  }
+  .personal-dev-task:hover{border-color:var(--color-accent-strong);background:var(--color-glass-strong)}
+  .personal-dev-task:active{transform:scale(.995)}
+  .personal-dev-task input{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}
+  .personal-dev-task__check{
+    display:grid;width:20px;height:20px;place-items:center;border:1.5px solid var(--color-line-strong);
+    border-radius:7px;background:var(--color-glass-strong);color:white;font-size:12px;font-weight:900;
+    transition:background .18s ease,border-color .18s ease,transform .18s ease;
+  }
+  .personal-dev-task__check span{opacity:0;transform:scale(.6);transition:opacity .18s ease,transform .18s ease}
+  .personal-dev-task input:checked+.personal-dev-task__check{border-color:#248e5b;background:#248e5b}
+  .personal-dev-task input:checked+.personal-dev-task__check span{opacity:1;transform:scale(1)}
+  .personal-dev-task input:focus-visible+.personal-dev-task__check{outline:3px solid var(--color-accent-strong);outline-offset:3px}
+  .personal-dev-task__copy{display:grid;gap:3px;min-width:0}
+  .personal-dev-task__copy strong{color:var(--color-text);font-size:12px;font-weight:750}
+  .personal-dev-task__copy small{color:var(--color-muted);font-size:9px}
+  .personal-dev-task__state{color:var(--color-muted);font-size:9px;font-weight:750}
+  .personal-dev-task.is-complete{border-color:rgba(36,142,91,.25);background:linear-gradient(120deg,rgba(36,142,91,.08),var(--color-glass-soft))}
+  .personal-dev-task.is-complete .personal-dev-task__state{color:#4eaa78}
+  .personal-dev-save-note{margin:12px 0 0;color:var(--color-muted);font-size:9px;line-height:1.5}
+  .personal-dev-diary-list{display:grid;gap:9px;max-height:460px;overflow:auto;padding-right:2px}
+  .personal-dev-diary-card{
+    display:grid;grid-template-columns:38px minmax(0,1fr) 18px;align-items:center;gap:12px;
+    min-height:68px;padding:11px 13px;border:1px solid var(--color-line);border-radius:13px;
+    background:var(--color-glass-soft);color:var(--color-text);text-decoration:none;
+    transition:background .18s ease,border-color .18s ease,transform .18s ease;
+  }
+  .personal-dev-diary-card:hover{border-color:var(--color-accent-strong);background:var(--color-glass-strong);transform:translateY(-1px)}
+  .personal-dev-diary-card__play{
+    display:grid;width:38px;height:38px;place-items:center;border:1px solid var(--color-line);
+    border-radius:12px;background:var(--color-glass-strong);color:var(--color-accent-strong);font-size:13px;
+  }
+  .personal-dev-diary-card__copy{display:grid;gap:5px;min-width:0}
+  .personal-dev-diary-card__copy strong{overflow:hidden;color:var(--color-text);font-size:11px;font-weight:750;text-overflow:ellipsis;white-space:nowrap}
+  .personal-dev-diary-card__copy small{color:var(--color-muted);font-size:9px}
+  .personal-dev-diary-card__open{color:var(--color-subtle);font-size:13px;text-align:center}
+  .personal-dev-empty{
+    display:grid;justify-items:center;gap:7px;min-height:175px;align-content:center;
+    padding:20px;border:1px dashed var(--color-line);border-radius:13px;background:var(--color-glass-soft);text-align:center;
+  }
+  .personal-dev-empty__icon{display:grid;width:38px;height:38px;place-items:center;border:1px solid var(--color-line);border-radius:12px;color:var(--color-accent-strong);font-size:14px}
+  .personal-dev-empty strong{color:var(--color-text);font-size:12px;font-weight:750}
+  .personal-dev-empty p{max-width:270px;margin:0;color:var(--color-muted);font-size:10px;line-height:1.55}
+  @media(max-width:900px){.personal-dev-grid{grid-template-columns:minmax(0,1fr)}}
+  @media(max-width:700px){
+    .personal-dev-grid{gap:12px}
+    .personal-dev-grid>.panel{padding:14px;border-radius:16px}
+    .personal-dev-panel-heading{gap:8px;margin-bottom:13px}
+    .personal-dev-panel-heading h2{font-size:16px}
+    .personal-dev-date-control input{width:128px;min-height:34px;font-size:9px}
+    .personal-dev-progress-meta span{font-size:8px}
+    .personal-dev-task{min-height:62px;padding:10px;border-radius:11px}
+    .personal-dev-task__copy strong{font-size:11px}
+    .personal-dev-diary-list{max-height:380px}
+  }
+  @media(max-width:380px){
+    .personal-dev-panel-heading{flex-wrap:wrap}
+    .personal-dev-date-control{width:100%}
+    .personal-dev-date-control input{width:100%}
+    .personal-dev-progress-meta{align-items:flex-start;flex-direction:column;gap:4px}
+    .personal-dev-progress-meta span{text-align:left}
+    .personal-dev-task{grid-template-columns:20px minmax(0,1fr) auto;gap:8px}
+  }
+
 }

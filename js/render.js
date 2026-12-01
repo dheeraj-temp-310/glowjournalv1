@@ -23,7 +23,9 @@ function lastSevenAverages(rows){
     weight:averageForField(windowRows,"weightKg"),
     calories:averageForField(windowRows,"caloriesKcal"),
     protein:averageForField(windowRows,"proteinG"),
-    study:averageForField(windowRows,"studyHours")
+    study:averageForField(windowRows,"studyHours"),
+    pushups:averageForField(windowRows,"pushups"),
+    pullups:averageForField(windowRows,"pullups")
   };
 }
 
@@ -54,6 +56,7 @@ function habitSnapshotItems(log){
     ["Derma roller","dermaRoller",getHabitStatus(log,"dermaRoller")],
     ["Lip care","lipCare",getHabitStatus(log,"lipCare")],
     ["Vitamin B12","vitaminB12",getHabitStatus(log,"vitaminB12")],
+    ["Creatine","creatine",getHabitStatus(log,"creatine")],
     ["Vitamin D","vitaminD",getHabitStatus(log,"vitaminD")]
   ];
 }
@@ -131,6 +134,8 @@ function renderStats(data,rows){
   const day=rows.find(row=>row.date===todayISO())||rows[rows.length-1]||null;
   const latestCaloriesRow=rows.slice().reverse().find(row=>row.caloriesKcal!==null&&row.caloriesKcal!==undefined);
   const latestProteinRow=rows.slice().reverse().find(row=>row.proteinG!==null&&row.proteinG!==undefined);
+  const latestPushupsRow=rows.slice().reverse().find(row=>row.pushups!==null&&row.pushups!==undefined);
+  const latestPullupsRow=rows.slice().reverse().find(row=>row.pullups!==null&&row.pullups!==undefined);
   const goal=data.profile.goalWeightKg??62;
   const start=data.profile.startingWeightKg??null;
   const calorieTarget=data.profile.calorieTarget??1550;
@@ -140,7 +145,9 @@ function renderStats(data,rows){
     weight:getMetricStreakHealth(rows,"weightKg"),
     calories:getMetricStreakHealth(rows,"caloriesKcal"),
     protein:getMetricStreakHealth(rows,"proteinG"),
-    study:getMetricStreakHealth(rows,"studyHours")
+    study:getMetricStreakHealth(rows,"studyHours"),
+    pushups:getMetricStreakHealth(rows,"pushups"),
+    pullups:getMetricStreakHealth(rows,"pullups")
   };
   setStreakHealth("weightStreakHealth",streaks.weight);
   setStreakHealth("calorieStreakHealth",streaks.calories);
@@ -149,6 +156,8 @@ function renderStats(data,rows){
   setStreakHealth("bodyWeightStreakHealth",streaks.weight);
   setStreakHealth("bodyCaloriesStreakHealth",streaks.calories);
   setStreakHealth("bodyProteinStreakHealth",streaks.protein);
+  setStreakHealth("bodyPushupsStreakHealth",streaks.pushups);
+  setStreakHealth("bodyPullupsStreakHealth",streaks.pullups);
   $("weightAverage7d").textContent=averageLabel("7-day average",averages.weight,"kg",1);
   $("calorieAverage7d").textContent=averageLabel("7-day average",averages.calories,"kcal",0);
   $("proteinAverage7d").textContent=averageLabel("7-day average",averages.protein,"g",1);
@@ -156,6 +165,8 @@ function renderStats(data,rows){
   $("bodyWeightAverage7d").textContent=averageLabel("7-day average",averages.weight,"kg",1);
   $("bodyCaloriesAverage7d").textContent=averageLabel("Calories · 7-day avg",averages.calories,"kcal",0);
   $("bodyProteinAverage7d").textContent=averageLabel("Protein · 7-day avg",averages.protein,"g",1);
+  $("pushupsAverage7d").textContent=averageLabel("7-day average",averages.pushups,"reps",0);
+  $("pullupsAverage7d").textContent=averageLabel("7-day average",averages.pullups,"reps",0);
   const progress=(weight!==null&&goal!==null&&start!==null&&start!==goal)
     ?Math.max(0,Math.min(100,(start-weight)/(start-goal)*100)):0;
 
@@ -163,8 +174,12 @@ function renderStats(data,rows){
   $("bodyWeight").innerHTML=(weight===null?"—":weight.toFixed(1))+" <small>kg</small>";
   $("bodyLatestCalories").innerHTML=(latestCaloriesRow?latestCaloriesRow.caloriesKcal:"—")+" <small>kcal</small>";
   $("bodyLatestProtein").innerHTML=(latestProteinRow?latestProteinRow.proteinG:"—")+" <small>g</small>";
+  $("bodyPushups").innerHTML=(latestPushupsRow?latestPushupsRow.pushups:"—")+" <small>reps</small>";
+  $("bodyPullups").innerHTML=(latestPullupsRow?latestPullupsRow.pullups:"—")+" <small>reps</small>";
   $("bodyCaloriesDate").textContent=latestCaloriesRow?"Logged "+formatDate(latestCaloriesRow.date):"No calories logged yet";
   $("bodyProteinDate").textContent=latestProteinRow?"Logged "+formatDate(latestProteinRow.date):"No protein logged yet";
+  $("bodyPushupsDate").textContent=latestPushupsRow?"Logged "+formatDate(latestPushupsRow.date):"No push-ups logged yet";
+  $("bodyPullupsDate").textContent=latestPullupsRow?"Logged "+formatDate(latestPullupsRow.date):"No pull-ups logged yet";
   $("weightDelta").textContent=goal===null?"Goal not set":"Goal: "+goal+" kg";
   $("weightChartGoalLegend").textContent=goal===null?"Goal not set":"Goal: "+goal+" kg";
   $("bodyWeightGoalLabel").textContent=goal===null?"Goal not set":"Goal: "+goal+" kg";
@@ -207,8 +222,8 @@ function renderStats(data,rows){
 
 function renderBodyTable(rows){
   $("bodyTable").innerHTML=rows.length
-    ?rows.slice().reverse().map(row=>'<tr><td>'+formatDate(row.date)+'</td><td>'+(row.weightKg??"—")+' kg</td><td>'+(row.caloriesKcal??"—")+'</td><td>'+(row.proteinG??"—")+' g</td></tr>').join("")
-    :'<tr><td colspan="4" class="empty-cell">Daily logs will appear here.</td></tr>';
+    ?rows.slice().reverse().map(row=>'<tr><td>'+formatDate(row.date)+'</td><td>'+(row.weightKg??"—")+' kg</td><td>'+(row.caloriesKcal??"—")+'</td><td>'+(row.proteinG??"—")+' g</td><td>'+(row.pushups??"—")+'</td><td>'+(row.pullups??"—")+'</td></tr>').join("")
+    :'<tr><td colspan="6" class="empty-cell">Daily logs will appear here.</td></tr>';
 }
 
 function renderStudyChart(rows,targets={}){

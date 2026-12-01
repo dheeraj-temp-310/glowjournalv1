@@ -1,6 +1,6 @@
 import {loadData,todayISO} from "./data.js?v=20261201-render-recovery-1";
 import {createLogStore} from "./store.js?v=20261201-study-target16-colors-2";
-import {renderDashboard} from "./render.js?v=20261201-weight-detail-graph-1";
+import {renderDashboard} from "./render.js?v=20261201-overview-metrics-1";
 import {initNavigation} from "./nav.js";
 import {initPresentationFX} from "./fx.js";
 import {isVitaminDScheduledDate} from "./supplements.js?v=20261201-render-recovery-1";

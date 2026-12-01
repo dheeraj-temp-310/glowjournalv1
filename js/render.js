@@ -1,5 +1,5 @@
 import {escapeHTML,formatDate,getHabitStatus,shiftDate,todayISO} from "./data.js?v=20261201-gym-restday-cards-4";
-import {renderHaircare,renderSupplements} from "./supplements.js?v=20261201-gym-restday-cards-4";
+import {isVitaminDScheduledDate,renderHaircare,renderSupplements} from "./supplements.js?v=20261201-gym-restday-cards-4";
 import {getHabitStreakHealth,getMetricStreakHealth} from "./streaks.js?v=20261201-gym-restday-cards-4";
 
 const $=id=>document.getElementById(id);
@@ -84,6 +84,81 @@ function renderHabitSnapshot(listId,dateId,date,log,emptyText){
     const statusClass=status==="completed"?"taken":status==="not_completed"?"not-taken":status==="partial"?"partial":status==="not_due"?"not-due":"not-reported";
     return '<button type="button" class="habit-item task-open" data-task-id="'+key+'" aria-label="Open '+name+' details"><span>'+name+'</span><span class="status status-pill--'+statusClass+'">'+snapshotLabel(status)+'</span><span class="task-open-chevron" aria-hidden="true">↗</span></button>';
   }).join("");
+}
+
+const OVERVIEW_TASKS=[
+  {key:"faceWash",name:"Face wash",schedule:"daily"},
+  {key:"minoxidil",name:"Minoxidil",schedule:"daily"},
+  {key:"scalpMassage",name:"Scalp massage",schedule:"daily"},
+  {key:"biotin",name:"Biotin",schedule:"daily"},
+  {key:"charcoalMask",name:"Charcoal mask",schedule:"sunday"},
+  {key:"faceScrub",name:"Face scrub",schedule:"sunday"},
+  {key:"dermaRoller",name:"Derma roller",schedule:"sunday"},
+  {key:"lipCare",name:"Lip care",schedule:"daily"},
+  {key:"vitaminB12",name:"Vitamin B12",schedule:"daily"},
+  {key:"creatine",name:"Creatine",schedule:"daily"},
+  {key:"gym",name:"Gym",schedule:"gym"},
+  {key:"vitaminD",name:"Vitamin D",schedule:"vitaminD"}
+];
+
+function taskIsAssigned(task,date,log){
+  const status=log?getHabitStatus(log,task.key):"not_reported";
+  if(status==="not_due")return false;
+  if(status==="completed"||status==="not_completed"||status==="partial")return true;
+  const weekday=new Date(date+"T12:00:00").getDay();
+  if(task.schedule==="sunday")return weekday===0;
+  if(task.schedule==="gym")return weekday!==0;
+  if(task.schedule==="vitaminD")return isVitaminDScheduledDate(date);
+  return true;
+}
+
+function renderTaskCompletionChart(rows){
+  const chart=$("overviewTaskCompletionChart");
+  if(!chart)return;
+  const today=todayISO();
+  const byDate=new Map(rows.map(row=>[row.date,row]));
+  const days=Array.from({length:7},(_,index)=>{
+    const date=shiftDate(today,index-6);
+    const log=byDate.get(date)||null;
+    const assigned=OVERVIEW_TASKS.filter(task=>taskIsAssigned(task,date,log));
+    const completed=assigned.filter(task=>getHabitStatus(log,task.key)==="completed").length;
+    const partial=assigned.filter(task=>getHabitStatus(log,task.key)==="partial").length;
+    const reported=assigned.filter(task=>["completed","not_completed","partial"].includes(getHabitStatus(log,task.key))).length;
+    const percent=assigned.length?Math.round(completed/assigned.length*100):0;
+    const level=reported===0?"empty":percent>=100?"full":percent>=75?"great":percent>=50?"good":percent>=25?"fair":"low";
+    const dateObject=new Date(date+"T12:00:00");
+    return {
+      date,
+      day:dateObject.toLocaleDateString("en-IN",{weekday:"short"}),
+      dateLabel:dateObject.toLocaleDateString("en-IN",{day:"numeric",month:"short"}),
+      assigned:assigned.length,
+      completed,
+      partial,
+      reported,
+      percent,
+      level
+    };
+  });
+  const totalAssigned=days.reduce((sum,day)=>sum+day.assigned,0);
+  const totalCompleted=days.reduce((sum,day)=>sum+day.completed,0);
+  const totalReported=days.reduce((sum,day)=>sum+day.reported,0);
+  const rate=totalAssigned?Math.round(totalCompleted/totalAssigned*100):0;
+  $("overviewTasksAssigned").textContent=String(totalAssigned);
+  $("overviewTasksCompleted").textContent=String(totalCompleted);
+  $("overviewTasksRate").textContent=rate+"%";
+  $("overviewTaskCompletionRate").textContent=rate+"% completed";
+  chart.innerHTML='<div class="task-completion-days">'+days.map(day=>{
+    const noLog=day.reported===0;
+    const label=day.completed+" of "+day.assigned+" assigned · "+(noLog?"No task statuses logged":day.percent+"% completed");
+    return '<div class="task-completion-day task-completion-day--'+day.level+(noLog?" is-unreported":"")+'" title="'+escapeHTML(formatDate(day.date)+" · "+label)+'" aria-label="'+escapeHTML(formatDate(day.date)+" · "+label)+'">'+
+      '<span class="task-completion-day__count">'+day.completed+'<small>/'+day.assigned+'</small></span>'+
+      '<div class="task-completion-day__track" aria-hidden="true"><span class="task-completion-day__fill" style="--task-fill:'+day.percent+'%"></span></div>'+
+      '<strong>'+day.day+'</strong>'+
+      '<time datetime="'+day.date+'">'+day.dateLabel+'</time>'+
+      '<span class="task-completion-day__rate">'+(noLog?"No log":day.percent+"%")+'</span>'+
+    '</div>';
+  }).join("")+'</div>'+
+  '<div class="task-completion-footer"><span>'+totalCompleted+' of '+totalAssigned+' assigned tasks completed</span><span>'+Math.max(0,totalAssigned-totalCompleted)+' remaining · '+totalReported+' statuses reported</span></div>';
 }
 
 function renderWeightChart(targetId,rows){
@@ -357,7 +432,7 @@ function renderStudy(data,rows){
   const weekRows=rows.filter(row=>row.date>=sinceISO&&row.date<=todayISO());
   const studyTarget=Number(data.profile.studyHoursTarget)||16;
   renderStudyChart(rows,{targetHours:studyTarget,legend:"studyTargetLegend"});
-  renderStudyChart(rows,{chart:"overviewStudyHoursChart",count:"overviewStudyChartCount",average:"overviewStudyChartAverage",targetLabel:"overviewStudyDailyTarget",targetHours:studyTarget,legend:"overviewStudyTargetLegend"});
+
   $("weekStudy").innerHTML=weekRows.reduce((sum,row)=>sum+(row.studyHours||0),0).toFixed(1)+' <small>hrs</small>';
   const average=averageForField(weekRows,"studyHours");
   $("studyAveragePage").innerHTML=(average.average===null?"—":average.average.toFixed(1))+' <small>hrs/day</small>';
@@ -381,6 +456,7 @@ function renderWeekly(data){
 
 export function renderDashboard(data,logs){
   renderStats(data,logs);
+  renderTaskCompletionChart(logs);
   renderWeightChart("weightChart",logs);
   renderWeightChart("bodyWeightChart",logs);
   renderBodyTable(logs);

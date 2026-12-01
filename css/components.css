@@ -2003,4 +2003,75 @@
     .strength-entry-grid { grid-template-columns:minmax(0,1fr); }
   }
 
+
+  /* Study detail chart: color every day against the same 16-hour target */
+  .metric-week-day--study {
+    grid-template-rows:24px 82px auto auto auto;
+  }
+  .metric-week-day--level-1 {
+    border-color:rgba(197,111,104,.44);
+    background:linear-gradient(160deg,rgba(197,111,104,.12),var(--color-glass-soft));
+  }
+  .metric-week-day--level-2 {
+    border-color:rgba(194,141,69,.44);
+    background:linear-gradient(160deg,rgba(194,141,69,.13),var(--color-glass-soft));
+  }
+  .metric-week-day--level-3 {
+    border-color:rgba(111,166,194,.48);
+    background:linear-gradient(160deg,rgba(111,166,194,.13),var(--color-glass-soft));
+  }
+  .metric-week-day--level-4 {
+    border-color:rgba(116,185,152,.48);
+    background:linear-gradient(160deg,rgba(116,185,152,.14),var(--color-glass-soft));
+  }
+  .metric-week-day--level-5 {
+    border-color:rgba(36,142,91,.55);
+    background:linear-gradient(160deg,rgba(36,142,91,.17),var(--color-glass-soft));
+  }
+  .metric-week-bar--level-1 {
+    background:linear-gradient(180deg,#e9a49a,#c56f68);
+    box-shadow:0 2px 10px rgba(197,111,104,.25);
+  }
+  .metric-week-bar--level-2 {
+    background:linear-gradient(180deg,#e8c58c,#c28d45);
+    box-shadow:0 2px 10px rgba(194,141,69,.24);
+  }
+  .metric-week-bar--level-3 {
+    background:linear-gradient(180deg,#a8cfe1,#6fa6c2);
+    box-shadow:0 2px 10px rgba(111,166,194,.24);
+  }
+  .metric-week-bar--level-4 {
+    background:linear-gradient(180deg,#b5dfc8,#74b998);
+    box-shadow:0 2px 10px rgba(116,185,152,.24);
+  }
+  .metric-week-bar--level-5 {
+    background:linear-gradient(180deg,#9bd9b4,#248e5b);
+    box-shadow:0 2px 12px rgba(36,142,91,.28);
+  }
+  .metric-week-progress {
+    color:var(--color-muted);
+    font-size:8px;
+    font-weight:800;
+    line-height:1;
+    font-variant-numeric:tabular-nums;
+  }
+  .metric-week-day--level-1 .metric-week-progress { color:#c56f68; }
+  .metric-week-day--level-2 .metric-week-progress { color:#c28d45; }
+  .metric-week-day--level-3 .metric-week-progress { color:#6fa6c2; }
+  .metric-week-day--level-4 .metric-week-progress { color:#74b998; }
+  .metric-week-day--level-5 .metric-week-progress { color:#248e5b; }
+  .study-metric-week-legend i.is-level-1 { background:#c56f68; }
+  .study-metric-week-legend i.is-level-2 { background:#c28d45; }
+  .study-metric-week-legend i.is-level-3 { background:#6fa6c2; }
+  .study-metric-week-legend i.is-level-4 { background:#74b998; }
+  .study-metric-week-legend i.is-level-5 { background:#248e5b; }
+  @media(max-width:700px) {
+    .metric-week-day--study { grid-template-rows:17px 48px auto auto auto; }
+    .metric-week-progress { font-size:7px; }
+  }
+  @media(max-width:380px) {
+    .metric-week-day--study { grid-template-rows:15px 40px auto auto auto; }
+    .metric-week-progress { font-size:6px; }
+  }
+
 }

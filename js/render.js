@@ -1,5 +1,6 @@
 import {escapeHTML,formatDate,getHabitStatus,shiftDate,todayISO} from "./data.js";
 import {renderHaircare,renderSupplements} from "./supplements.js";
+import {getMetricStreakHealth} from "./streaks.js";
 
 const $=id=>document.getElementById(id);
 
@@ -29,6 +30,17 @@ function lastSevenAverages(rows){
 function averageLabel(label,result,unit,precision=0){
   if(result.average===null)return "7D AVG · —";
   return "7D AVG · "+result.average.toFixed(precision)+" "+unit+" · "+result.count+(result.count===1?" day":" days");
+}
+
+function streakMarkup(streak){
+  return '<span class="streak-health-chip streak-health--'+streak.health.key+'">'+streak.health.label+'</span>'+
+    '<span class="streak-current">'+streak.current+'-day streak</span>'+
+    '<span class="streak-best">Best '+streak.best+' days</span>';
+}
+
+function setStreakHealth(id,streak){
+  const element=$(id);
+  if(element)element.innerHTML=streakMarkup(streak);
 }
 
 function habitSnapshotItems(log){
@@ -122,6 +134,19 @@ function renderStats(data,rows){
   const goal=data.profile.goalWeightKg??null;
   const start=data.profile.startingWeightKg??null;
   const averages=lastSevenAverages(rows);
+  const streaks={
+    weight:getMetricStreakHealth(rows,"weightKg"),
+    calories:getMetricStreakHealth(rows,"caloriesKcal"),
+    protein:getMetricStreakHealth(rows,"proteinG"),
+    study:getMetricStreakHealth(rows,"studyHours")
+  };
+  setStreakHealth("weightStreakHealth",streaks.weight);
+  setStreakHealth("calorieStreakHealth",streaks.calories);
+  setStreakHealth("proteinStreakHealth",streaks.protein);
+  setStreakHealth("studyStreakHealth",streaks.study);
+  setStreakHealth("bodyWeightStreakHealth",streaks.weight);
+  setStreakHealth("bodyCaloriesStreakHealth",streaks.calories);
+  setStreakHealth("bodyProteinStreakHealth",streaks.protein);
   $("weightAverage7d").textContent=averageLabel("7-day average",averages.weight,"kg",1);
   $("calorieAverage7d").textContent=averageLabel("7-day average",averages.calories,"kcal",0);
   $("proteinAverage7d").textContent=averageLabel("7-day average",averages.protein,"g",1);
@@ -190,6 +215,7 @@ function renderStudy(data,rows){
   const average=averageForField(weekRows,"studyHours");
   $("studyAveragePage").innerHTML=(average.average===null?"—":average.average.toFixed(1))+' <small>hrs/day</small>';
   $("studyAverageDays").textContent=average.count+" of 7 days have a study entry";
+  setStreakHealth("studyPageStreakHealth",getMetricStreakHealth(rows,"studyHours"));
 }
 
 function renderWeekly(data){

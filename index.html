@@ -107,13 +107,21 @@
           </article>
         </div>
         <div class="content-grid overview-habit-snapshots">
-          <article class="panel habit-snapshot-panel"><div class="panel-heading"><div><p class="eyebrow">LAST LOGGED</p><h2>Previous check-in</h2></div><span class="date-chip" id="lastSnapshotDate">—</span></div><div class="habit-list" id="lastHabitSnapshot"><div class="empty-state compact">Your previous daily check-in will appear here.</div></div></article>
           <article class="panel habit-snapshot-panel"><div class="panel-heading"><div><p class="eyebrow">TODAY'S RHYTHM</p><h2>Habit snapshot</h2></div><span class="date-chip" id="snapshotDate">Today</span></div><div class="habit-list" id="habitSnapshot"><div class="empty-state compact">Your daily habits will appear here after your first log.</div></div></article>
+          <article class="panel habit-snapshot-panel"><div class="panel-heading"><div><p class="eyebrow">LAST LOGGED</p><h2>Previous check-in</h2></div><span class="date-chip" id="lastSnapshotDate">—</span></div><div class="habit-list" id="lastHabitSnapshot"><div class="empty-state compact">Your previous daily check-in will appear here.</div></div></article>
         </div>
-        <article class="panel study-chart-panel overview-study-chart-panel">
-          <div class="panel-heading study-chart-heading"><div><p class="eyebrow">STUDY RHYTHM</p><h2>Your last 7 days</h2><span class="study-target-note" id="overviewStudyDailyTarget">Daily target · 16 hrs</span></div><span class="subtle-chip" id="overviewStudyChartCount">0 / 7 logged</span></div>
-          <div id="overviewStudyHoursChart" class="study-hours-chart" role="img" aria-label="Study hours over the last seven days"></div>
-          <div class="study-target-legend" id="overviewStudyTargetLegend" aria-label="Study target progress colors"><span><i class="level-1"></i> <4h</span><span><i class="level-2"></i> 4–<8h</span><span><i class="level-3"></i> 8–<12h</span><span><i class="level-4"></i> 12–<16h</span><span><i class="level-5"></i> ≥16h</span><span><i class="level-empty"></i> No entry</span></div><div class="chart-legend"><span class="muted" id="overviewStudyChartAverage">Logged-day average · —</span></div>
+        <article class="panel task-completion-panel">
+          <div class="panel-heading task-completion-heading">
+            <div><p class="eyebrow">TASK COMPLETION</p><h2>Assigned vs completed</h2><span class="muted small-text">Daily routine progress · Last 7 days</span></div>
+            <span class="subtle-chip" id="overviewTaskCompletionRate">— completion</span>
+          </div>
+          <div class="task-completion-summary">
+            <div><span>Assigned tasks</span><strong id="overviewTasksAssigned">—</strong></div>
+            <div><span>Completed tasks</span><strong id="overviewTasksCompleted">—</strong></div>
+            <div><span>Completion rate</span><strong id="overviewTasksRate">—</strong></div>
+          </div>
+          <div id="overviewTaskCompletionChart" class="task-completion-chart" role="img" aria-label="Assigned and completed daily tasks for the last seven days"></div>
+          <div class="task-completion-legend"><span><i class="task-completion-legend__fill"></i> Completed</span><span><i class="task-completion-legend__track"></i> Remaining assigned</span><span class="muted">Not-due tasks excluded</span></div>
         </article>
       </section>
 

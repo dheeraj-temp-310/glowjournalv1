@@ -5,7 +5,7 @@ import {initNavigation} from "./nav.js";
 import {initPresentationFX} from "./fx.js";
 import {isVitaminDScheduledDate} from "./supplements.js?v=20261201-render-recovery-1";
 import {initTaskDetails} from "./task-detail.js?v=20261201-weight-detail-graph-1";
-import {initPersonalDevelopment} from "./personal-development.js?v=20261201-pers-dev-after-diary-1";
+import {initPersonalDevelopment} from "./personal-development.js?v=20261201-pers-dev-after-diary-2";
 
 const $=id=>document.getElementById(id);
 const safeNum=value=>value===""||value==null?null:Number(value);

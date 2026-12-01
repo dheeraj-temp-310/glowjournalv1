@@ -117,7 +117,7 @@ function streakPanelMarkup(streak,taskId){
     '</div>'+
     '<div class="task-streak-copy">'+
       '<span class="task-streak-eyebrow">'+focus+'</span>'+
-      '<div class="task-streak-title-row"><h2>'+streak.health.label+'</h2><span class="streak-health-chip streak-health--'+streak.health.key+'">'+streak.health.label+'</span></div>'+
+      '<div class="task-streak-title-row"><h2>Consistency health</h2><span class="streak-health-chip streak-health--'+streak.health.key+'">'+streak.health.label+'</span></div>'+
       '<p>'+healthText+'</p>'+
       '<div class="task-streak-meta">'+
         '<div><span>Current streak</span><strong>'+formatStreakCount(streak.current)+'</strong></div>'+

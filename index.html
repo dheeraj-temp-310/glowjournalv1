@@ -80,9 +80,9 @@
           <article class="panel"><div class="panel-heading"><div><p class="eyebrow">TODAY'S RHYTHM</p><h2>Habit snapshot</h2></div><span class="date-chip" id="snapshotDate">Today</span></div><div class="habit-list" id="habitSnapshot"><div class="empty-state compact">Your daily habits will appear here after your first log.</div></div></article>
         </div>
         <article class="panel study-chart-panel overview-study-chart-panel">
-          <div class="panel-heading"><div><p class="eyebrow">STUDY RHYTHM</p><h2>Your last 7 days</h2></div><span class="subtle-chip" id="overviewStudyChartCount">0 / 7 logged</span></div>
+          <div class="panel-heading study-chart-heading"><div><p class="eyebrow">STUDY RHYTHM</p><h2>Your last 7 days</h2><span class="study-target-note" id="overviewStudyDailyTarget">Daily target · 16 hrs</span></div><span class="subtle-chip" id="overviewStudyChartCount">0 / 7 logged</span></div>
           <div id="overviewStudyHoursChart" class="study-hours-chart" role="img" aria-label="Study hours over the last seven days"></div>
-          <div class="chart-legend"><span><i class="legend-dot sage"></i> Study hours logged</span><span class="muted" id="overviewStudyChartAverage">Logged-day average · —</span></div>
+          <div class="study-target-legend" aria-label="Study target progress colors"><span><i class="level-1"></i> 0–4h</span><span><i class="level-2"></i> 4–8h</span><span><i class="level-3"></i> 8–12h</span><span><i class="level-4"></i> 12–16h</span><span><i class="level-5"></i> 16h+</span></div><div class="chart-legend"><span class="muted" id="overviewStudyChartAverage">Logged-day average · —</span></div>
         </article>
         <div class="section-heading"><div><p class="eyebrow">YOUR SYSTEM</p><h2>Track what matters</h2></div><span class="muted">Six parts of one journey</span></div>
         <div class="module-grid">
@@ -167,9 +167,9 @@
         <div class="page-heading"><p class="eyebrow">STUDY FOCUS</p><h1 id="studyTitle">Show up for your goals.</h1><p class="muted">Record focused study hours and look at the weekly pattern.</p></div>
         <div class="stats-grid three"><article class="stat-card task-open metric-stat-card" data-task-id="study" role="button" tabindex="0" aria-label="Open study details"><div class="stat-top"><span>Total hours logged</span><span class="mini-tag">ALL TIME ↗</span></div><div class="stat-value" id="allStudy">0 <small>hrs</small></div><div class="stat-foot"><span>Across recorded days</span></div></article><article class="stat-card task-open metric-stat-card" data-task-id="study" role="button" tabindex="0" aria-label="Open study details"><div class="stat-top"><span>Last 7 days total</span><span class="mini-tag">WEEK ↗</span></div><div class="stat-value" id="weekStudy">0 <small>hrs</small></div><div class="stat-foot"><span>Recorded study time</span></div></article><article class="stat-card task-open metric-stat-card" data-task-id="study" role="button" tabindex="0" aria-label="Open study details"><div class="stat-top"><span>7-day average</span><span class="mini-tag">PER LOGGED DAY ↗</span></div><div class="stat-value" id="studyAveragePage">— <small>hrs</small></div><div class="stat-foot"><span id="studyAverageDays">Based on recorded days</span></div><div class="stat-streak" id="studyPageStreakHealth"></div></article></div>
         <article class="panel study-chart-panel">
-          <div class="panel-heading"><div><p class="eyebrow">STUDY TREND</p><h2>Last 7 days</h2></div><span class="subtle-chip" id="studyChartCount">0 / 7 logged</span></div>
+          <div class="panel-heading study-chart-heading"><div><p class="eyebrow">STUDY TREND</p><h2>Last 7 days</h2><span class="study-target-note" id="studyDailyTarget">Daily target · 16 hrs</span></div><span class="subtle-chip" id="studyChartCount">0 / 7 logged</span></div>
           <div id="studyHoursChart" class="study-hours-chart" role="img" aria-label="Study hours over the last seven days"></div>
-          <div class="chart-legend"><span><i class="legend-dot sage"></i> Study hours logged</span><span class="muted" id="studyChartAverage">7-day average · —</span></div>
+          <div class="study-target-legend" aria-label="Study target progress colors"><span><i class="level-1"></i> 0–4h</span><span><i class="level-2"></i> 4–8h</span><span><i class="level-3"></i> 8–12h</span><span><i class="level-4"></i> 12–16h</span><span><i class="level-5"></i> 16h+</span></div><div class="chart-legend"><span class="muted" id="studyChartAverage">7-day average · —</span></div>
         </article>
         <article class="panel"><div class="panel-heading"><div><p class="eyebrow">STUDY HISTORY</p><h2>Recent study sessions</h2></div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Hours</th><th>Note</th></tr></thead><tbody id="studyTable"><tr><td colspan="3" class="empty-cell">Your study logs will appear here.</td></tr></tbody></table></div></article>
       </section>
@@ -211,8 +211,9 @@
         <label>Goal weight (kg)<input type="number" id="targetWeight" min="30" max="250" step="0.1" value="62" required></label>
         <label>Daily calorie target (kcal)<input type="number" id="targetCalories" min="500" max="10000" step="1" value="1550" required></label>
         <label>Daily protein target (g)<input type="number" id="targetProtein" min="10" max="500" step="1" value="80" required></label>
+        <label>Daily study target (hours)<input type="number" id="targetStudyHours" min="1" max="24" step="0.5" value="16" required></label>
       </div>
-      <p class="targets-note">Prefilled with your previous tracking values: 62 kg, 1,550 kcal and 80 g protein. You can change them anytime.</p>
+      <p class="targets-note">Prefilled with your tracking goals: 62 kg, 1,550 kcal, 80 g protein and 16 study hours per day. You can change them anytime.</p>
       <div class="dialog-actions"><button type="button" class="secondary-btn" id="cancelTargets">Cancel</button><button type="submit" class="primary-btn">Save targets</button></div>
     </form>
   </dialog>

@@ -37,6 +37,7 @@ async function start(){
     $("targetWeight").value=targets.goalWeightKg;
     $("targetCalories").value=targets.calorieTarget;
     $("targetProtein").value=targets.proteinTargetG;
+    $("targetStudyHours").value=targets.studyHoursTarget;
     targetsDialog.showModal();
   }
 
@@ -59,10 +60,11 @@ async function start(){
     const result=store.updateTargets({
       goalWeightKg:safeNum($("targetWeight").value),
       calorieTarget:safeNum($("targetCalories").value),
-      proteinTargetG:safeNum($("targetProtein").value)
+      proteinTargetG:safeNum($("targetProtein").value),
+      studyHoursTarget:safeNum($("targetStudyHours").value)
     });
     if(!result.ok){
-      toast("Enter valid targets before saving.");
+      toast("Enter valid weight, calorie, protein and study-hour targets before saving.");
       return;
     }
     closeTargetsDialog();

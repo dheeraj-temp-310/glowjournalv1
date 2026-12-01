@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/layout.css?v=20261201-overview-two-habit-snapshots-1" />
-  <link rel="stylesheet" href="css/components.css?v=20261201-pers-dev-haircare-2" />
+  <link rel="stylesheet" href="css/components.css?v=20261201-overview-metrics-1" />
   <link rel="stylesheet" href="css/motion.css?v=20261201-detail-ios-2" />
 </head>
 <body>
@@ -118,10 +118,14 @@
           <article class="panel habit-snapshot-panel"><div class="panel-heading"><div><p class="eyebrow">TODAY'S RHYTHM</p><h2>Habit snapshot</h2></div><span class="date-chip" id="snapshotDate">Today</span></div><div class="habit-list" id="habitSnapshot"><div class="empty-state compact">Your daily habits will appear here after your first log.</div></div></article>
           <article class="panel habit-snapshot-panel"><div class="panel-heading"><div><p class="eyebrow">LAST LOGGED</p><h2>Previous check-in</h2></div><span class="date-chip" id="lastSnapshotDate">—</span></div><div class="habit-list" id="lastHabitSnapshot"><div class="empty-state compact">Your previous daily check-in will appear here.</div></div></article>
         </div>
-        <article class="panel task-completion-panel task-completion-panel--weekly-only" aria-label="Task completion over the last seven days">
+        <article class="panel task-completion-panel task-completion-panel--weekly-only" aria-label="Task and metric monitoring over the last seven days">
           <div class="task-completion-week-topline" aria-live="polite">
-            <strong id="overviewTaskWeekCount">— / — completed</strong>
-            <strong id="overviewTaskWeekRateLabel">—% completed</strong>
+            <strong id="overviewTaskWeekCount">— / — tasks completed</strong>
+            <strong id="overviewTaskWeekRateLabel">—% task completion</strong>
+          </div>
+          <div class="task-completion-week-metrics" aria-live="polite">
+            <strong id="overviewTaskWeekMetricCount">— / — metrics logged</strong>
+            <span id="overviewTaskWeekMetricRate">—% logged</span>
           </div>
           <div id="overviewTaskWeekChart" class="task-completion-week-chart" aria-label="Task completion by day for the last seven days"></div>
           <div class="task-completion-week-foot" id="overviewTaskWeekFoot">Not-due tasks are excluded. Recurring tasks count once for each assigned day.</div>
@@ -323,6 +327,6 @@
     </form>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="js/main.js?v=20261201-pers-dev-haircare-2"></script>
+  <script type="module" src="js/main.js?v=20261201-overview-metrics-1"></script>
 </body>
 </html>

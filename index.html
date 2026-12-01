@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/layout.css?v=20261201-overview-two-habit-snapshots-1" />
-  <link rel="stylesheet" href="css/components.css?v=20261201-task-progress-week-only-1" />
+  <link rel="stylesheet" href="css/components.css?v=20261201-pers-dev-1" />
   <link rel="stylesheet" href="css/motion.css?v=20261201-detail-ios-2" />
 </head>
 <body>
@@ -23,6 +23,7 @@
         <a class="nav-link" href="#body" data-section="body"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 18.5h16"/><path d="M6.5 15.5 10 12l3 2 5-6"/><circle cx="18" cy="8" r="1.5"/></svg></span> Weight & nutrition</a>
         <a class="nav-link" href="#routines" data-section="routines"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5c2.5 3.1 6.5 6.3 6.5 10.1a6.5 6.5 0 1 1-13 0C5.5 9.8 9.5 6.6 12 3.5Z"/><path d="M9.5 14.5a2.7 2.7 0 0 0 2.7 2.7"/></svg></span> Hair & skincare</a>
         <a class="nav-link" href="#study" data-section="study"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5c2.9-1.2 5.6-.8 8 1.1 2.4-1.9 5.1-2.3 8-1.1v13c-2.9-1.2-5.6-.8-8 1.1-2.4-1.9-5.1-2.3-8-1.1z"/><path d="M12 6.6v13"/></svg></span> Study</a>
+        <a class="nav-link" href="#personal-development" data-section="personal-development"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4.5h9.5a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M8 4.5v11a4 4 0 0 1 4-4h5.5M9 8h5M9 11h2.5"/></svg></span> Pers. Dev.</a>
         <a class="nav-link" href="#supplements" data-section="supplements"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg></span> Supplements</a>
         <a class="nav-link" href="#weekly" data-section="weekly"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M8 3.5v4M16 3.5v4M4 9.5h16M8 13h2M13 13h3M8 16.5h2"/></svg></span> Weekly reviews</a>
       </nav>
@@ -199,6 +200,37 @@
           <div class="study-target-legend" id="studyTargetLegend" aria-label="Study target progress colors"><span><i class="level-1"></i> <4h</span><span><i class="level-2"></i> 4–<8h</span><span><i class="level-3"></i> 8–<12h</span><span><i class="level-4"></i> 12–<16h</span><span><i class="level-5"></i> ≥16h</span><span><i class="level-empty"></i> No entry</span></div><div class="chart-legend"><span class="muted" id="studyChartAverage">7-day average · —</span></div>
         </article>
         <article class="panel"><div class="panel-heading"><div><p class="eyebrow">STUDY HISTORY</p><h2>Recent study sessions</h2></div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Hours</th><th>Note</th></tr></thead><tbody id="studyTable"><tr><td colspan="3" class="empty-cell">Your study logs will appear here.</td></tr></tbody></table></div></article>
+      </section>
+
+      <section class="page-section hidden" id="personal-development" aria-labelledby="personalDevTitle">
+        <div class="page-heading">
+          <p class="eyebrow">PERSONAL DEVELOPMENT</p>
+          <h1 id="personalDevTitle">Build yourself, daily.</h1>
+          <p class="muted">Small daily practices, plus a timeline of your video diaries.</p>
+        </div>
+        <div class="personal-dev-grid">
+          <article class="panel personal-dev-practice-panel">
+            <div class="panel-heading personal-dev-panel-heading">
+              <div><p class="eyebrow">DAILY PRACTICE</p><h2>Practice checklist</h2><span class="muted small-text">Two small habits to repeat every day.</span></div>
+              <div class="personal-dev-date-control"><label for="personalDevDate">DAY</label><input id="personalDevDate" type="date" /></div>
+            </div>
+            <div class="personal-dev-progress-meta"><strong id="personalDevTaskCount">0 / 2 done</strong><span id="personalDevTaskProgressText">0 of 2 daily practices completed</span></div>
+            <div class="personal-dev-progress-track"><span id="personalDevTaskFill"></span></div>
+            <div class="personal-dev-task-list" id="personalDevTaskList">
+              <div class="empty-state compact">Loading your daily practices…</div>
+            </div>
+            <p class="personal-dev-save-note" id="personalDevSaveNote">Checks are saved on this device.</p>
+          </article>
+          <article class="panel personal-dev-diary-panel">
+            <div class="panel-heading personal-dev-panel-heading">
+              <div><p class="eyebrow">VIDEO DIARY</p><h2>Your daily video log</h2><span class="muted small-text">A dated collection of your YouTube diaries.</span></div>
+              <span class="subtle-chip" id="personalDevDiaryCount">Loading…</span>
+            </div>
+            <div class="personal-dev-diary-list" id="personalDevDiaryList">
+              <div class="empty-state compact">Loading your video diaries…</div>
+            </div>
+          </article>
+        </div>
       </section>
 
       <section class="page-section hidden" id="supplements" aria-labelledby="supplementsTitle">

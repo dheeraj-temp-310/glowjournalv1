@@ -211,7 +211,10 @@ function renderBodyTable(rows){
     :'<tr><td colspan="4" class="empty-cell">Daily logs will appear here.</td></tr>';
 }
 
-function renderStudyChart(rows){
+function renderStudyChart(rows,targets={}){
+  const chartId=targets.chart||"studyHoursChart";
+  const countId=targets.count||"studyChartCount";
+  const averageId=targets.average||"studyChartAverage";
   const today=todayISO();
   const byDate=new Map(rows.map(row=>[row.date,row]));
   const days=Array.from({length:7},(_,index)=>{
@@ -240,11 +243,11 @@ function renderStudyChart(rows){
       '<time datetime="'+day.date+'">'+dateLabel+'</time>'+
     '</div>';
   }).join("");
-  $("studyChartCount").textContent=logged.length+" / 7 days logged";
-  $("studyChartAverage").textContent=average===null
+  $(countId).textContent=logged.length+" / 7 days logged";
+  $(averageId).textContent=average===null
     ?"Logged-day average · —"
     :"Logged-day average · "+average.toFixed(1)+" hrs";
-  $("studyHoursChart").innerHTML=
+  $(chartId).innerHTML=
     '<div class="study-hours-chart__grid">'+bars+'</div>'+
     '<div class="study-hours-chart__footer"><span>'+total.toFixed(1)+' hrs total this week</span><span>'+(7-logged.length)+' days without an entry</span></div>';
 }
@@ -258,6 +261,7 @@ function renderStudy(data,rows){
   const sinceISO=shiftDate(todayISO(),-6);
   const weekRows=rows.filter(row=>row.date>=sinceISO&&row.date<=todayISO());
   renderStudyChart(rows);
+  renderStudyChart(rows,{chart:"overviewStudyHoursChart",count:"overviewStudyChartCount",average:"overviewStudyChartAverage"});
   $("weekStudy").innerHTML=weekRows.reduce((sum,row)=>sum+(row.studyHours||0),0).toFixed(1)+' <small>hrs</small>';
   const average=averageForField(weekRows,"studyHours");
   $("studyAveragePage").innerHTML=(average.average===null?"—":average.average.toFixed(1))+' <small>hrs/day</small>';

@@ -112,81 +112,12 @@ function taskIsAssigned(task,date,log){
   return true;
 }
 
-let taskCompletionViewMode="today";
-let latestTaskCompletionRows=[];
-let taskCompletionViewBound=false;
-
 function renderTaskCompletionChart(rows){
-  const chart=$("overviewTaskCompletionChart");
   const weekChart=$("overviewTaskWeekChart");
-  if(!chart||!weekChart)return;
-  latestTaskCompletionRows=rows;
+  if(!weekChart)return;
+
   const today=todayISO();
   const byDate=new Map(rows.map(row=>[row.date,row]));
-  const todayLog=byDate.get(today)||null;
-  const previousLog=rows.filter(row=>row.date<today).sort((a,b)=>a.date.localeCompare(b.date)).slice(-1)[0]||null;
-  const todayTab=$("overviewTaskTodayTab");
-  const lastTab=$("overviewTaskLastLoggedTab");
-
-  if(!taskCompletionViewBound){
-    todayTab?.addEventListener("click",()=>{
-      taskCompletionViewMode="today";
-      renderTaskCompletionChart(latestTaskCompletionRows);
-    });
-    lastTab?.addEventListener("click",()=>{
-      if(lastTab.disabled)return;
-      taskCompletionViewMode="last";
-      renderTaskCompletionChart(latestTaskCompletionRows);
-    });
-    taskCompletionViewBound=true;
-  }
-  if(taskCompletionViewMode==="last"&&!previousLog)taskCompletionViewMode="today";
-  if(todayTab){
-    todayTab.classList.toggle("is-active",taskCompletionViewMode==="today");
-    todayTab.setAttribute("aria-pressed",String(taskCompletionViewMode==="today"));
-  }
-  if(lastTab){
-    lastTab.disabled=!previousLog;
-    lastTab.classList.toggle("is-active",taskCompletionViewMode==="last");
-    lastTab.setAttribute("aria-pressed",String(taskCompletionViewMode==="last"));
-  }
-
-  const selectedLog=taskCompletionViewMode==="last"?previousLog:todayLog;
-  const selectedDate=selectedLog?.date||today;
-  const assigned=OVERVIEW_TASKS.filter(task=>taskIsAssigned(task,selectedDate,selectedLog));
-  const completed=assigned.filter(task=>getHabitStatus(selectedLog,task.key)==="completed").length;
-  const reported=assigned.filter(task=>["completed","not_completed","partial"].includes(getHabitStatus(selectedLog,task.key))).length;
-  const remaining=Math.max(0,assigned.length-completed);
-  const rate=assigned.length?Math.round(completed/assigned.length*100):0;
-  const dateLabel=new Date(selectedDate+"T12:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
-  const selectedModeLabel=taskCompletionViewMode==="last"?"Last logged":"Today";
-
-  $("overviewTaskCompletionTitle").textContent=taskCompletionViewMode==="last"?"Last logged task progress":"Today's task progress";
-  $("overviewTaskCompletionSubtitle").textContent=taskCompletionViewMode==="last"?"Assigned vs completed on the last logged day":"Assigned today vs completed today";
-  $("overviewTaskCompletionDate").textContent=dateLabel+" · "+selectedModeLabel;
-  $("overviewTasksAssignedLabel").textContent=taskCompletionViewMode==="last"?"Assigned on last logged day":"Assigned today";
-  $("overviewTasksCompletedLabel").textContent=taskCompletionViewMode==="last"?"Completed on last logged day":"Completed today";
-  $("overviewTasksAssigned").textContent=String(assigned.length);
-  $("overviewTasksCompleted").textContent=String(completed);
-  $("overviewTasksRate").textContent=rate+"%";
-  $("overviewTaskCompletionRate").textContent=rate+"% completed";
-  $("overviewTaskCompletionCount").textContent=completed+" / "+assigned.length+" completed";
-  $("overviewTaskCompletionFill").style.width=rate+"%";
-
-  const taskRows=OVERVIEW_TASKS.map(task=>{
-    const isAssigned=taskIsAssigned(task,selectedDate,selectedLog);
-    const status=isAssigned?getHabitStatus(selectedLog,task.key):"not_due";
-    const statusLabel={completed:"Completed",not_completed:"Not completed",partial:"Partial",not_due:"Not due",not_reported:"Not reported"}[status]||"Not reported";
-    const statusClass=status==="completed"?"taken":status==="not_completed"?"not-taken":status==="partial"?"partial":status==="not_due"?"not-due":"not-reported";
-    return '<button type="button" class="task-completion-row task-open" data-task-id="'+task.key+'" aria-label="Open '+escapeHTML(task.name)+' details">'+
-      '<span class="task-completion-row__name">'+escapeHTML(task.name)+'</span>'+
-      '<span class="status status-pill status-pill--'+statusClass+'">'+statusLabel+'</span>'+
-      '<span class="task-open-chevron" aria-hidden="true">↗</span>'+
-    '</button>';
-  }).join("");
-  chart.innerHTML='<div class="task-completion-task-grid">'+taskRows+'</div>'+
-    '<div class="task-completion-daily-footer"><span>'+assigned.length+' assigned '+(taskCompletionViewMode==="last"?"on last logged day":"today")+'</span><span>'+completed+' completed · '+remaining+' remaining</span><span>'+reported+' statuses reported</span></div>';
-
   const weekDays=Array.from({length:7},(_,index)=>{
     const date=shiftDate(today,index-6);
     const log=byDate.get(date)||null;
@@ -196,20 +127,13 @@ function renderTaskCompletionChart(rows){
     const percent=dayAssigned.length?Math.round(dayCompleted/dayAssigned.length*100):0;
     return {date,log,assigned:dayAssigned.length,completed:dayCompleted,reported:dayReported,percent};
   });
+
   const weekAssigned=weekDays.reduce((sum,day)=>sum+day.assigned,0);
   const weekCompleted=weekDays.reduce((sum,day)=>sum+day.completed,0);
   const weekReported=weekDays.reduce((sum,day)=>sum+day.reported,0);
   const weekLoggedDays=weekDays.filter(day=>!!day.log).length;
   const weekRate=weekAssigned?Math.round(weekCompleted/weekAssigned*100):0;
-  const weekStart=weekDays[0].date;
-  $("overviewTaskWeekRange").textContent=
-    new Date(weekStart+"T12:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"})+
-    " – "+
-    new Date(today+"T12:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"});
-  $("overviewTaskWeekAssigned").textContent=String(weekAssigned);
-  $("overviewTaskWeekCompleted").textContent=String(weekCompleted);
-  $("overviewTaskWeekRate").textContent=weekRate+"%";
-  $("overviewTaskWeekFill").style.width=weekRate+"%";
+
   $("overviewTaskWeekCount").textContent=weekCompleted+" / "+weekAssigned+" completed";
   $("overviewTaskWeekRateLabel").textContent=weekRate+"% completed";
   $("overviewTaskWeekFoot").textContent=weekLoggedDays+" of 7 days logged · "+weekReported+" of "+weekAssigned+" task statuses reported · Not-due tasks excluded";
@@ -226,63 +150,6 @@ function renderTaskCompletionChart(rows){
       '<span class="task-completion-week-day__log">'+(day.log?"Logged":"No log")+'</span>'+
     '</div>';
   }).join("");
-}
-function renderWeightChart(targetId,rows){
-  const element=$(targetId);
-  if(!element)return;
-  const points=rows.filter(row=>row.weightKg!=null).slice(-12);
-  element.classList.remove("chart-area--single");
-  if(!points.length){
-    element.innerHTML='<div class="empty-state">Your weight chart will grow as you add morning measurements.</div>';
-    return;
-  }
-  if(points.length===1){
-    element.classList.add("chart-area--single");
-    element.innerHTML=
-      '<div class="single-measurement">'+
-        '<span class="single-measurement__label">Latest measurement</span>'+
-        '<strong>'+Number(points[0].weightKg).toFixed(1)+' <small>kg</small></strong>'+
-        '<span class="single-measurement__date">'+formatDate(points[0].date)+'</span>'+
-      '</div>';
-    return;
-  }
-  const values=points.map(point=>Number(point.weightKg));
-  const min=Math.min(...values)-1;
-  const max=Math.max(...values)+1;
-  const width=640,height=190,pad=24;
-  const coordinates=values.map((value,index)=>({
-    x:pad+index*(width-2*pad)/(values.length-1),
-    y:height-pad-(value-min)/(max-min)*(height-2*pad)
-  }));
-  const path=coordinates.reduce((result,point,index)=>{
-    if(index===0)return "M"+point.x+","+point.y;
-    const previous=coordinates[index-1];
-    const before=coordinates[index-2]||previous;
-    const next=coordinates[index+1]||point;
-    const c1x=previous.x+(point.x-before.x)/6;
-    const c1y=previous.y+(point.y-before.y)/6;
-    const c2x=point.x-(next.x-previous.x)/6;
-    const c2y=point.y-(next.y-previous.y)/6;
-    return result+" C "+c1x+","+c1y+" "+c2x+","+c2y+" "+point.x+","+point.y;
-  },"");
-  const area=path+" L "+coordinates[coordinates.length-1].x+","+(height-pad)+" L "+coordinates[0].x+","+(height-pad)+" Z";
-  const grid=[pad,(height+pad)/2,height-pad].map(y=>'<line class="chart-grid" x1="'+pad+'" y1="'+y+'" x2="'+(width-pad)+'" y2="'+y+'"/>').join("");
-  const dots=coordinates.map((point,index)=>
-    '<circle class="chart-point" cx="'+point.x+'" cy="'+point.y+'" r="4.5"><title>'+points[index].weightKg+' kg · '+points[index].date+'</title></circle>'
-  ).join("");
-  const labels=points.map((point,index)=>
-    '<text class="chart-label" x="'+coordinates[index].x+'" y="'+(height-2)+'" text-anchor="middle">'+
-    new Date(point.date+"T12:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"})+'</text>'
-  ).join("");
-  const gradientId=targetId+"-gradient";
-  element.innerHTML=
-    '<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Weight trend chart">'+
-      '<defs><linearGradient id="'+gradientId+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--color-chart-fill)" stop-opacity=".34"/><stop offset="100%" stop-color="var(--color-chart-fill)" stop-opacity="0"/></linearGradient></defs>'+
-      grid+
-      '<path class="chart-area-fill" d="'+area+'" style="fill:url(#'+gradientId+')"/>'+
-      '<path class="chart-line" d="'+path+'"/>'+
-      dots+labels+
-    '</svg>';
 }
 
 function renderStats(data,rows){

@@ -1,6 +1,6 @@
 import {loadData,todayISO} from "./data.js";
 import {createLogStore} from "./store.js";
-import {renderDashboard} from "./render.js";
+import {renderDashboard} from "./render.js?v=20261201-average-contrast-1";
 import {initNavigation} from "./nav.js";
 import {initPresentationFX} from "./fx.js";
 import {isVitaminDScheduledDate} from "./supplements.js";

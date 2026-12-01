@@ -1,13 +1,56 @@
 const STORE="glowJournalDailyLogsV1";
+const TARGET_STORE="glowJournalTargetsV1";
+const DEFAULT_TARGETS={
+  goalWeightKg:62,
+  calorieTarget:1550,
+  proteinTargetG:80
+};
+
+function validTarget(value,min,max){
+  const number=Number(value);
+  return Number.isFinite(number)&&number>=min&&number<=max?number:null;
+}
 
 export function createLogStore(data){
   let localLogs=[];
+  let localTargets={};
   try{
     localLogs=JSON.parse(localStorage.getItem(STORE)||"[]");
     if(!Array.isArray(localLogs))localLogs=[];
   }catch{
     localLogs=[];
   }
+  try{
+    const saved=JSON.parse(localStorage.getItem(TARGET_STORE)||"{}");
+    if(saved&&typeof saved==="object")localTargets=saved;
+  }catch{
+    localTargets={};
+  }
+
+  function getTargets(){
+    return {
+      goalWeightKg:validTarget(localTargets.goalWeightKg??data.profile.goalWeightKg??DEFAULT_TARGETS.goalWeightKg,30,250)??DEFAULT_TARGETS.goalWeightKg,
+      calorieTarget:validTarget(localTargets.calorieTarget??data.profile.calorieTarget??DEFAULT_TARGETS.calorieTarget,500,10000)??DEFAULT_TARGETS.calorieTarget,
+      proteinTargetG:validTarget(localTargets.proteinTargetG??data.profile.proteinTargetG??DEFAULT_TARGETS.proteinTargetG,10,500)??DEFAULT_TARGETS.proteinTargetG
+    };
+  }
+
+  function updateTargets(next){
+    const targets={
+      goalWeightKg:validTarget(next.goalWeightKg,30,250),
+      calorieTarget:validTarget(next.calorieTarget,500,10000),
+      proteinTargetG:validTarget(next.proteinTargetG,10,500)
+    };
+    if(Object.values(targets).some(value=>value===null)){
+      return {ok:false,error:new Error("Enter valid weight, calorie and protein targets.")};
+    }
+    localTargets=targets;
+    Object.assign(data.profile,targets);
+    localStorage.setItem(TARGET_STORE,JSON.stringify(localTargets));
+    return {ok:true,targets:getTargets()};
+  }
+
+  Object.assign(data.profile,getTargets());
 
   function save(){
     localStorage.setItem(STORE,JSON.stringify(localLogs));
@@ -28,7 +71,7 @@ export function createLogStore(data){
 
   function exportBackup(){
     const backup={
-      profile:data.profile,
+      profile:{...data.profile,...getTargets()},
       dailyLogs:allLogs(),
       weeklyReports:data.weeklyReports||[],
       exportedAt:new Date().toISOString()
@@ -47,6 +90,14 @@ export function createLogStore(data){
       if(!Array.isArray(backup.dailyLogs))throw new Error("Invalid backup");
       localLogs=backup.dailyLogs;
       save();
+      if(backup.profile){
+        const result=updateTargets({
+          goalWeightKg:backup.profile.goalWeightKg??getTargets().goalWeightKg,
+          calorieTarget:backup.profile.calorieTarget??backup.profile.calorieTargetKcal??getTargets().calorieTarget,
+          proteinTargetG:backup.profile.proteinTargetG??getTargets().proteinTargetG
+        });
+        if(!result.ok)throw result.error;
+      }
       return {ok:true};
     }catch(error){
       return {ok:false,error};
@@ -57,6 +108,8 @@ export function createLogStore(data){
     allLogs,
     upsert,
     save,
+    getTargets,
+    updateTargets,
     exportBackup,
     importBackup
   };

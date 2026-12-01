@@ -95,50 +95,72 @@ function taskStreak(taskId,logs){
   return getHabitStreakHealth(logs,taskId);
 }
 
-function streakSummaryMarkup(streak){
-  return '<span class="streak-health-chip streak-health--'+streak.health.key+'">'+streak.health.label+'</span>';
+function streakPanelMarkup(streak,taskId){
+  const circumference=226.2;
+  const progress=Math.min(1,streak.current/7);
+  const offset=(circumference*(1-progress)).toFixed(1);
+  const focus=metricConfig(taskId)?"Logging rhythm":taskId==="vitaminD"?"Scheduled-dose rhythm":"Habit rhythm";
+  const healthText={
+    strong:"You have a steady rhythm. Keep the pattern going.",
+    growing:"Your consistency is taking shape. Keep showing up.",
+    building:"A couple of check-ins are in. Build on them.",
+    paused:"Your previous streak is still part of your progress. Start a fresh run.",
+    "not-started":"Your first completed check-in will start the streak."
+  }[streak.health.key];
+  return '<article class="task-streak-panel task-streak-panel--'+streak.health.key+'">'+
+    '<div class="task-streak-ring" role="img" aria-label="'+streak.current+' day current streak. Best streak '+streak.best+' days.">'+
+      '<svg viewBox="0 0 100 100" aria-hidden="true">'+
+        '<circle class="task-streak-ring-track" cx="50" cy="50" r="36"/>'+
+        '<circle class="task-streak-ring-progress" cx="50" cy="50" r="36" style="stroke-dasharray:'+circumference+';stroke-dashoffset:'+offset+'"/>'+
+      '</svg>'+
+      '<div class="task-streak-ring-center"><strong>'+streak.current+'</strong><span>DAY STREAK</span></div>'+
+    '</div>'+
+    '<div class="task-streak-copy">'+
+      '<span class="task-streak-eyebrow">'+focus+'</span>'+
+      '<div class="task-streak-title-row"><h2>'+streak.health.label+'</h2><span class="streak-health-chip streak-health--'+streak.health.key+'">'+streak.health.label+'</span></div>'+
+      '<p>'+healthText+'</p>'+
+      '<div class="task-streak-meta">'+
+        '<div><span>Current streak</span><strong>'+formatStreakCount(streak.current)+'</strong></div>'+
+        '<div><span>Personal best</span><strong>'+formatStreakCount(streak.best)+'</strong></div>'+
+        '<div><span>Total completed</span><strong>'+streak.completedCount+'</strong></div>'+
+      '</div>'+
+    '</div>'+
+  '</article>';
 }
 
 function renderSummary(taskId,logs){
   const metric=metricConfig(taskId);
+  let cells;
   if(metric){
     const values=metricValues(taskId,logs);
     const week=metricWeek(taskId,logs).filter(day=>day.value!==null);
     const latest=values[values.length-1]||null;
     const average=week.length?week.reduce((sum,day)=>sum+day.value,0)/week.length:null;
-    const streak=taskStreak(taskId,logs);
-    const cells=[
+    cells=[
       ["Latest recorded",latest?formatMetric(latest.value,metric):"—"],
       ["7-day average",average===null?"—":formatMetric(average,metric)],
-      ["Days with entries",week.length+" of 7 days"],
-      ["Current streak",formatStreakCount(streak.current)],
-      ["Best streak",formatStreakCount(streak.best)],
-      ["Streak health",streak.health.label]
+      ["Days with entries",week.length+" of 7 days"]
     ];
-    $("taskDetailSummary").innerHTML=cells.map(([label,value])=>
-      '<article class="task-summary-card"><span>'+label+'</span><strong>'+escapeHTML(value)+'</strong>'+(label==="Streak health"?streakSummaryMarkup(streak):"")+'</article>'
-    ).join("");
-    return;
+  }else{
+    const completed=latestCompleted(taskId,logs);
+    const taskLogs=logs.filter(log=>{
+      if(taskId==="vitaminD"&&!isVitaminDScheduledDate(log.date))return false;
+      const status=getHabitStatus(log,taskId);
+      return status==="completed"||status==="not_completed"||status==="partial";
+    });
+    const next=taskId==="vitaminD"?getNextDose(logs):null;
+    cells=[
+      ["Last completed",completed?formatDate(completed):"—"],
+      ["Recorded days",String(taskLogs.length)],
+      [taskId==="vitaminD"?"Next scheduled dose":"Future schedule",taskId==="vitaminD"?(next?formatDate(next):"Schedule complete"):"Not configured"]
+    ];
   }
-  const completed=latestCompleted(taskId,logs);
-  const taskLogs=logs.filter(log=>{
-    if(taskId==="vitaminD"&&!isVitaminDScheduledDate(log.date))return false;
-    const status=getHabitStatus(log,taskId);
-    return status==="completed"||status==="not_completed"||status==="partial";
-  });
-  const next=taskId==="vitaminD"?getNextDose(logs):null;
   const streak=taskStreak(taskId,logs);
-  const cells=[
-    ["Last completed",completed?formatDate(completed):"—"],
-    ["Current streak",formatStreakCount(streak.current)],
-    ["Best streak",formatStreakCount(streak.best)],
-    ["Streak health",streak.health.label],
-    ["Recorded days",String(taskLogs.length)],
-    [taskId==="vitaminD"?"Next scheduled dose":"Future schedule",taskId==="vitaminD"?(next?formatDate(next):"Schedule complete"):"Not configured"]
-  ];
-  $("taskDetailSummary").innerHTML=cells.map(([label,value])=>
-    '<article class="task-summary-card"><span>'+label+'</span><strong>'+escapeHTML(value)+'</strong>'+(label==="Streak health"?streakSummaryMarkup(streak):"")+'</article>'
-  ).join("");
+  $("taskDetailSummary").innerHTML=
+    '<div class="task-summary-primary">'+cells.map(([label,value],index)=>
+      '<article class="task-summary-card task-summary-card--'+index+'"><span>'+label+'</span><strong>'+escapeHTML(value)+'</strong></article>'
+    ).join("")+'</div>'+
+    streakPanelMarkup(streak,taskId);
 }
 
 function renderMetricSevenDayVisual(taskId,logs){

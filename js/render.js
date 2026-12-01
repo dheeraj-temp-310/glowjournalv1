@@ -72,8 +72,23 @@ function snapshotLabel(status){
   })[status]||"Not reported";
 }
 
+function renderHabitSnapshot(listId,dateId,date,log,emptyText){
+  const dateElement=$(dateId);
+  const listElement=$(listId);
+  dateElement.textContent=log?formatDate(log.date):"—";
+  if(!log){
+    listElement.innerHTML='<div class="empty-state compact">'+escapeHTML(emptyText)+'</div>';
+    return;
+  }
+  listElement.innerHTML=habitSnapshotItems(log).map(([name,key,status])=>{
+    const statusClass=status==="completed"?"taken":status==="not_completed"?"not-taken":status==="partial"?"partial":status==="not_due"?"not-due":"not-reported";
+    return '<button type="button" class="habit-item task-open" data-task-id="'+key+'" aria-label="Open '+name+' details"><span>'+name+'</span><span class="status status-pill--'+statusClass+'">'+snapshotLabel(status)+'</span><span class="task-open-chevron" aria-hidden="true">↗</span></button>';
+  }).join("");
+}
+
 function renderWeightChart(targetId,rows){
   const element=$(targetId);
+  if(!element)return;
   const points=rows.filter(row=>row.weightKg!=null).slice(-12);
   element.classList.remove("chart-area--single");
   if(!points.length){
@@ -212,7 +227,8 @@ function renderStats(data,rows){
   const gymReported=gymWeek.filter(status=>status==="completed"||status==="not_completed").length;
   $("bodyGymWeekSummary").textContent=gymCompleted+" sessions · "+gymReported+"/6 logged · Sun off";
   $("weightDelta").textContent=goal===null?"Goal not set":"Goal: "+goal+" kg";
-  $("weightChartGoalLegend").textContent=goal===null?"Goal not set":"Goal: "+goal+" kg";
+  const weightGoalLegend=$("weightChartGoalLegend");
+  if(weightGoalLegend)weightGoalLegend.textContent=goal===null?"Goal not set":"Goal: "+goal+" kg";
   $("bodyWeightGoalLabel").textContent=goal===null?"Goal not set":"Goal: "+goal+" kg";
   $("weightProgress").style.width=progress+"%";
   $("weightProgressText").textContent=weight===null
@@ -258,14 +274,11 @@ function renderStats(data,rows){
   $("studyCaption").textContent=studyPercent===null?"No study entries in the last 7 days":studyPercent+"% of 16-hour target · 7-day average";
   $("bodyCaloriesTargetCaption").textContent=bodyCaloriePercent===null?"No entry for latest logged day":bodyCaloriePercent+"% of daily target";
   $("bodyProteinTargetCaption").textContent=bodyProteinPercent===null?"No entry for latest logged day":bodyProteinPercent+"% of daily target";
-  $("snapshotDate").textContent=day?formatDate(day.date):formatDate(todayISO());
-
-  $("habitSnapshot").innerHTML=day
-    ?habitSnapshotItems(day).map(([name,key,status])=>{
-      const statusClass=status==="completed"?"taken":status==="not_completed"?"not-taken":status==="partial"?"partial":status==="not_due"?"not-due":"not-reported";
-      return '<button type="button" class="habit-item task-open" data-task-id="'+key+'" aria-label="Open '+name+' details"><span>'+name+'</span><span class="status status-pill--'+statusClass+'">'+snapshotLabel(status)+'</span><span class="task-open-chevron" aria-hidden="true">↗</span></button>';
-    }).join("")
-    :'<div class="empty-state compact">Your daily habits will appear here after your first log.</div>';
+  const todayDate=todayISO();
+  const todayLog=rows.find(row=>row.date===todayDate)||null;
+  const previousLog=rows.filter(row=>row.date<todayDate).sort((a,b)=>a.date.localeCompare(b.date)).slice(-1)[0]||null;
+  renderHabitSnapshot("habitSnapshot","snapshotDate",todayDate,todayLog,"No habits logged today yet.");
+  renderHabitSnapshot("lastHabitSnapshot","lastSnapshotDate",previousLog?.date||null,previousLog,"No previous check-in yet.");
 }
 
 function renderBodyTable(rows){

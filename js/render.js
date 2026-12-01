@@ -189,6 +189,7 @@ function renderStats(data,rows){
   $("bodyPullupsDate").textContent=latestPullupsRow?"Logged "+formatDate(latestPullupsRow.date):"No pull-ups logged yet";
   const creatineStatus=latestCreatineRow?getHabitStatus(latestCreatineRow,"creatine"):"not_reported";
   const creatineStatusLabel=creatineStatus==="completed"?"Taken":creatineStatus==="not_completed"?"Not taken":creatineStatus==="partial"?"Partial":"Not reported";
+  $("bodyCreatineValue").className="stat-value stat-status-value "+(creatineStatus==="completed"?"is-taken":creatineStatus==="not_completed"?"is-missed":"is-neutral");
   $("bodyCreatineValue").textContent=creatineStatusLabel;
   $("bodyCreatineStatusDate").textContent=latestCreatineRow?"Logged "+formatDate(latestCreatineRow.date):"No Creatine entry yet";
   const weekStart=shiftDate(todayISO(),-6);
@@ -196,6 +197,7 @@ function renderStats(data,rows){
   const creatineTaken=creatineWeek.filter(status=>status==="completed").length;
   $("bodyCreatineWeekSummary").textContent="7D · "+creatineTaken+"/"+creatineWeek.length+" logged as taken";
   const gymStatus=latestGymRow?getHabitStatus(latestGymRow,"gym"):"not_reported";
+  $("bodyGymValue").className="stat-value stat-status-value "+(gymStatus==="completed"?"is-taken":gymStatus==="not_completed"?"is-missed":gymStatus==="not_due"?"is-rest":"is-neutral");
   $("bodyGymValue").textContent=gymStatus==="completed"?"Done":gymStatus==="not_completed"?"Missed":gymStatus==="not_due"?"Rest day":"—";
   $("bodyGymStatusDate").textContent=latestGymRow?"Logged "+formatDate(latestGymRow.date):"No gym entry yet";
   const gymWeek=Array.from({length:7},(_,i)=>shiftDate(todayISO(),i-6)).map(date=>{

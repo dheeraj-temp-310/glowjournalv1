@@ -121,7 +121,7 @@ export function initPersonalDevelopment({getLogs=()=>[],upsert=()=>{},onChange=(
     }).join("");
   }
 
-  fetch("./data/personal-development.json?v=20261201-render-recovery-1",{cache:"no-store"})
+  fetch("./data/personal-development.json?v=20261201-pers-dev-clean-3",{cache:"no-store"})
     .then(response=>{
       if(!response.ok)throw new Error("Could not load the public video diary list.");
       return response.json();

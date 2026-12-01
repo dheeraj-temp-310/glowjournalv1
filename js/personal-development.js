@@ -46,11 +46,17 @@ export function initPersonalDevelopment({getLogs=()=>[],upsert=()=>{},onChange=(
     practiceList.innerHTML=PRACTICE_TASKS.map(task=>{
       const status=getHabitStatus(log,task.key);
       const checked=status==="completed";
-      const statusLabel=checked?"Completed":status==="not_completed"?"Not completed":status==="partial"?"Partial":"Not checked";
+      const statusMeta={
+        completed:{label:"Completed",mark:"✓",className:"is-complete"},
+        not_completed:{label:"Not completed",mark:"×",className:"is-missed"},
+        partial:{label:"Partial",mark:"½",className:"is-partial"},
+        not_due:{label:"Not due",mark:"–",className:"is-not-due"},
+        not_reported:{label:"Not logged",mark:"·",className:"is-unreported"}
+      }[status]||{label:"Not logged",mark:"·",className:"is-unreported"};
       return '<label class="check personal-dev-practice-check'+(checked?' is-complete':'')+'">'+
         '<input type="checkbox" name="'+task.key+'" data-personal-dev-habit="'+task.key+'" '+(checked?'checked':'')+'>'+
         '<span class="personal-dev-practice-copy"><strong>'+escapeHTML(task.title)+'</strong><small>'+escapeHTML(task.detail)+'</small></span>'+
-        '<span class="personal-dev-practice-status">'+statusLabel+'</span>'+
+        '<span class="personal-dev-practice-status '+statusMeta.className+'"><i aria-hidden="true">'+statusMeta.mark+'</i><span>'+statusMeta.label+'</span></span>'+
       '</label>';
     }).join("");
     const completed=PRACTICE_TASKS.filter(task=>getHabitStatus(log,task.key)==="completed").length;
@@ -89,9 +95,7 @@ export function initPersonalDevelopment({getLogs=()=>[],upsert=()=>{},onChange=(
       .filter(entry=>entry&&isValidDate(entry.date)&&typeof entry.title==="string"&&getYouTubeVideo(entry))
       .sort((a,b)=>b.date.localeCompare(a.date));
 
-    const samples=videos.filter(entry=>entry.sample===true).length;
-    diaryCount.textContent=videos.length+" "+(videos.length===1?"video":"videos")+
-      (samples?" · "+samples+" samples":"");
+    diaryCount.textContent=videos.length+" "+(videos.length===1?"video":"videos");
 
     if(!videos.length){
       diaryList.innerHTML='<div class="personal-dev-empty"><span class="personal-dev-empty__icon">▶</span><strong>Your video diary starts here.</strong><p>Send me a YouTube link with its date, and I’ll add it to this timeline.</p></div>';
@@ -101,18 +105,17 @@ export function initPersonalDevelopment({getLogs=()=>[],upsert=()=>{},onChange=(
     diaryList.innerHTML=videos.map(entry=>{
       const video=getYouTubeVideo(entry);
       const title=entry.title.trim()||"Daily video diary";
-      const sample=entry.sample===true;
-      const label=sample?"TEST SAMPLE":"VIDEO DIARY";
+      const label="VIDEO DIARY";
       return '<a class="personal-dev-video-card" href="'+escapeHTML(video.url)+'" target="_blank" rel="noopener noreferrer">'+
         '<div class="personal-dev-video-thumb">'+
           '<div class="personal-dev-video-thumb__fallback" aria-hidden="true">▶</div>'+
           '<img src="https://i.ytimg.com/vi/'+video.videoId+'/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" onerror="this.style.display=\'none\'">'+
           '<span class="personal-dev-video-thumb__play" aria-hidden="true">▶</span>'+
-          '<span class="personal-dev-video-thumb__badge'+(sample?" is-sample":"")+'">'+label+'</span>'+
+          '<span class="personal-dev-video-thumb__badge">'+label+'</span>'+
         '</div>'+
         '<div class="personal-dev-video-copy">'+
           '<strong>'+escapeHTML(title)+'</strong>'+
-          '<span><time datetime="'+entry.date+'">'+escapeHTML(formatDate(entry.date))+'</time><span>·</span><span>'+(sample?"Example video":"Your video diary")+'</span></span>'+
+          '<span><time datetime="'+entry.date+'">'+escapeHTML(formatDate(entry.date))+'</time><span>·</span><span>'+"Your video diary"+'</span></span>'+
         '</div>'+
       '</a>';
     }).join("");

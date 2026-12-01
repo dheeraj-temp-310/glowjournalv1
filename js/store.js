@@ -97,7 +97,8 @@ export function createLogStore(data){
         const result=updateTargets({
           goalWeightKg:backup.profile.goalWeightKg??getTargets().goalWeightKg,
           calorieTarget:backup.profile.calorieTarget??backup.profile.calorieTargetKcal??getTargets().calorieTarget,
-          proteinTargetG:backup.profile.proteinTargetG??getTargets().proteinTargetG
+          proteinTargetG:backup.profile.proteinTargetG??getTargets().proteinTargetG,
+          studyHoursTarget:backup.profile.studyHoursTarget??getTargets().studyHoursTarget
         });
         if(!result.ok)throw result.error;
       }

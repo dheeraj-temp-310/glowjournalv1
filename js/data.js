@@ -9,6 +9,7 @@ const HABIT_ALIASES={
   dermaRoller:["dermaRoller","skinTool"],
   lipCare:["gheeLips","lipCare"],
   vitaminB12:["b12","supplementA"],
+  creatine:["creatine"],
   vitaminD:["vitaminD","scheduledSupplement"]
 };
 
@@ -79,6 +80,8 @@ export async function loadData(){
         proteinG:item.proteinG??null,
         studyHours:item.studyHours??null,
         sleepHours:item.sleepHours??null,
+        pushups:item.pushups??null,
+        pullups:item.pullups??null,
         notes:item.notes||"",
         habits:{
           faceWash:normalizeStatus(item.habits?.faceWash),
@@ -90,6 +93,7 @@ export async function loadData(){
           dermaRoller:normalizeStatus(item.habits?.dermaRoller),
           gheeLips:normalizeStatus(item.habits?.gheeLips),
           b12:normalizeStatus(item.habits?.b12),
+          creatine:normalizeStatus(item.habits?.creatine),
           vitaminD:normalizeStatus(item.habits?.vitaminD??item.habits?.scheduledSupplement)
         }
       })):[],

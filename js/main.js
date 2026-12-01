@@ -4,7 +4,7 @@ import {renderDashboard} from "./render.js?v=20261201-streak-health-1";
 import {initNavigation} from "./nav.js";
 import {initPresentationFX} from "./fx.js";
 import {isVitaminDScheduledDate} from "./supplements.js?v=20261201-streak-health-1";
-import {initTaskDetails} from "./task-detail.js?v=20261201-streak-health-1";
+import {initTaskDetails} from "./task-detail.js?v=20261201-detail-ios-2";
 
 const $=id=>document.getElementById(id);
 const safeNum=value=>value===""||value==null?null:Number(value);

@@ -57,6 +57,7 @@ function habitSnapshotItems(log){
     ["Lip care","lipCare",getHabitStatus(log,"lipCare")],
     ["Vitamin B12","vitaminB12",getHabitStatus(log,"vitaminB12")],
     ["Creatine","creatine",getHabitStatus(log,"creatine")],
+    ["Gym","gym",getHabitStatus(log,"gym")],
     ["Vitamin D","vitaminD",getHabitStatus(log,"vitaminD")]
   ];
 }
@@ -136,6 +137,8 @@ function renderStats(data,rows){
   const latestProteinRow=rows.slice().reverse().find(row=>row.proteinG!==null&&row.proteinG!==undefined);
   const latestPushupsRow=rows.slice().reverse().find(row=>row.pushups!==null&&row.pushups!==undefined);
   const latestPullupsRow=rows.slice().reverse().find(row=>row.pullups!==null&&row.pullups!==undefined);
+  const latestCreatineRow=rows.slice().reverse().find(row=>["completed","not_completed","partial"].includes(getHabitStatus(row,"creatine")))||null;
+  const latestGymRow=rows.slice().reverse().find(row=>["completed","not_completed","partial"].includes(getHabitStatus(row,"gym")))||null;
   const goal=data.profile.goalWeightKg??62;
   const start=data.profile.startingWeightKg??null;
   const calorieTarget=data.profile.calorieTarget??1550;
@@ -147,7 +150,9 @@ function renderStats(data,rows){
     protein:getMetricStreakHealth(rows,"proteinG"),
     study:getMetricStreakHealth(rows,"studyHours"),
     pushups:getMetricStreakHealth(rows,"pushups"),
-    pullups:getMetricStreakHealth(rows,"pullups")
+    pullups:getMetricStreakHealth(rows,"pullups"),
+    creatine:getMetricStreakHealth(rows,"creatine"),
+    gym:getMetricStreakHealth(rows,"gym")
   };
   setStreakHealth("weightStreakHealth",streaks.weight);
   setStreakHealth("calorieStreakHealth",streaks.calories);
@@ -158,6 +163,8 @@ function renderStats(data,rows){
   setStreakHealth("bodyProteinStreakHealth",streaks.protein);
   setStreakHealth("bodyPushupsStreakHealth",streaks.pushups);
   setStreakHealth("bodyPullupsStreakHealth",streaks.pullups);
+  setStreakHealth("bodyCreatineStreakHealth",getMetricStreakHealth(rows,"creatine"));
+  setStreakHealth("bodyGymStreakHealth",streaks.gym);
   $("weightAverage7d").textContent=averageLabel("7-day average",averages.weight,"kg",1);
   $("calorieAverage7d").textContent=averageLabel("7-day average",averages.calories,"kcal",0);
   $("proteinAverage7d").textContent=averageLabel("7-day average",averages.protein,"g",1);
@@ -180,11 +187,24 @@ function renderStats(data,rows){
   $("bodyProteinDate").textContent=latestProteinRow?"Logged "+formatDate(latestProteinRow.date):"No protein logged yet";
   $("bodyPushupsDate").textContent=latestPushupsRow?"Logged "+formatDate(latestPushupsRow.date):"No push-ups logged yet";
   $("bodyPullupsDate").textContent=latestPullupsRow?"Logged "+formatDate(latestPullupsRow.date):"No pull-ups logged yet";
-  const creatineStatus=getHabitStatus(day,"creatine");
-  const creatineStatusClass=creatineStatus==="completed"?"taken":creatineStatus==="not_completed"?"not-taken":creatineStatus==="partial"?"partial":creatineStatus==="not_due"?"not-due":"not-reported";
-  $("bodyCreatineStatus").className="status status-pill status-pill--"+creatineStatusClass;
-  $("bodyCreatineStatus").textContent=snapshotLabel(creatineStatus);
-  $("bodyCreatineStatusDate").textContent=day?"Latest log · "+formatDate(day.date):"No daily log yet";
+  const creatineStatus=latestCreatineRow?getHabitStatus(latestCreatineRow,"creatine"):"not_reported";
+  const creatineStatusLabel=creatineStatus==="completed"?"Taken":creatineStatus==="not_completed"?"Not taken":creatineStatus==="partial"?"Partial":"Not reported";
+  $("bodyCreatineValue").textContent=creatineStatusLabel;
+  $("bodyCreatineStatusDate").textContent=latestCreatineRow?"Logged "+formatDate(latestCreatineRow.date):"No Creatine entry yet";
+  const weekStart=shiftDate(todayISO(),-6);
+  const creatineWeek=rows.filter(row=>row.date>=weekStart&&row.date<=todayISO()).map(row=>getHabitStatus(row,"creatine")).filter(status=>status==="completed"||status==="not_completed");
+  const creatineTaken=creatineWeek.filter(status=>status==="completed").length;
+  $("bodyCreatineWeekSummary").textContent="7D · "+creatineTaken+"/"+creatineWeek.length+" logged as taken";
+  const gymStatus=latestGymRow?getHabitStatus(latestGymRow,"gym"):"not_reported";
+  $("bodyGymValue").textContent=gymStatus==="completed"?"Done":gymStatus==="not_completed"?"Missed":gymStatus==="not_due"?"Rest day":"—";
+  $("bodyGymStatusDate").textContent=latestGymRow?"Logged "+formatDate(latestGymRow.date):"No gym entry yet";
+  const gymWeek=Array.from({length:7},(_,i)=>shiftDate(todayISO(),i-6)).map(date=>{
+    if(new Date(date+"T12:00:00").getDay()===0)return "not_due";
+    return getHabitStatus(rows.find(row=>row.date===date),"gym");
+  });
+  const gymCompleted=gymWeek.filter(status=>status==="completed").length;
+  const gymReported=gymWeek.filter(status=>status==="completed"||status==="not_completed").length;
+  $("bodyGymWeekSummary").textContent=gymCompleted+" sessions · "+gymReported+"/6 logged · Sun off";
   $("weightDelta").textContent=goal===null?"Goal not set":"Goal: "+goal+" kg";
   $("weightChartGoalLegend").textContent=goal===null?"Goal not set":"Goal: "+goal+" kg";
   $("bodyWeightGoalLabel").textContent=goal===null?"Goal not set":"Goal: "+goal+" kg";
@@ -227,8 +247,8 @@ function renderStats(data,rows){
 
 function renderBodyTable(rows){
   $("bodyTable").innerHTML=rows.length
-    ?rows.slice().reverse().map(row=>'<tr><td>'+formatDate(row.date)+'</td><td>'+(row.weightKg??"—")+' kg</td><td>'+(row.caloriesKcal??"—")+'</td><td>'+(row.proteinG??"—")+' g</td><td>'+(row.pushups??"—")+'</td><td>'+(row.pullups??"—")+'</td></tr>').join("")
-    :'<tr><td colspan="6" class="empty-cell">Daily logs will appear here.</td></tr>';
+    ?rows.slice().reverse().map(row=>'<tr><td>'+formatDate(row.date)+'</td><td>'+(row.weightKg??"—")+' kg</td><td>'+(row.caloriesKcal??"—")+'</td><td>'+(row.proteinG??"—")+' g</td><td>'+(row.pushups??"—")+'</td><td>'+(row.pullups??"—")+'</td><td>'+snapshotLabel(getHabitStatus(row,"gym"))+'</td></tr>').join("")
+    :'<tr><td colspan="7" class="empty-cell">Daily logs will appear here.</td></tr>';
 }
 
 function renderStudyChart(rows,targets={}){

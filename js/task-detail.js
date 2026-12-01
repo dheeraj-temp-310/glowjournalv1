@@ -14,6 +14,8 @@ const TASKS={
   vitaminB12:{name:"Vitamin B12",category:"Supplement",description:"Your Vitamin B12 check-ins and recorded history."},
   creatine:{name:"Creatine",category:"Supplement",description:"Your daily creatine check-ins and recorded history."},
   gym:{name:"Gym",category:"Strength training",description:"Your gym attendance, Monday to Saturday. Sunday is an automatic rest day."},
+  tongueTwisters:{name:"Practice tongue twisters",category:"Personal development",description:"Your daily tongue-twister practice check-ins and consistency history."},
+  pencilExercise:{name:"Pencil exercise",category:"Personal development",description:"Your daily pencil-exercise check-ins and consistency history."},
   vitaminD:{name:"Vitamin D",category:"Scheduled supplement",description:"Your staged Vitamin D schedule, planned dates and recorded doses."},
   calories:{name:"Calories",category:"Nutrition",type:"metric",field:"caloriesKcal",unit:"kcal",precision:0,description:"Daily calorie intake, seven-day trend and complete logged history."},
   protein:{name:"Protein",category:"Nutrition",type:"metric",field:"proteinG",unit:"g",precision:1,description:"Daily protein intake, seven-day trend and complete logged history."},

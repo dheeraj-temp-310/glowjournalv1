@@ -1061,12 +1061,19 @@
 
 
   .body-page-heading {
-    display:flex;
-    align-items:flex-end;
-    justify-content:space-between;
-    gap:18px;
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:8px;
+    margin-bottom:22px;
   }
-  .body-page-heading > div { min-width:0; }
+  .body-heading-topline {
+    display:flex;
+    min-width:0;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+  }
+  .body-heading-topline .eyebrow { margin:0; }
   .edit-targets-btn {
     display:inline-flex;
     flex:0 0 auto;

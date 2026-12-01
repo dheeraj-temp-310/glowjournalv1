@@ -2074,4 +2074,118 @@
     .metric-week-progress { font-size:6px; }
   }
 
+
+  /* Overview: seven-day averages lead, latest entries remain secondary */
+  .overview-priority-grid {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    align-items:stretch;
+    gap:14px;
+    margin-bottom:20px;
+  }
+  .overview-metric-card {
+    position:relative;
+    min-width:0;
+    min-height:252px;
+    cursor:pointer;
+    transition:transform 220ms var(--ease-ios),border-color 220ms ease,box-shadow 220ms ease;
+  }
+  .overview-metric-card:hover {
+    transform:translateY(-3px);
+    border-color:color-mix(in srgb,var(--color-accent-strong) 46%,var(--color-glass-border));
+    box-shadow:0 15px 34px rgba(0,0,0,.12);
+  }
+  .overview-metric-card:focus-visible {
+    outline:2px solid var(--color-accent-strong);
+    outline-offset:3px;
+  }
+  .overview-metric-card .stat-top { gap:8px; }
+  .stat-top-actions {
+    display:inline-flex;
+    flex:0 0 auto;
+    align-items:center;
+    gap:8px;
+  }
+  .stat-top-actions .stat-icon { width:34px; height:34px; }
+  .overview-open-mark {
+    display:inline-grid;
+    width:25px;
+    height:25px;
+    place-items:center;
+    border:1px solid var(--color-line);
+    border-radius:9px;
+    color:var(--color-accent-strong);
+    font-size:13px;
+    line-height:1;
+    opacity:.88;
+    transition:background 180ms ease,transform 180ms ease;
+  }
+  .overview-metric-card:hover .overview-open-mark {
+    transform:translate(1px,-1px);
+    background:var(--color-accent-soft);
+  }
+  .overview-metric-card .stat-value {
+    margin:18px 0 13px;
+    font-size:clamp(27px,2.3vw,36px);
+    line-height:1.08;
+    letter-spacing:-.055em;
+  }
+  .overview-metric-card .stat-foot {
+    align-items:center;
+    min-height:18px;
+    gap:6px;
+  }
+  .overview-metric-card .progress-track { margin-top:5px; }
+  .overview-metric-card .progress-caption {
+    min-height:14px;
+    margin-top:6px;
+    color:var(--color-muted);
+    font-size:9px;
+    font-weight:620;
+  }
+  .overview-latest {
+    display:flex;
+    align-items:center;
+    min-height:32px;
+    margin-top:11px;
+    padding-top:8px;
+    border-top:1px solid var(--color-line);
+    color:var(--color-muted);
+    font-size:10px;
+    font-weight:600;
+    line-height:1.35;
+    font-variant-numeric:tabular-nums;
+  }
+  .overview-latest::first-letter { color:var(--color-subtle); }
+  .overview-metric-card .stat-streak { margin-top:8px; }
+  @media(max-width:1100px) {
+    .overview-priority-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  }
+  @media(max-width:600px) {
+    .overview-priority-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+    .overview-metric-card { min-height:0; padding:12px 10px; border-radius:15px; }
+    .overview-metric-card .stat-top { align-items:center; gap:5px; font-size:9px; }
+    .overview-metric-card .stat-top-actions { gap:4px; }
+    .overview-metric-card .stat-top-actions .mini-tag { display:none; }
+    .overview-metric-card .stat-top-actions .stat-icon { width:27px; height:27px; }
+    .overview-open-mark { width:19px; height:19px; border-radius:7px; font-size:10px; }
+    .overview-metric-card .stat-value { margin:11px 0 9px; font-size:clamp(21px,5.8vw,28px); }
+    .overview-metric-card .stat-value small { font-size:8px; }
+    .overview-metric-card .stat-foot { align-items:flex-start; font-size:8px; line-height:1.25; }
+    .overview-metric-card .stat-foot .mini-tag { font-size:7px; }
+    .overview-metric-card .progress-track { height:5px; margin-top:6px; }
+    .overview-metric-card .progress-caption { min-height:20px; margin-top:5px; font-size:7px; line-height:1.25; }
+    .overview-latest { min-height:34px; margin-top:7px; padding-top:6px; font-size:8px; line-height:1.3; }
+    .overview-metric-card .stat-streak { gap:4px 5px; margin-top:6px; font-size:7px; }
+    .overview-metric-card .streak-health-chip { min-height:16px; padding:3px 5px; font-size:7px; }
+    .overview-metric-card .streak-current,.overview-metric-card .streak-best { font-size:7px; }
+  }
+  @media(max-width:360px) {
+    .overview-priority-grid { gap:6px; }
+    .overview-metric-card { padding:10px 8px; }
+    .overview-metric-card .stat-value { font-size:21px; }
+    .overview-metric-card .stat-top { font-size:8px; }
+    .overview-latest { font-size:7px; }
+  }
+
 }

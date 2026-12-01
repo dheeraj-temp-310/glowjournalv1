@@ -12,11 +12,14 @@ const TASKS={
   dermaRoller:{name:"Derma roller",category:"Skincare",description:"Your derma-roller check-ins and recorded history."},
   lipCare:{name:"Lip care",category:"Skincare",description:"Your lip-care check-ins and recorded history."},
   vitaminB12:{name:"Vitamin B12",category:"Supplement",description:"Your Vitamin B12 check-ins and recorded history."},
+  creatine:{name:"Creatine",category:"Supplement",description:"Your daily creatine check-ins and recorded history."},
   vitaminD:{name:"Vitamin D",category:"Scheduled supplement",description:"Your staged Vitamin D schedule, planned dates and recorded doses."},
   calories:{name:"Calories",category:"Nutrition",type:"metric",field:"caloriesKcal",unit:"kcal",precision:0,description:"Daily calorie intake, seven-day trend and complete logged history."},
   protein:{name:"Protein",category:"Nutrition",type:"metric",field:"proteinG",unit:"g",precision:1,description:"Daily protein intake, seven-day trend and complete logged history."},
   weight:{name:"Weight",category:"Body",type:"metric",field:"weightKg",unit:"kg",precision:1,description:"Daily weight measurements, seven-day trend and complete history."},
-  study:{name:"Study hours",category:"Focus",type:"metric",field:"studyHours",unit:"hrs",precision:1,description:"Daily study time, seven-day trend and complete study history."}
+  study:{name:"Study hours",category:"Focus",type:"metric",field:"studyHours",unit:"hrs",precision:1,description:"Daily study time, seven-day trend and complete study history."},
+  pushups:{name:"Push-ups",category:"Strength",type:"metric",field:"pushups",unit:"reps",precision:0,description:"Daily push-up reps, seven-day trend and complete history."},
+  pullups:{name:"Pull-ups",category:"Strength",type:"metric",field:"pullups",unit:"reps",precision:0,description:"Daily pull-up reps, seven-day trend and complete history."}
 };
 
 const $=id=>document.getElementById(id);

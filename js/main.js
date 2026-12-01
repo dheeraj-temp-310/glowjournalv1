@@ -5,7 +5,7 @@ import {initNavigation} from "./nav.js";
 import {initPresentationFX} from "./fx.js";
 import {isVitaminDScheduledDate} from "./supplements.js?v=20261201-gym-restday-cards-4";
 import {initTaskDetails} from "./task-detail.js?v=20261201-study-detail-colors-1";
-import {initPersonalDevelopment} from "./personal-development.js?v=20261201-pers-dev-1";
+import {initPersonalDevelopment} from "./personal-development.js?v=20261201-pers-dev-gallery-2";
 
 const $=id=>document.getElementById(id);
 const safeNum=value=>value===""||value==null?null:Number(value);
@@ -126,7 +126,9 @@ async function start(){
         supplementA:"sSupplementA",
         creatine:"sCreatine",
         gym:"logGym",
-        scheduledSupplement:"sScheduled"
+        scheduledSupplement:"sScheduled",
+        tongueTwisters:"hTongueTwisters",
+        pencilExercise:"hPencilExercise"
       }).forEach(([key,id])=>{
         const value=habits[key];
         $(id).checked=value===true||value==="completed";
@@ -178,7 +180,9 @@ async function start(){
         supplementA:$("sSupplementA").checked,
         creatine:$("sCreatine").checked,
         gym:isGymRestDay(date)?"not_due":$("logGym").checked,
-        scheduledSupplement:isVitaminDScheduledDate(date)?$("sScheduled").checked:null
+        scheduledSupplement:isVitaminDScheduledDate(date)?$("sScheduled").checked:null,
+        tongueTwisters:$("hTongueTwisters").checked,
+        pencilExercise:$("hPencilExercise").checked
       }
     };
     store.upsert(record);

@@ -27,8 +27,8 @@ function lastSevenAverages(rows){
 }
 
 function averageLabel(label,result,unit,precision=0){
-  if(result.average===null)return label+" · —";
-  return label+" · "+result.average.toFixed(precision)+" "+unit+" · "+result.count+(result.count===1?" day":" days");
+  if(result.average===null)return "—";
+  return result.average.toFixed(precision)+" "+unit+" · "+result.count+(result.count===1?" day":" days");
 }
 
 function habitSnapshotItems(log){

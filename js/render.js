@@ -131,8 +131,10 @@ function renderStats(data,rows){
   const day=rows.find(row=>row.date===todayISO())||rows[rows.length-1]||null;
   const latestCaloriesRow=rows.slice().reverse().find(row=>row.caloriesKcal!==null&&row.caloriesKcal!==undefined);
   const latestProteinRow=rows.slice().reverse().find(row=>row.proteinG!==null&&row.proteinG!==undefined);
-  const goal=data.profile.goalWeightKg??null;
+  const goal=data.profile.goalWeightKg??62;
   const start=data.profile.startingWeightKg??null;
+  const calorieTarget=data.profile.calorieTarget??1550;
+  const proteinTarget=data.profile.proteinTargetG??80;
   const averages=lastSevenAverages(rows);
   const streaks={
     weight:getMetricStreakHealth(rows,"weightKg"),
@@ -164,28 +166,33 @@ function renderStats(data,rows){
   $("bodyCaloriesDate").textContent=latestCaloriesRow?"Logged "+formatDate(latestCaloriesRow.date):"No calories logged yet";
   $("bodyProteinDate").textContent=latestProteinRow?"Logged "+formatDate(latestProteinRow.date):"No protein logged yet";
   $("weightDelta").textContent=goal===null?"Goal not set":"Goal: "+goal+" kg";
+  $("bodyWeightGoalLabel").textContent=goal===null?"Goal not set":"Goal: "+goal+" kg";
   $("weightProgress").style.width=progress+"%";
-  $("weightProgressText").textContent=(weight!==null&&goal!==null&&start!==null)
-    ?(weight<=goal?"Goal reached — maintain healthy habits":Math.max(0,weight-goal).toFixed(1)+" kg to goal")
-    :"Add a baseline and target to track progress";
+  $("weightProgressText").textContent=weight===null
+    ?"Add a weight entry to start tracking toward "+goal+" kg"
+    :(weight<=goal?"Goal reached — maintain healthy habits":Math.max(0,weight-goal).toFixed(1)+" kg to goal");
   $("remainingWeight").textContent=(weight!==null&&goal!==null)
-    ?Math.max(0,weight-goal).toFixed(1)+" kg to go"
+    ?(weight<=goal?"Goal reached":Math.max(0,weight-goal).toFixed(1)+" kg to go")
     :"Set a target";
 
   $("todayCalories").innerHTML=(day?.caloriesKcal??"—")+" <small>kcal</small>";
   $("todayProtein").innerHTML=(day?.proteinG??"—")+" <small>g</small>";
   $("todayStudy").innerHTML=(day?.studyHours??"—")+" <small>hrs</small>";
 
-  const calorieTarget=data.profile.calorieTarget;
-  const proteinTarget=data.profile.proteinTargetG;
-  $("calorieProgress").style.width=(calorieTarget?Math.min(100,(day?.caloriesKcal||0)/calorieTarget*100):0)+"%";
-  $("proteinProgress").style.width=(proteinTarget?Math.min(100,(day?.proteinG||0)/proteinTarget*100):0)+"%";
-  $("calorieCaption").textContent=day
-    ?(calorieTarget?Math.round((day.caloriesKcal||0)/calorieTarget*100)+"% of target":"Target not set")
-    :"Add a daily log to begin";
-  $("proteinCaption").textContent=day
-    ?(proteinTarget?Math.round((day.proteinG||0)/proteinTarget*100)+"% of target":"Target not set")
-    :"Add a daily log to begin";
+  $("calorieTargetLabel").textContent=calorieTarget.toLocaleString("en-IN")+" kcal target";
+  $("proteinTargetLabel").textContent=proteinTarget+" g target";
+  $("bodyCaloriesTargetLabel").textContent=calorieTarget.toLocaleString("en-IN")+" kcal target";
+  $("bodyProteinTargetLabel").textContent=proteinTarget+" g target";
+  const caloriePercent=day?.caloriesKcal!=null?Math.round(day.caloriesKcal/calorieTarget*100):null;
+  const proteinPercent=day?.proteinG!=null?Math.round(day.proteinG/proteinTarget*100):null;
+  $("calorieProgress").style.width=Math.min(100,caloriePercent??0)+"%";
+  $("proteinProgress").style.width=Math.min(100,proteinPercent??0)+"%";
+  $("bodyCaloriesTargetProgress").style.width=Math.min(100,caloriePercent??0)+"%";
+  $("bodyProteinTargetProgress").style.width=Math.min(100,proteinPercent??0)+"%";
+  $("calorieCaption").textContent=caloriePercent===null?"No calorie entry for latest logged day":caloriePercent+"% of target";
+  $("proteinCaption").textContent=proteinPercent===null?"No protein entry for latest logged day":proteinPercent+"% of target";
+  $("bodyCaloriesTargetCaption").textContent=caloriePercent===null?"No entry for latest logged day":caloriePercent+"% of daily target";
+  $("bodyProteinTargetCaption").textContent=proteinPercent===null?"No entry for latest logged day":proteinPercent+"% of daily target";
   $("studyCaption").textContent=day?"Hours recorded on latest logged day":"Add a daily log to begin";
   $("snapshotDate").textContent=day?formatDate(day.date):formatDate(todayISO());
 

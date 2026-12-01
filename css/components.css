@@ -2805,7 +2805,8 @@
   }
 
 
-  /* Personal Development · daily practices below the video diary */
+  
+  /* Personal Development · Haircare-style practice tracker */
   .personal-dev-practice-panel{
     margin-top:16px;
     padding:20px;
@@ -2814,131 +2815,23 @@
   .personal-dev-panel-heading{align-items:flex-start;gap:14px;margin-bottom:16px}
   .personal-dev-panel-heading h2{margin:2px 0 4px;font-size:var(--type-lg);letter-spacing:-.035em}
   .personal-dev-panel-heading .small-text{margin:0;line-height:1.5}
-  .personal-dev-date-control{display:grid;gap:5px;flex:0 0 auto}
-  .personal-dev-date-control label{color:var(--color-muted);font-size:8px;font-weight:800;letter-spacing:.12em}
-  .personal-dev-date-control input{
-    width:142px;min-height:36px;padding:7px 9px;border:1px solid var(--color-line);
-    border-radius:10px;background:var(--color-glass-soft);color:var(--color-text);
-    font:inherit;font-size:10px;color-scheme:light dark;
+  .personal-dev-practice-list{display:grid;min-width:0}
+  .personal-dev-practice-list .tracking-row{
+    width:100%;
+    min-width:0;
   }
-  .personal-dev-practice-list{
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:10px;
-  }
-  .personal-dev-practice-check{
-    display:grid;
-    grid-template-columns:20px minmax(0,1fr) auto;
-    align-items:center;
-    gap:11px;
-    min-height:64px;
-    margin:0;
-    padding:12px 14px;
-    border:1px solid var(--color-line);
-    border-radius:13px;
-    background:var(--color-glass-soft);
-    color:var(--color-text);
-    transition:border-color .18s ease,background .18s ease,transform .18s ease;
-  }
-  .personal-dev-practice-check:hover{border-color:var(--color-accent-strong);background:var(--color-glass-strong)}
-  .personal-dev-practice-check:active{transform:scale(.995)}
-  .personal-dev-practice-check.is-complete{
-    border-color:rgba(36,142,91,.28);
-    background:linear-gradient(120deg,rgba(36,142,91,.09),var(--color-glass-soft));
-  }
-  .personal-dev-practice-copy{display:grid;gap:4px;min-width:0}
-  .personal-dev-practice-copy strong{color:var(--color-text);font-size:11px;font-weight:750;line-height:1.35}
-  .personal-dev-practice-copy small{color:var(--color-muted);font-size:9px;line-height:1.4}
-  .personal-dev-practice-status{
-    color:var(--color-muted);
-    font-size:9px;
-    font-weight:700;
-    white-space:nowrap;
-  }
-  .personal-dev-practice-check.is-complete .personal-dev-practice-status{color:#4eaa78}
-  .personal-dev-practice-note{
-    margin:12px 0 0;
-    color:var(--color-muted);
-    font-size:9px;
-    line-height:1.5;
-  }
+  .personal-dev-practice-list .tracking-row:last-child{border-bottom:0}
+  .personal-dev-practice-list .tracking-row__history{min-width:0}
+  .personal-dev-practice-list .dot-strip{gap:7px}
+  .personal-dev-practice-list .tracking-row__streak{gap:7px}
   @media(max-width:700px){
     .personal-dev-practice-panel{margin-top:12px;padding:14px;border-radius:16px}
     .personal-dev-panel-heading{gap:8px;margin-bottom:13px}
     .personal-dev-panel-heading h2{font-size:16px}
-    .personal-dev-date-control input{width:128px;min-height:34px;font-size:9px}
-    .personal-dev-practice-list{grid-template-columns:minmax(0,1fr);gap:7px}
-    .personal-dev-practice-check{min-height:58px;padding:10px 11px;border-radius:11px}
-    .personal-dev-practice-copy strong{font-size:11px}
-  }
-  @media(max-width:380px){
-    .personal-dev-panel-heading{flex-wrap:wrap}
-    .personal-dev-date-control{width:100%}
-    .personal-dev-date-control input{width:100%}
-    .personal-dev-practice-check{grid-template-columns:20px minmax(0,1fr) auto;gap:8px;padding:9px}
-    .personal-dev-practice-status{font-size:8px}
-  }
-
-
-  /* Personal Development · explicit habit status marks */
-  .personal-dev-practice-check{
-    grid-template-columns:20px minmax(0,1fr) auto;
-  }
-  .personal-dev-practice-check .personal-dev-practice-status{
-    display:inline-flex;
-    align-items:center;
-    justify-content:flex-end;
-    gap:6px;
-    min-height:28px;
-    padding:4px 8px 4px 5px;
-    border:1px solid var(--color-line);
-    border-radius:999px;
-    background:var(--color-glass-soft);
-    font-size:9px;
-    font-weight:750;
-  }
-  .personal-dev-practice-status i{
-    display:inline-grid;
-    width:19px;
-    height:19px;
-    flex:0 0 19px;
-    place-items:center;
-    border:1px solid currentColor;
-    border-radius:50%;
-    font-size:12px;
-    font-style:normal;
-    font-weight:900;
-    line-height:1;
-  }
-  .personal-dev-practice-status.is-complete{
-    border-color:rgba(36,142,91,.32);
-    background:rgba(36,142,91,.09);
-    color:#59b77d;
-  }
-  .personal-dev-practice-status.is-missed{
-    border-color:rgba(190,91,88,.28);
-    background:rgba(190,91,88,.08);
-    color:#d17d78;
-  }
-  .personal-dev-practice-status.is-partial{
-    border-color:rgba(190,145,75,.3);
-    background:rgba(190,145,75,.09);
-    color:#d2a45f;
-  }
-  .personal-dev-practice-status.is-unreported,
-  .personal-dev-practice-status.is-not-due{
-    color:var(--color-muted);
-  }
-  .personal-dev-practice-check input:checked{
-    border-color:#248e5b;
-    background:linear-gradient(145deg,#63b58a,#248e5b);
-  }
-  .personal-dev-practice-check input:checked::after{
-    border-color:#fff;
-  }
-  @media(max-width:480px){
-    .personal-dev-practice-check .personal-dev-practice-status{gap:4px;padding-inline:5px;font-size:8px}
-    .personal-dev-practice-status i{width:17px;height:17px;flex-basis:17px;font-size:11px}
+    .personal-dev-practice-list .tracking-row{padding:12px 0;gap:8px}
+    .personal-dev-practice-list .tracking-row__top{gap:8px;flex-wrap:wrap}
+    .personal-dev-practice-list .tracking-row__history{gap:8px}
+    .personal-dev-practice-list .dot-strip{gap:4px}
   }
 
 }

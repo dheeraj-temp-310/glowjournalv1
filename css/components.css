@@ -965,4 +965,98 @@
     .metric-week-scroll { padding-bottom:10px !important; }
   }
 
+
+  /* Compact task hero: give the actual metrics more room above the fold */
+  .task-detail-page {
+    padding-top:18px;
+    padding-bottom:34px;
+  }
+  .task-detail-back-row {
+    margin-bottom:14px;
+  }
+  .task-detail-heading {
+    display:grid;
+    grid-template-columns:minmax(0,1.15fr) minmax(250px,.85fr);
+    grid-template-rows:auto auto;
+    align-items:end;
+    column-gap:34px;
+    row-gap:4px;
+    min-height:0;
+    margin:0 0 16px;
+    padding:20px 28px 23px;
+    border-radius:21px;
+  }
+  .task-detail-heading .eyebrow {
+    grid-column:1;
+    grid-row:1;
+    align-self:end;
+    margin:0 0 3px;
+  }
+  .task-detail-heading h1 {
+    grid-column:1;
+    grid-row:2;
+    align-self:end;
+    max-width:100%;
+    font-size:clamp(2.45rem,5vw,4.1rem);
+    line-height:.98;
+    letter-spacing:-.07em;
+  }
+  .task-detail-heading p:last-child {
+    grid-column:2;
+    grid-row:2;
+    align-self:end;
+    max-width:460px;
+    margin:0 0 5px;
+    font-size:clamp(12px,1.15vw,14px);
+    line-height:1.55;
+  }
+  .task-detail-heading::after {
+    right:-102px;
+    bottom:-162px;
+    width:230px;
+    height:230px;
+    opacity:.55;
+    box-shadow:0 0 0 17px color-mix(in srgb,var(--color-accent) 4%,transparent),0 0 0 36px color-mix(in srgb,var(--color-accent) 3%,transparent);
+  }
+  @media(max-width:900px) {
+    .task-detail-heading {
+      grid-template-columns:minmax(0,1fr) minmax(190px,.75fr);
+      column-gap:20px;
+      padding:19px 22px 21px;
+    }
+    .task-detail-heading h1 { font-size:clamp(2.35rem,5.5vw,3.8rem); }
+  }
+  @media(max-width:700px) {
+    .task-detail-page { padding-top:16px; }
+    .task-detail-back-row { margin-bottom:12px; }
+    .task-detail-heading {
+      grid-template-columns:minmax(0,1fr);
+      grid-template-rows:auto auto auto;
+      row-gap:5px;
+      padding:18px 19px 20px;
+      margin-bottom:14px;
+      border-radius:18px;
+    }
+    .task-detail-heading .eyebrow { grid-column:1; grid-row:1; }
+    .task-detail-heading h1 {
+      grid-column:1;
+      grid-row:2;
+      font-size:clamp(2.25rem,10vw,3.2rem);
+    }
+    .task-detail-heading p:last-child {
+      grid-column:1;
+      grid-row:3;
+      max-width:100%;
+      margin:3px 0 0;
+      font-size:12px;
+    }
+    .task-detail-heading::after {
+      right:-135px;
+      bottom:-176px;
+      width:210px;
+      height:210px;
+      opacity:.35;
+    }
+  }
+
 }

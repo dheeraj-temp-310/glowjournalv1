@@ -1,6 +1,6 @@
 import {loadData,todayISO} from "./data.js";
 import {createLogStore} from "./store.js?v=20261201-targets-mobile-1";
-import {renderDashboard} from "./render.js?v=20261201-weight-study-graphs-1";
+import {renderDashboard} from "./render.js?v=20261201-study-graph-visible-2";
 import {initNavigation} from "./nav.js";
 import {initPresentationFX} from "./fx.js";
 import {isVitaminDScheduledDate} from "./supplements.js?v=20261201-streak-health-1";

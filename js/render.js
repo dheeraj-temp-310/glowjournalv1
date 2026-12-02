@@ -328,6 +328,14 @@ export function renderWeightChart(targetId,rows){
     return path;
   }).join(" ");
 
+  // Dashed connectors bridge periods with no weigh-ins without implying extra measurements.
+  const gapPath=segments.slice(1).map((segment,index)=>{
+    const previous=segments[index];
+    const from=coordinates[previous.end];
+    const to=coordinates[segment.start];
+    return "M"+from.x+","+from.y+" L "+to.x+","+to.y;
+  }).join(" ");
+
   const baseline=height-pad;
   const areaPath=segments.filter(segment=>segment.end>segment.start).map(segment=>{
     let path="M"+coordinates[segment.start].x+","+coordinates[segment.start].y;
@@ -380,6 +388,7 @@ export function renderWeightChart(targetId,rows){
       '<defs><linearGradient id="'+gradientId+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--color-chart-fill)" stop-opacity=".30"/><stop offset="100%" stop-color="var(--color-chart-fill)" stop-opacity="0"/></linearGradient></defs>'+
       grid+
       (areaPath?'<path class="chart-area-fill" d="'+areaPath+'" style="fill:url(#'+gradientId+')"/>':"")+
+      (gapPath?'<path class="chart-gap-line" d="'+gapPath+'"/>':"")+
       '<path class="chart-line" d="'+linePath+'"/>'+
       dots+labels+
     '</svg>';

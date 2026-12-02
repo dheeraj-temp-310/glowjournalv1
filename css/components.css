@@ -173,7 +173,6 @@
   .chart-grid { stroke:var(--color-chart-grid); stroke-width:1; stroke-dasharray:3 6; }
   .chart-area-fill { fill:var(--color-chart-fill); opacity:.24; }
   .chart-line { fill:none; stroke:var(--color-chart-line); stroke-width:2.7; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:none; stroke-dashoffset:0; animation:none; }
-  .chart-gap-line { fill:none; stroke:var(--color-chart-line); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:5 7; opacity:.42; pointer-events:none; }
   .chart-point { fill:var(--color-chart-point); stroke:var(--color-chart-point-stroke); stroke-width:2.5; cursor:crosshair; transform-box:fill-box; transform-origin:center; transition:transform var(--duration-fast) var(--ease-spring); }
   .chart-point--sampled { stroke-width:2; opacity:.94; }
   .chart-point:hover { transform:scale(1.3); }

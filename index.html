@@ -54,7 +54,7 @@
         <div class="task-detail-summary" id="taskDetailSummary"></div>
         <article class="panel task-detail-weight-chart-panel" id="taskDetailWeightChartPanel" hidden aria-labelledby="taskDetailWeightChartTitle">
           <div class="panel-heading">
-            <div><p class="eyebrow">WEIGHT TREND</p><h2 id="taskDetailWeightChartTitle">Your weight over time</h2><span class="muted small-text">Last 12 recorded morning measurements · kg</span></div>
+            <div><p class="eyebrow">WEIGHT TREND</p><h2 id="taskDetailWeightChartTitle">Your weight over time</h2><span class="muted small-text" id="taskDetailWeightRangeLabel">Last 10 days · kg</span></div>
             <span class="subtle-chip">Historical trend</span>
           </div>
           <div id="taskDetailWeightChart" class="chart-area" role="img" aria-label="Line graph of your recorded weight measurements"></div>
@@ -190,7 +190,7 @@
             <div class="stat-streak" id="bodyGymStreakHealth"></div>
           </article>
         </div>
-        <article class="panel body-history-panel"><div class="panel-heading"><div><p class="eyebrow">WEIGHT TREND</p><h2>Morning measurements</h2></div><span class="subtle-chip">Last 12 entries</span></div><div id="bodyWeightChart" class="chart-area"><div class="empty-state">No historical measurements yet. Add a measurement when ready.</div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Weight</th><th>Calories</th><th>Protein</th><th>Push-ups</th><th>Pull-ups</th><th>Gym</th></tr></thead><tbody id="bodyTable"><tr><td colspan="7" class="empty-cell">Daily logs will appear here.</td></tr></tbody></table></div></article>
+        <article class="panel body-history-panel"><div class="panel-heading"><div><p class="eyebrow">WEIGHT TREND</p><h2>Morning measurements</h2></div><span class="subtle-chip" id="bodyWeightRangeLabel">Last 10 days</span></div><div id="bodyWeightChart" class="chart-area"><div class="empty-state">No historical measurements yet. Add a measurement when ready.</div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Weight</th><th>Calories</th><th>Protein</th><th>Push-ups</th><th>Pull-ups</th><th>Gym</th></tr></thead><tbody id="bodyTable"><tr><td colspan="7" class="empty-cell">Daily logs will appear here.</td></tr></tbody></table></div></article>
       </section>
 
       <section class="page-section hidden" id="routines" aria-labelledby="routinesTitle">

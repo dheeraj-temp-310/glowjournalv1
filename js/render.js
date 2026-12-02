@@ -197,7 +197,6 @@ const WEIGHT_CHART_RANGES=[
   {key:"all",button:"All time",label:"All time"}
 ];
 const weightChartStates=new WeakMap();
-const WEIGHT_CHART_GAP_DAYS=7;
 
 function shiftISODateByMonths(date,months){
   const [year,month,day]=date.split("-").map(Number);
@@ -306,37 +305,16 @@ export function renderWeightChart(targetId,rows){
     };
   });
 
-  // Split the line where there has been no measurement for more than a week.
-  // This avoids implying a continuous trend across long periods without data.
-  const segments=[];
-  let segmentStart=0;
-  for(let index=1;index<points.length;index++){
-    const gapDays=(timestamps[index]-timestamps[index-1])/86400000;
-    if(gapDays>WEIGHT_CHART_GAP_DAYS){
-      segments.push({start:segmentStart,end:index-1});
-      segmentStart=index;
-    }
-  }
-  segments.push({start:segmentStart,end:points.length-1});
-
-  // Straight segments show the measured values faithfully and avoid spline overshoot.
-  const linePath=segments.map(segment=>{
-    let path="M"+coordinates[segment.start].x+","+coordinates[segment.start].y;
-    for(let index=segment.start+1;index<=segment.end;index++){
-      path+=" L "+coordinates[index].x+","+coordinates[index].y;
-    }
-    return path;
-  }).join(" ");
-
-  // Dashed connectors bridge periods with no weigh-ins without implying extra measurements.
-  const gapPath=segments.slice(1).map((segment,index)=>{
-    const previous=segments[index];
-    const from=coordinates[previous.end];
-    const to=coordinates[segment.start];
-    return "M"+from.x+","+from.y+" L "+to.x+","+to.y;
-  }).join(" ");
+  // Draw every recorded measurement as one continuous straight-line series.
+  // The line connects recorded points across unlogged dates without adding extra markers.
+  const linePath=coordinates.reduce((path,point,index)=>
+    path+(index===0?"M":" L ")+point.x+","+point.y
+  ,"");
 
   const baseline=height-pad;
+  const areaPath=linePath+
+    " L "+coordinates[coordinates.length-1].x+","+baseline+
+    " L "+coordinates[0].x+","+baseline+" Z";  const baseline=height-pad;
   const areaPath=segments.filter(segment=>segment.end>segment.start).map(segment=>{
     let path="M"+coordinates[segment.start].x+","+coordinates[segment.start].y;
     for(let index=segment.start+1;index<=segment.end;index++){
@@ -388,7 +366,6 @@ export function renderWeightChart(targetId,rows){
       '<defs><linearGradient id="'+gradientId+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--color-chart-fill)" stop-opacity=".30"/><stop offset="100%" stop-color="var(--color-chart-fill)" stop-opacity="0"/></linearGradient></defs>'+
       grid+
       (areaPath?'<path class="chart-area-fill" d="'+areaPath+'" style="fill:url(#'+gradientId+')"/>':"")+
-      (gapPath?'<path class="chart-gap-line" d="'+gapPath+'"/>':"")+
       '<path class="chart-line" d="'+linePath+'"/>'+
       dots+labels+
     '</svg>';

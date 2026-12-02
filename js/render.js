@@ -191,7 +191,7 @@ function renderTaskCompletionChart(rows){
 }
 
 const WEIGHT_CHART_RANGES=[
-  {key:"10d",button:"10 days",label:"Last 10 days"},
+  {key:"12",button:"Last 12 logged",label:"Last 12 logged"},
   {key:"1m",button:"1 month",label:"Last 1 month"},
   {key:"3m",button:"3 months",label:"Last 3 months"},
   {key:"all",button:"All time",label:"All time"}
@@ -214,7 +214,7 @@ export function renderWeightChart(targetId,rows){
 
   let state=weightChartStates.get(element);
   if(!state){
-    state={range:"10d",rows:[],toolbar:null};
+    state={range:"12",rows:[],toolbar:null};
     weightChartStates.set(element,state);
   }
   state.rows=rows||[];
@@ -247,18 +247,26 @@ export function renderWeightChart(targetId,rows){
   const labelId=targetId==="taskDetailWeightChart"?"taskDetailWeightRangeLabel":
     targetId==="bodyWeightChart"?"bodyWeightRangeLabel":null;
   const rangeLabel=labelId?$(labelId):null;
-  if(rangeLabel)rangeLabel.textContent=targetId==="taskDetailWeightChart"
-    ?selectedRange.label+" · kg"
-    :selectedRange.label;
 
   const today=todayISO();
-  const startDate=state.range==="10d"?shiftDate(today,-9):
-    state.range==="1m"?shiftISODateByMonths(today,-1):
+  const startDate=state.range==="1m"?shiftISODateByMonths(today,-1):
     state.range==="3m"?shiftISODateByMonths(today,-3):null;
-  const points=state.rows
-    .filter(row=>row.weightKg!==null&&row.weightKg!==undefined&&row.weightKg!==""&&row.date<=today&&(!startDate||row.date>=startDate))
+  const allPoints=state.rows
+    .filter(row=>row.weightKg!==null&&row.weightKg!==undefined&&row.weightKg!==""&&row.date<=today)
     .slice()
     .sort((a,b)=>a.date.localeCompare(b.date));
+  const points=state.range==="12"
+    ?allPoints.slice(-12)
+    :state.range==="all"
+      ?allPoints
+      :allPoints.filter(row=>row.date>=startDate);
+
+  if(rangeLabel){
+    const measurementCount=points.length+" "+(points.length===1?"measurement":"measurements");
+    rangeLabel.textContent=targetId==="taskDetailWeightChart"
+      ?selectedRange.label+" · "+measurementCount+" · kg"
+      :selectedRange.label+" · "+points.length+" entries";
+  }
 
   element.classList.remove("chart-area--single");
   if(!points.length){
@@ -279,14 +287,31 @@ export function renderWeightChart(targetId,rows){
       '</div>';
     return;
   }
+
   const values=points.map(point=>Number(point.weightKg));
   const min=Math.min(...values)-1;
   const max=Math.max(...values)+1;
   const width=640,height=190,pad=24;
-  const coordinates=values.map((value,index)=>({
-    x:pad+index*(width-2*pad)/(values.length-1),
-    y:height-pad-(value-min)/(max-min)*(height-2*pad)
-  }));
+  const timestamps=points.map(point=>new Date(point.date+"T12:00:00").getTime());
+  const timeSpan=timestamps[timestamps.length-1]-timestamps[0];
+  const coordinates=values.map((value,index)=>{
+    const timeRatio=timeSpan>0
+      ?(timestamps[index]-timestamps[0])/timeSpan
+      :index/(values.length-1);
+    return {
+      x:pad+timeRatio*(width-2*pad),
+      y:height-pad-(value-min)/(max-min)*(height-2*pad)
+    };
+  });
+
+  // Keep every measurement in the trend line, but limit visible markers so long ranges stay readable.
+  const markerLimit=20;
+  const markerCount=Math.min(markerLimit,points.length);
+  const markerIndexes=new Set(Array.from({length:markerCount},(_,index)=>
+    markerCount===1?0:Math.round(index*(points.length-1)/(markerCount-1))
+  ));
+  const isDense=points.length>markerLimit;
+
   const path=coordinates.reduce((result,point,index)=>{
     if(index===0)return "M"+point.x+","+point.y;
     const previous=coordinates[index-1];
@@ -300,21 +325,28 @@ export function renderWeightChart(targetId,rows){
   },"");
   const area=path+" L "+coordinates[coordinates.length-1].x+","+(height-pad)+" L "+coordinates[0].x+","+(height-pad)+" Z";
   const grid=[pad,(height+pad)/2,height-pad].map(y=>'<line class="chart-grid" x1="'+pad+'" y1="'+y+'" x2="'+(width-pad)+'" y2="'+y+'"/>').join("");
-  const dots=coordinates.map((point,index)=>
-    '<circle class="chart-point" cx="'+point.x+'" cy="'+point.y+'" r="4.5"><title>'+points[index].weightKg+' kg · '+points[index].date+'</title></circle>'
-  ).join("");
+  const dots=Array.from(markerIndexes).sort((a,b)=>a-b).map(index=>{
+    const point=coordinates[index];
+    const measurement=points[index];
+    return '<circle class="chart-point'+(isDense?' chart-point--sampled':'')+'" cx="'+point.x+'" cy="'+point.y+'" r="'+(isDense?3.5:4.5)+'"><title>'+measurement.weightKg+' kg · '+measurement.date+'</title></circle>';
+  }).join("");
+
   const labelCount=Math.min(7,points.length);
   const labelIndexes=new Set(Array.from({length:labelCount},(_,index)=>
     labelCount===1?0:Math.round(index*(points.length-1)/(labelCount-1))
   ));
+  const spansMultipleYears=new Set(points.map(point=>point.date.slice(0,4))).size>1;
+  const labelFormat=spansMultipleYears
+    ?{day:"numeric",month:"short",year:"2-digit"}
+    :{day:"numeric",month:"short"};
   const labels=points.map((point,index)=>labelIndexes.has(index)
     ?'<text class="chart-label" x="'+coordinates[index].x+'" y="'+(height-2)+'" text-anchor="middle">'+
-      new Date(point.date+"T12:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"})+'</text>'
+      new Date(point.date+"T12:00:00").toLocaleDateString("en-IN",labelFormat)+'</text>'
     :""
   ).join("");
   const gradientId=targetId+"-gradient";
   element.innerHTML=
-    '<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Weight trend chart, '+selectedRange.label.toLowerCase()+'">'+
+    '<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Weight trend chart, '+selectedRange.label.toLowerCase()+', '+points.length+' measurements">'+
       '<defs><linearGradient id="'+gradientId+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--color-chart-fill)" stop-opacity=".34"/><stop offset="100%" stop-color="var(--color-chart-fill)" stop-opacity="0"/></linearGradient></defs>'+
       grid+
       '<path class="chart-area-fill" d="'+area+'" style="fill:url(#'+gradientId+')"/>'+

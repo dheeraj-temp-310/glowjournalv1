@@ -190,20 +190,90 @@ function renderTaskCompletionChart(rows){
   }).join("");
 }
 
+const WEIGHT_CHART_RANGES=[
+  {key:"10d",button:"10 days",label:"Last 10 days"},
+  {key:"1m",button:"1 month",label:"Last 1 month"},
+  {key:"3m",button:"3 months",label:"Last 3 months"},
+  {key:"all",button:"All time",label:"All time"}
+];
+const weightChartStates=new WeakMap();
+
+function shiftISODateByMonths(date,months){
+  const [year,month,day]=date.split("-").map(Number);
+  const targetMonth=new Date(Date.UTC(year,month-1+months,1));
+  const lastDay=new Date(Date.UTC(targetMonth.getUTCFullYear(),targetMonth.getUTCMonth()+1,0)).getUTCDate();
+  const targetDay=Math.min(day,lastDay);
+  return targetMonth.getUTCFullYear()+"-"+
+    String(targetMonth.getUTCMonth()+1).padStart(2,"0")+"-"+
+    String(targetDay).padStart(2,"0");
+}
+
 export function renderWeightChart(targetId,rows){
   const element=$(targetId);
   if(!element)return;
-  const points=rows.filter(row=>row.weightKg!=null).slice(-12);
+
+  let state=weightChartStates.get(element);
+  if(!state){
+    state={range:"10d",rows:[],toolbar:null};
+    weightChartStates.set(element,state);
+  }
+  state.rows=rows||[];
+
+  if(!state.toolbar||!state.toolbar.isConnected){
+    const toolbar=document.createElement("div");
+    toolbar.className="weight-chart-range";
+    toolbar.setAttribute("role","group");
+    toolbar.setAttribute("aria-label","Choose weight chart date range");
+    toolbar.innerHTML=WEIGHT_CHART_RANGES.map(range=>
+      '<button type="button" class="weight-chart-range__button" data-weight-range="'+range.key+'" aria-pressed="'+(range.key===state.range?'true':'false')+'">'+range.button+'</button>'
+    ).join("");
+    toolbar.addEventListener("click",event=>{
+      const button=event.target.closest("button[data-weight-range]");
+      if(!button||!toolbar.contains(button))return;
+      state.range=button.dataset.weightRange;
+      renderWeightChart(targetId,state.rows);
+    });
+    element.parentNode.insertBefore(toolbar,element);
+    state.toolbar=toolbar;
+  }
+
+  const selectedRange=WEIGHT_CHART_RANGES.find(range=>range.key===state.range)||WEIGHT_CHART_RANGES[0];
+  state.toolbar.querySelectorAll("[data-weight-range]").forEach(button=>{
+    const active=button.dataset.weightRange===state.range;
+    button.classList.toggle("is-active",active);
+    button.setAttribute("aria-pressed",active?"true":"false");
+  });
+
+  const labelId=targetId==="taskDetailWeightChart"?"taskDetailWeightRangeLabel":
+    targetId==="bodyWeightChart"?"bodyWeightRangeLabel":null;
+  const rangeLabel=labelId?$(labelId):null;
+  if(rangeLabel)rangeLabel.textContent=targetId==="taskDetailWeightChart"
+    ?selectedRange.label+" · kg"
+    :selectedRange.label;
+
+  const today=todayISO();
+  const startDate=state.range==="10d"?shiftDate(today,-9):
+    state.range==="1m"?shiftISODateByMonths(today,-1):
+    state.range==="3m"?shiftISODateByMonths(today,-3):null;
+  const points=state.rows
+    .filter(row=>row.weightKg!==null&&row.weightKg!==undefined&&row.weightKg!==""&&row.date<=today&&(!startDate||row.date>=startDate))
+    .slice()
+    .sort((a,b)=>a.date.localeCompare(b.date));
+
   element.classList.remove("chart-area--single");
   if(!points.length){
-    element.innerHTML='<div class="empty-state">Your weight chart will grow as you add morning measurements.</div>';
+    element.innerHTML='<div class="empty-state">'+
+      (state.range==="all"
+        ?"No historical weight measurements have been logged yet."
+        :"No weight measurements in this period. Select a wider range to see more history.")+
+      '</div>';
     return;
   }
   if(points.length===1){
     element.classList.add("chart-area--single");
     element.innerHTML=
       '<div class="single-measurement">'+
-        '<span class="single-measurement__label">Latest measurement</span>'+
+        '<span class="single-measurement__label">Latest measurement in this period</span>'+
         '<strong>'+Number(points[0].weightKg).toFixed(1)+' <small>kg</small></strong>'+
         '<span class="single-measurement__date">'+formatDate(points[0].date)+'</span>'+
       '</div>';
@@ -233,13 +303,18 @@ export function renderWeightChart(targetId,rows){
   const dots=coordinates.map((point,index)=>
     '<circle class="chart-point" cx="'+point.x+'" cy="'+point.y+'" r="4.5"><title>'+points[index].weightKg+' kg · '+points[index].date+'</title></circle>'
   ).join("");
-  const labels=points.map((point,index)=>
-    '<text class="chart-label" x="'+coordinates[index].x+'" y="'+(height-2)+'" text-anchor="middle">'+
-    new Date(point.date+"T12:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"})+'</text>'
+  const labelCount=Math.min(7,points.length);
+  const labelIndexes=new Set(Array.from({length:labelCount},(_,index)=>
+    labelCount===1?0:Math.round(index*(points.length-1)/(labelCount-1))
+  ));
+  const labels=points.map((point,index)=>labelIndexes.has(index)
+    ?'<text class="chart-label" x="'+coordinates[index].x+'" y="'+(height-2)+'" text-anchor="middle">'+
+      new Date(point.date+"T12:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"})+'</text>'
+    :""
   ).join("");
   const gradientId=targetId+"-gradient";
   element.innerHTML=
-    '<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Weight trend chart">'+
+    '<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Weight trend chart, '+selectedRange.label.toLowerCase()+'">'+
       '<defs><linearGradient id="'+gradientId+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--color-chart-fill)" stop-opacity=".34"/><stop offset="100%" stop-color="var(--color-chart-fill)" stop-opacity="0"/></linearGradient></defs>'+
       grid+
       '<path class="chart-area-fill" d="'+area+'" style="fill:url(#'+gradientId+')"/>'+

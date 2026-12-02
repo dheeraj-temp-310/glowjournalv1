@@ -197,6 +197,7 @@ const WEIGHT_CHART_RANGES=[
   {key:"all",button:"All time",label:"All time"}
 ];
 const weightChartStates=new WeakMap();
+const WEIGHT_CHART_GAP_DAYS=7;
 
 function shiftISODateByMonths(date,months){
   const [year,month,day]=date.split("-").map(Number);
@@ -252,7 +253,8 @@ export function renderWeightChart(targetId,rows){
   const startDate=state.range==="1m"?shiftISODateByMonths(today,-1):
     state.range==="3m"?shiftISODateByMonths(today,-3):null;
   const allPoints=state.rows
-    .filter(row=>row.weightKg!==null&&row.weightKg!==undefined&&row.weightKg!==""&&row.date<=today)
+    .filter(row=>row.weightKg!==null&&row.weightKg!==undefined&&row.weightKg!==""&&
+      Number.isFinite(Number(row.weightKg))&&row.date<=today)
     .slice()
     .sort((a,b)=>a.date.localeCompare(b.date));
   const points=state.range==="12"
@@ -304,57 +306,84 @@ export function renderWeightChart(targetId,rows){
     };
   });
 
-  // Keep every measurement in the trend line, but limit visible markers so long ranges stay readable.
+  // Split the line where there has been no measurement for more than a week.
+  // This avoids implying a continuous trend across long periods without data.
+  const segments=[];
+  let segmentStart=0;
+  for(let index=1;index<points.length;index++){
+    const gapDays=(timestamps[index]-timestamps[index-1])/86400000;
+    if(gapDays>WEIGHT_CHART_GAP_DAYS){
+      segments.push({start:segmentStart,end:index-1});
+      segmentStart=index;
+    }
+  }
+  segments.push({start:segmentStart,end:points.length-1});
+
+  // Straight segments show the measured values faithfully and avoid spline overshoot.
+  const linePath=segments.map(segment=>{
+    let path="M"+coordinates[segment.start].x+","+coordinates[segment.start].y;
+    for(let index=segment.start+1;index<=segment.end;index++){
+      path+=" L "+coordinates[index].x+","+coordinates[index].y;
+    }
+    return path;
+  }).join(" ");
+
+  const baseline=height-pad;
+  const areaPath=segments.filter(segment=>segment.end>segment.start).map(segment=>{
+    let path="M"+coordinates[segment.start].x+","+coordinates[segment.start].y;
+    for(let index=segment.start+1;index<=segment.end;index++){
+      path+=" L "+coordinates[index].x+","+coordinates[index].y;
+    }
+    path+=" L "+coordinates[segment.end].x+","+baseline+
+      " L "+coordinates[segment.start].x+","+baseline+" Z";
+    return path;
+  }).join(" ");
+
+  // Keep all measurements in the line; use a limited set of markers on dense ranges.
   const markerLimit=20;
   const markerCount=Math.min(markerLimit,points.length);
   const markerIndexes=new Set(Array.from({length:markerCount},(_,index)=>
     markerCount===1?0:Math.round(index*(points.length-1)/(markerCount-1))
   ));
+  segments.forEach(segment=>{
+    markerIndexes.add(segment.start);
+    markerIndexes.add(segment.end);
+  });
   const isDense=points.length>markerLimit;
-
-  const path=coordinates.reduce((result,point,index)=>{
-    if(index===0)return "M"+point.x+","+point.y;
-    const previous=coordinates[index-1];
-    const before=coordinates[index-2]||previous;
-    const next=coordinates[index+1]||point;
-    const c1x=previous.x+(point.x-before.x)/6;
-    const c1y=previous.y+(point.y-before.y)/6;
-    const c2x=point.x-(next.x-previous.x)/6;
-    const c2y=point.y-(next.y-previous.y)/6;
-    return result+" C "+c1x+","+c1y+" "+c2x+","+c2y+" "+point.x+","+point.y;
-  },"");
-  const area=path+" L "+coordinates[coordinates.length-1].x+","+(height-pad)+" L "+coordinates[0].x+","+(height-pad)+" Z";
-  const grid=[pad,(height+pad)/2,height-pad].map(y=>'<line class="chart-grid" x1="'+pad+'" y1="'+y+'" x2="'+(width-pad)+'" y2="'+y+'"/>').join("");
   const dots=Array.from(markerIndexes).sort((a,b)=>a-b).map(index=>{
     const point=coordinates[index];
     const measurement=points[index];
     return '<circle class="chart-point'+(isDense?' chart-point--sampled':'')+'" cx="'+point.x+'" cy="'+point.y+'" r="'+(isDense?3.5:4.5)+'"><title>'+measurement.weightKg+' kg · '+measurement.date+'</title></circle>';
   }).join("");
 
-  const labelCount=Math.min(7,points.length);
-  const labelIndexes=new Set(Array.from({length:labelCount},(_,index)=>
-    labelCount===1?0:Math.round(index*(points.length-1)/(labelCount-1))
-  ));
+  // Date-axis ticks are evenly spaced in time, so nearby check-ins cannot collide.
+  const tickCount=Math.min(6,Math.max(2,Math.floor((width-2*pad)/100)+1));
   const spansMultipleYears=new Set(points.map(point=>point.date.slice(0,4))).size>1;
   const labelFormat=spansMultipleYears
     ?{day:"numeric",month:"short",year:"2-digit"}
     :{day:"numeric",month:"short"};
-  const labels=points.map((point,index)=>labelIndexes.has(index)
-    ?'<text class="chart-label" x="'+coordinates[index].x+'" y="'+(height-2)+'" text-anchor="middle">'+
-      new Date(point.date+"T12:00:00").toLocaleDateString("en-IN",labelFormat)+'</text>'
-    :""
+  const labels=Array.from({length:tickCount},(_,index)=>{
+    const ratio=index/(tickCount-1);
+    const timestamp=timeSpan>0?timestamps[0]+timeSpan*ratio:timestamps[0];
+    const x=pad+ratio*(width-2*pad);
+    const anchor=index===0?"start":index===tickCount-1?"end":"middle";
+    const label=new Date(timestamp).toLocaleDateString("en-IN",labelFormat);
+    return '<text class="chart-label" x="'+x+'" y="'+(height-2)+'" text-anchor="'+anchor+'">'+label+'</text>';
+  }).join("");
+
+  const grid=[pad,(height+pad)/2,height-pad].map(y=>
+    '<line class="chart-grid" x1="'+pad+'" y1="'+y+'" x2="'+(width-pad)+'" y2="'+y+'"/>'
   ).join("");
   const gradientId=targetId+"-gradient";
   element.innerHTML=
     '<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Weight trend chart, '+selectedRange.label.toLowerCase()+', '+points.length+' measurements">'+
-      '<defs><linearGradient id="'+gradientId+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--color-chart-fill)" stop-opacity=".34"/><stop offset="100%" stop-color="var(--color-chart-fill)" stop-opacity="0"/></linearGradient></defs>'+
+      '<defs><linearGradient id="'+gradientId+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--color-chart-fill)" stop-opacity=".30"/><stop offset="100%" stop-color="var(--color-chart-fill)" stop-opacity="0"/></linearGradient></defs>'+
       grid+
-      '<path class="chart-area-fill" d="'+area+'" style="fill:url(#'+gradientId+')"/>'+
-      '<path class="chart-line" d="'+path+'"/>'+
+      (areaPath?'<path class="chart-area-fill" d="'+areaPath+'" style="fill:url(#'+gradientId+')"/>':"")+
+      '<path class="chart-line" d="'+linePath+'"/>'+
       dots+labels+
     '</svg>';
 }
-
 function renderStats(data,rows){
   const weightRows=rows.filter(row=>row.weightKg!=null);
   const weight=weightRows.length?Number(weightRows[weightRows.length-1].weightKg):(data.profile.startingWeightKg??null);

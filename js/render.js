@@ -305,8 +305,8 @@ export function renderWeightChart(targetId,rows){
     };
   });
 
-  // Draw every recorded measurement as one continuous straight-line series.
-  // The line connects recorded points across unlogged dates without adding extra markers.
+  // One continuous solid line: connect each logged measurement to the next,
+  // including across dates when no measurement was recorded.
   const linePath=coordinates.reduce((path,point,index)=>
     path+(index===0?"M":" L ")+point.x+","+point.y
   ,"");
@@ -314,35 +314,21 @@ export function renderWeightChart(targetId,rows){
   const baseline=height-pad;
   const areaPath=linePath+
     " L "+coordinates[coordinates.length-1].x+","+baseline+
-    " L "+coordinates[0].x+","+baseline+" Z";  const baseline=height-pad;
-  const areaPath=segments.filter(segment=>segment.end>segment.start).map(segment=>{
-    let path="M"+coordinates[segment.start].x+","+coordinates[segment.start].y;
-    for(let index=segment.start+1;index<=segment.end;index++){
-      path+=" L "+coordinates[index].x+","+coordinates[index].y;
-    }
-    path+=" L "+coordinates[segment.end].x+","+baseline+
-      " L "+coordinates[segment.start].x+","+baseline+" Z";
-    return path;
-  }).join(" ");
+    " L "+coordinates[0].x+","+baseline+" Z";
 
-  // Keep all measurements in the line; use a limited set of markers on dense ranges.
+  // Markers are placed only at actual logged weigh-ins. Limit the visible count on dense ranges.
   const markerLimit=20;
   const markerCount=Math.min(markerLimit,points.length);
   const markerIndexes=new Set(Array.from({length:markerCount},(_,index)=>
     markerCount===1?0:Math.round(index*(points.length-1)/(markerCount-1))
   ));
-  segments.forEach(segment=>{
-    markerIndexes.add(segment.start);
-    markerIndexes.add(segment.end);
-  });
-  const isDense=points.length>markerLimit;
   const dots=Array.from(markerIndexes).sort((a,b)=>a-b).map(index=>{
     const point=coordinates[index];
     const measurement=points[index];
-    return '<circle class="chart-point'+(isDense?' chart-point--sampled':'')+'" cx="'+point.x+'" cy="'+point.y+'" r="'+(isDense?3.5:4.5)+'"><title>'+measurement.weightKg+' kg · '+measurement.date+'</title></circle>';
+    return '<circle class="chart-point'+(points.length>markerLimit?' chart-point--sampled':'')+'" cx="'+point.x+'" cy="'+point.y+'" r="'+(points.length>markerLimit?3.5:4.5)+'"><title>'+measurement.weightKg+' kg · '+measurement.date+'</title></circle>';
   }).join("");
 
-  // Date-axis ticks are evenly spaced in time, so nearby check-ins cannot collide.
+  // Evenly spaced date ticks keep labels readable in every range.
   const tickCount=Math.min(6,Math.max(2,Math.floor((width-2*pad)/100)+1));
   const spansMultipleYears=new Set(points.map(point=>point.date.slice(0,4))).size>1;
   const labelFormat=spansMultipleYears
@@ -365,7 +351,7 @@ export function renderWeightChart(targetId,rows){
     '<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Weight trend chart, '+selectedRange.label.toLowerCase()+', '+points.length+' measurements">'+
       '<defs><linearGradient id="'+gradientId+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--color-chart-fill)" stop-opacity=".30"/><stop offset="100%" stop-color="var(--color-chart-fill)" stop-opacity="0"/></linearGradient></defs>'+
       grid+
-      (areaPath?'<path class="chart-area-fill" d="'+areaPath+'" style="fill:url(#'+gradientId+')"/>':"")+
+      '<path class="chart-area-fill" d="'+areaPath+'" style="fill:url(#'+gradientId+')"/>'+
       '<path class="chart-line" d="'+linePath+'"/>'+
       dots+labels+
     '</svg>';

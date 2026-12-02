@@ -625,6 +625,29 @@
         "pencilExercise": "not_completed"
       },
       "notes": "Reflection: Low productivity."
+    },
+    {
+      "date": "2026-12-02",
+      "weightKg": 67.8,
+      "caloriesKcal": 1700,
+      "proteinG": 95,
+      "studyHours": 5,
+      "pushups": 20,
+      "pullups": 2,
+      "habits": {
+        "minoxidil": "completed",
+        "scalpMassage": "completed",
+        "biotin": "completed",
+        "faceWash": "not_completed",
+        "gheeLips": "completed",
+        "gym": "completed",
+        "b12": "completed",
+        "creatine": "completed",
+        "scheduledSupplement": null,
+        "tongueTwisters": "not_completed",
+        "pencilExercise": "not_completed"
+      },
+      "notes": "Reflection: Low productivity."
     }
   ],
   "weekly": []

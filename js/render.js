@@ -103,7 +103,7 @@ function renderHabitSnapshot(listId,dateId,date,log,emptyText,editable=false){
     const checked=status==="completed"?" checked":"";
     const partial=status==="partial"?' data-indeterminate="true"':"";
     const accessibleStatus=snapshotLabel(status);
-    const cardContent='<span class="habit-snapshot-card-content"><span class="habit-snapshot-name">'+escapeHTML(name)+'</span><span class="status habit-snapshot-state status-pill--'+statusClass+'" role="img" aria-label="'+accessibleStatus+'" title="'+accessibleStatus+'"><span class="habit-snapshot-dot" aria-hidden="true"></span></span></span>';
+    const cardContent='<span class="habit-snapshot-card-content"><span class="habit-snapshot-name">'+escapeHTML(name)+'</span><span class="status habit-snapshot-state status-pill--'+statusClass+'" role="img" aria-label="'+accessibleStatus+'"><span class="habit-snapshot-dot" aria-hidden="true"></span></span></span>';
     const toggle=editable
       ?'<label class="habit-snapshot-toggle" aria-label="Mark '+escapeHTML(name)+' completed or not completed"><input class="habit-snapshot-checkbox" type="checkbox" data-habit-toggle data-habit-key="'+key+'" data-habit-date="'+recordDate+'" aria-label="Mark '+escapeHTML(name)+' completed"'+checked+disabled+partial+'><span class="habit-snapshot-indicator" aria-hidden="true"></span>'+cardContent+'</label>'
       :'<div class="habit-snapshot-readonly">'+cardContent+'</div>';

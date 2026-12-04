@@ -4054,3 +4054,13 @@
 @media(prefers-reduced-motion:reduce){
   :is(.overview-current-habit-snapshot,.overview-previous-habit-snapshot) .habit-snapshot-row::after{transition:none!important;animation:none!important}
 }
+
+/* Ensure the detail arrow remains above the full-card checkbox hit area */
+:is(.overview-current-habit-snapshot,.overview-previous-habit-snapshot) .habit-snapshot-detail{
+  z-index:20!important;
+  pointer-events:auto!important;
+  position:absolute!important;
+  cursor:pointer!important;
+  touch-action:manipulation;
+}
+.overview-current-habit-snapshot .habit-snapshot-toggle{z-index:1!important}

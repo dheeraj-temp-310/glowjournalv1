@@ -45,37 +45,23 @@ function setStreakHealth(id,streak){
   if(element)element.innerHTML=streakMarkup(streak);
 }
 
-const SNAPSHOT_HABITS=[
-  ["Face wash","faceWash","daily"],
-  ["Minoxidil","minoxidil","daily"],
-  ["Scalp massage","scalpMassage","daily"],
-  ["Biotin","biotin","daily"],
-  ["Charcoal mask","charcoalMask","sunday"],
-  ["Face scrub","faceScrub","sunday"],
-  ["Derma roller","dermaRoller","sunday"],
-  ["Lip care","lipCare","daily"],
-  ["Vitamin B12","vitaminB12","daily"],
-  ["Creatine","creatine","daily"],
-  ["Gym","gym","gym"],
-  ["Practice tongue twisters","tongueTwisters","daily"],
-  ["Pencil exercise","pencilExercise","daily"],
-  ["Vitamin D","vitaminD","vitaminD"]
-];
-
-function snapshotHabitStatus(log,key,schedule){
-  const status=getHabitStatus(log,key);
-  if(status!=="not_reported"||!log?.date)return status;
-  const weekday=new Date(log.date+"T12:00:00").getDay();
-  if(schedule==="sunday"&&weekday!==0)return "not_due";
-  if(schedule==="gym"&&weekday===0)return "not_due";
-  if(schedule==="vitaminD"&&!isVitaminDScheduledDate(log.date))return "not_due";
-  return status;
-}
-
 function habitSnapshotItems(log){
-  return SNAPSHOT_HABITS.map(([name,key,schedule])=>[
-    name,key,snapshotHabitStatus(log,key,schedule)
-  ]);
+  return [
+    ["Face wash","faceWash",getHabitStatus(log,"faceWash")],
+    ["Minoxidil","minoxidil",getHabitStatus(log,"minoxidil")],
+    ["Scalp massage","scalpMassage",getHabitStatus(log,"scalpMassage")],
+    ["Biotin","biotin",getHabitStatus(log,"biotin")],
+    ["Charcoal mask","charcoalMask",getHabitStatus(log,"charcoalMask")],
+    ["Face scrub","faceScrub",getHabitStatus(log,"faceScrub")],
+    ["Derma roller","dermaRoller",getHabitStatus(log,"dermaRoller")],
+    ["Lip care","lipCare",getHabitStatus(log,"lipCare")],
+    ["Vitamin B12","vitaminB12",getHabitStatus(log,"vitaminB12")],
+    ["Creatine","creatine",getHabitStatus(log,"creatine")],
+    ["Gym","gym",getHabitStatus(log,"gym")],
+    ["Practice tongue twisters","tongueTwisters",getHabitStatus(log,"tongueTwisters")],
+    ["Pencil exercise","pencilExercise",getHabitStatus(log,"pencilExercise")],
+    ["Vitamin D","vitaminD",getHabitStatus(log,"vitaminD")]
+  ];
 }
 
 function snapshotLabel(status){
@@ -88,7 +74,7 @@ function snapshotLabel(status){
   })[status]||"Not reported";
 }
 
-function renderHabitSnapshot(listId,dateId,date,log,emptyText,editable=false){
+function renderHabitSnapshot(listId,dateId,date,log,emptyText){
   const dateElement=$(dateId);
   const listElement=$(listId);
   dateElement.textContent=formatDate(log?.date||date);
@@ -96,22 +82,10 @@ function renderHabitSnapshot(listId,dateId,date,log,emptyText,editable=false){
     listElement.innerHTML='<div class="empty-state compact">'+escapeHTML(emptyText)+'</div>';
     return;
   }
-  const recordDate=escapeHTML(log.date||date||"");
   listElement.innerHTML=habitSnapshotItems(log).map(([name,key,status])=>{
     const statusClass=status==="completed"?"taken":status==="not_completed"?"not-taken":status==="partial"?"partial":status==="not_due"?"not-due":"not-reported";
-    const disabled=status==="not_due"?" disabled":"";
-    const checked=status==="completed"?" checked":"";
-    const partial=status==="partial"?' data-indeterminate="true"':"";
-    const control=editable
-      ?'<label class="habit-snapshot-toggle"><input class="habit-snapshot-checkbox" type="checkbox" data-habit-toggle data-habit-key="'+key+'" data-habit-date="'+recordDate+'" aria-label="Mark '+escapeHTML(name)+' completed"'+checked+disabled+partial+'><span aria-hidden="true"></span></label>'
-      :'<span class="habit-snapshot-spacer" aria-hidden="true"></span>';
-    return '<div class="habit-item habit-snapshot-row">'+
-      '<button type="button" class="habit-snapshot-detail task-open" data-task-id="'+key+'" aria-label="Open '+escapeHTML(name)+' details"><span>'+escapeHTML(name)+'</span><span class="task-open-chevron" aria-hidden="true">↗</span></button>'+
-      '<span class="status status-pill--'+statusClass+'">'+snapshotLabel(status)+'</span>'+
-      control+
-    '</div>';
+    return '<button type="button" class="habit-item task-open" data-task-id="'+key+'" aria-label="Open '+name+' details"><span>'+name+'</span><span class="status status-pill--'+statusClass+'">'+snapshotLabel(status)+'</span><span class="task-open-chevron" aria-hidden="true">↗</span></button>';
   }).join("");
-  listElement.querySelectorAll('input[data-indeterminate="true"]').forEach(input=>{input.indeterminate=true;});
 }
 
 const OVERVIEW_TASKS=[
@@ -515,7 +489,7 @@ function renderStats(data,rows){
   const todayDate=todayISO();
   const todayLog=rows.find(row=>row.date===todayDate)||null;
   const previousLog=rows.filter(row=>row.date<todayDate).sort((a,b)=>a.date.localeCompare(b.date)).slice(-1)[0]||null;
-  renderHabitSnapshot("habitSnapshot","snapshotDate",todayDate,todayLog||{date:todayDate,habits:{}},"No habits logged today yet.",true);
+  renderHabitSnapshot("habitSnapshot","snapshotDate",todayDate,todayLog||{date:todayDate,habits:{}},"No habits logged today yet.");
   renderHabitSnapshot("lastHabitSnapshot","lastSnapshotDate",previousLog?.date||null,previousLog,"No previous check-in yet.");
 }
 

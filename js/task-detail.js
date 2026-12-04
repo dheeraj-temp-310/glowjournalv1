@@ -442,7 +442,12 @@ export function initTaskDetails(getLogs,getTargets=()=>({})){
 
   document.addEventListener("click",event=>{
     const detailLink=event.target.closest("a.habit-snapshot-detail[data-task-id]");
-    if(detailLink)return; // Native navigation loads ?task=... and initTaskDetails opens the selected page.
+    if(detailLink){
+      event.preventDefault();
+      event.stopPropagation();
+      showTask(detailLink.dataset.taskId);
+      return;
+    }
     const taskButton=event.target.closest("[data-task-id]:not(.habit-snapshot-detail)");
     if(!taskButton)return;
     event.preventDefault();

@@ -1,5 +1,5 @@
 const STATUS_VALUES=new Set(["completed","not_completed","partial","not_due","not_reported"]);
-const HABIT_ALIASES={
+export const HABIT_ALIASES={
   faceWash:["faceWash"],
   minoxidil:["minoxidil","hairTreatment"],
   scalpMassage:["scalpMassage","scalpCare"],

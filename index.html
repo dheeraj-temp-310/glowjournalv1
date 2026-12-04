@@ -11,8 +11,8 @@
   <title>Glow Journal — Personal Progress</title>
 <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/base.css" />
-  <link rel="stylesheet" href="css/layout.css?v=20261201-overview-two-habit-snapshots-1" />
-  <link rel="stylesheet" href="css/components.css?v=20261202-weight-chart-repaired-continuous-2" />
+  <link rel="stylesheet" href="css/layout.css?v=20261204-overview-today-first-1" />
+  <link rel="stylesheet" href="css/components.css?v=20261204-overview-today-first-1" />
   <link rel="stylesheet" href="css/motion.css?v=20261201-detail-ios-2" />
 </head>
 <body>
@@ -78,6 +78,7 @@
       </section>
 
       <section class="page-section" id="overview" aria-label="Dashboard overview">
+        <article class="panel habit-snapshot-panel"><div class="panel-heading"><div><p class="eyebrow">TODAY'S RHYTHM</p><h2>Habit snapshot</h2></div><span class="date-chip" id="snapshotDate">Today</span></div><div class="habit-list" id="habitSnapshot"><div class="empty-state compact">Your daily habits will appear here after your first log.</div></div></article>
         <div class="stats-grid overview-priority-grid">
           <article class="stat-card featured task-open metric-stat-card overview-metric-card" data-task-id="weight" role="button" tabindex="0" aria-label="Open weight details">
             <div class="stat-top"><span>7-day average · Weight</span><span class="stat-top-actions"><span class="mini-tag">BODY</span><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="overview-open-mark" aria-hidden="true">↗</span></span></div>
@@ -116,10 +117,7 @@
             <div class="stat-streak" id="studyStreakHealth"></div>
           </article>
         </div>
-        <div class="content-grid overview-habit-snapshots">
-          <article class="panel habit-snapshot-panel"><div class="panel-heading"><div><p class="eyebrow">TODAY'S RHYTHM</p><h2>Habit snapshot</h2></div><span class="date-chip" id="snapshotDate">Today</span></div><div class="habit-list" id="habitSnapshot"><div class="empty-state compact">Your daily habits will appear here after your first log.</div></div></article>
-          <article class="panel habit-snapshot-panel"><div class="panel-heading"><div><p class="eyebrow">LAST LOGGED</p><h2>Previous check-in</h2></div><span class="date-chip" id="lastSnapshotDate">—</span></div><div class="habit-list" id="lastHabitSnapshot"><div class="empty-state compact">Your previous daily check-in will appear here.</div></div></article>
-        </div>
+        <article class="panel habit-snapshot-panel"><div class="panel-heading"><div><p class="eyebrow">LAST LOGGED</p><h2>Previous check-in</h2></div><span class="date-chip" id="lastSnapshotDate">—</span></div><div class="habit-list" id="lastHabitSnapshot"><div class="empty-state compact">Your previous daily check-in will appear here.</div></div></article>
         <article class="panel task-completion-panel task-completion-panel--weekly-only" aria-label="Task and metric monitoring over the last seven days">
           <div class="task-completion-week-topline" aria-live="polite">
             <strong id="overviewTaskWeekCount">— / — tasks completed</strong>
@@ -329,6 +327,6 @@
     </form>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="js/main.js?v=20261202-weight-chart-repaired-continuous-2"></script>
+  <script type="module" src="js/main.js?v=20261204-habit-backup-main-1"></script>
 </body>
 </html>

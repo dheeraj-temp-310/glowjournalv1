@@ -1,11 +1,12 @@
 import {loadData,todayISO} from "./data.js?v=20261201-render-recovery-1";
-import {createLogStore} from "./store.js?v=20261201-github-json-priority-1";
+import {createLogStore} from "./store.js?v=20261204-habit-backup-store-1";
+import {setHabitOverride} from "./habit-overrides.js?v=20261204-habit-overrides-1";
 import {renderDashboard} from "./render.js?v=20261202-weight-chart-repaired-continuous-2";
 import {initNavigation} from "./nav.js";
 import {initPresentationFX} from "./fx.js";
 import {isVitaminDScheduledDate} from "./supplements.js?v=20261201-render-recovery-1";
 import {initTaskDetails} from "./task-detail.js?v=20261202-weight-chart-ranges-1";
-import {initPersonalDevelopment} from "./personal-development.js?v=20261201-pers-dev-haircare-2";
+import {initPersonalDevelopment} from "./personal-development.js?v=20261204-habit-backup-personal-dev-1";
 
 const $=id=>document.getElementById(id);
 const safeNum=value=>value===""||value==null?null:Number(value);
@@ -25,6 +26,20 @@ async function start(){
     renderDashboard(data,allLogs());
     refreshPersonalDevelopment();
   };
+
+  $("habitSnapshot").addEventListener("click",event=>{
+    const toggle=event.target.closest(".habit-toggle");
+    if(!toggle||toggle.disabled)return;
+    const tile=toggle.closest(".habit-tile");
+    const key=tile?.dataset.habit;
+    if(!key)return;
+    const nextStatus=tile.dataset.state==="completed"?"not_completed":"completed";
+    setHabitOverride(todayISO(),key,nextStatus);
+    render();
+    const updatedToggle=Array.from($("habitSnapshot").querySelectorAll(".habit-toggle"))
+      .find(control=>control.closest(".habit-tile")?.dataset.habit===key);
+    updatedToggle?.focus();
+  });
   const dialog=$("logDialog");
   const targetsDialog=$("targetsDialog");
 

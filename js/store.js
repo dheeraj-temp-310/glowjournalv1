@@ -1,11 +1,26 @@
+import {applyOverrides,getOverrides} from "./habit-overrides.js?v=20261204-habit-overrides-1";
+
 const STORE="glowJournalDailyLogsV1";
 const TARGET_STORE="glowJournalTargetsV1";
+const HABIT_OVERRIDE_STORE="glowJournalHabitOverridesV1";
 const DEFAULT_TARGETS={
   goalWeightKg:62,
   calorieTarget:1550,
   proteinTargetG:80,
   studyHoursTarget:16
 };
+
+function isPlainObject(value){
+  if(!value||typeof value!=="object"||Array.isArray(value))return false;
+  const prototype=Object.getPrototypeOf(value);
+  return prototype===Object.prototype||prototype===null;
+}
+
+function isValidISODate(value){
+  if(typeof value!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;
+  const date=new Date(value+"T00:00:00.000Z");
+  return !Number.isNaN(date.getTime())&&date.toISOString().slice(0,10)===value;
+}
 
 function validTarget(value,min,max){
   const number=Number(value);
@@ -64,7 +79,7 @@ export function createLogStore(data){
     // Keep browser-only records, but let the latest GitHub JSON record win on matching dates.
     localLogs.forEach(entry=>merged.set(entry.date,entry));
     (data.dailyLogs||[]).forEach(entry=>merged.set(entry.date,entry));
-    return Array.from(merged.values()).sort((a,b)=>a.date.localeCompare(b.date));
+    return applyOverrides(Array.from(merged.values()).sort((a,b)=>a.date.localeCompare(b.date)));
   }
 
   function upsert(record){
@@ -77,6 +92,7 @@ export function createLogStore(data){
     const backup={
       profile:{...data.profile,...getTargets()},
       dailyLogs:allLogs(),
+      habitOverrides:getOverrides(),
       weeklyReports:data.weeklyReports||[],
       exportedAt:new Date().toISOString()
     };
@@ -94,6 +110,18 @@ export function createLogStore(data){
       if(!Array.isArray(backup.dailyLogs))throw new Error("Invalid backup");
       localLogs=backup.dailyLogs;
       save();
+      if(Object.prototype.hasOwnProperty.call(backup,"habitOverrides")&&isPlainObject(backup.habitOverrides)){
+        const validatedOverrides=Object.create(null);
+        for(const [date,dateOverrides] of Object.entries(backup.habitOverrides)){
+          if(!isValidISODate(date)||!isPlainObject(dateOverrides))continue;
+          const validStatuses=Object.create(null);
+          for(const [key,status] of Object.entries(dateOverrides)){
+            if(status==="completed"||status==="not_completed")validStatuses[key]=status;
+          }
+          if(Object.keys(validStatuses).length)validatedOverrides[date]=validStatuses;
+        }
+        localStorage.setItem(HABIT_OVERRIDE_STORE,JSON.stringify(validatedOverrides));
+      }
       if(backup.profile){
         const result=updateTargets({
           goalWeightKg:backup.profile.goalWeightKg??getTargets().goalWeightKg,

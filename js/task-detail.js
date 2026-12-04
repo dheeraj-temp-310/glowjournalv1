@@ -1,5 +1,5 @@
 import {escapeHTML,formatDate,getHabitStatus,shiftDate,todayISO} from "./data.js?v=20261201-render-recovery-1";
-import {renderWeightChart} from "./render.js?v=20261204-task-arrow-previous-grid-8";
+import {renderWeightChart} from "./render.js?v=20261204-habit-color-dots-9";
 import {getVitaminDSchedule,isVitaminDScheduledDate} from "./supplements.js?v=20261201-render-recovery-1";
 import {getHabitStreakHealth,getMetricStreakHealth,formatStreakCount} from "./streaks.js?v=20261201-gym-restday-cards-4";
 

@@ -1,12 +1,12 @@
 import {loadData,todayISO} from "./data.js?v=20261201-render-recovery-1";
-import {createLogStore} from "./store.js?v=20261204-habit-overrides-1";
+import {createLogStore} from "./store.js?v=20261204-habit-backup-store-1";
 import {setHabitOverride} from "./habit-overrides.js?v=20261204-habit-overrides-1";
-import {renderDashboard} from "./render.js?v=20261204-today-habit-tiles-1";
+import {renderDashboard} from "./render.js?v=20261202-weight-chart-repaired-continuous-2";
 import {initNavigation} from "./nav.js";
 import {initPresentationFX} from "./fx.js";
 import {isVitaminDScheduledDate} from "./supplements.js?v=20261201-render-recovery-1";
 import {initTaskDetails} from "./task-detail.js?v=20261202-weight-chart-ranges-1";
-import {initPersonalDevelopment} from "./personal-development.js?v=20261201-pers-dev-haircare-2";
+import {initPersonalDevelopment} from "./personal-development.js?v=20261204-habit-backup-personal-dev-1";
 
 const $=id=>document.getElementById(id);
 const safeNum=value=>value===""||value==null?null:Number(value);

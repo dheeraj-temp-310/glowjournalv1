@@ -1,6 +1,6 @@
 import {escapeHTML,formatDate,getHabitStatus,todayISO} from "./data.js?v=20261201-render-recovery-1";
-import {renderDotStrip} from "./supplements.js?v=20261201-pers-dev-haircare-2";
-import {getHabitStreakHealth,formatStreakCount} from "./streaks.js?v=20261201-pers-dev-haircare-2";
+import {renderDotStrip} from "./supplements.js?v=20261201-render-recovery-1";
+import {getHabitStreakHealth,formatStreakCount} from "./streaks.js?v=20261201-gym-restday-cards-4";
 
 const YOUTUBE_HOSTS=new Set(["youtube.com","www.youtube.com","m.youtube.com","youtu.be","www.youtube-nocookie.com"]);
 

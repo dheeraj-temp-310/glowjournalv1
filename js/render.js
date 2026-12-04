@@ -102,12 +102,12 @@ function renderHabitSnapshot(listId,dateId,date,log,emptyText,editable=false){
     const disabled=status==="not_due"?" disabled":"";
     const checked=status==="completed"?" checked":"";
     const partial=status==="partial"?' data-indeterminate="true"':"";
+    const statusMarkup='<span class="status status-pill--'+statusClass+'">'+snapshotLabel(status)+'</span>';
     const control=editable
-      ?'<label class="habit-snapshot-toggle"><input class="habit-snapshot-checkbox" type="checkbox" data-habit-toggle data-habit-key="'+key+'" data-habit-date="'+recordDate+'" aria-label="Mark '+escapeHTML(name)+' completed"'+checked+disabled+partial+'><span aria-hidden="true"></span></label>'
-      :'<span class="habit-snapshot-spacer" aria-hidden="true"></span>';
+      ?'<label class="habit-snapshot-toggle" aria-label="Toggle '+escapeHTML(name)+'"><span class="habit-snapshot-status">'+statusMarkup+'</span><input class="habit-snapshot-checkbox" type="checkbox" data-habit-toggle data-habit-key="'+key+'" data-habit-date="'+recordDate+'" aria-label="Mark '+escapeHTML(name)+' completed"'+checked+disabled+partial+'><span aria-hidden="true"></span></label>'
+      :statusMarkup+'<span class="habit-snapshot-spacer" aria-hidden="true"></span>';
     return '<div class="habit-item habit-snapshot-row">'+
-      '<button type="button" class="habit-snapshot-detail task-open" data-task-id="'+key+'" aria-label="Open '+escapeHTML(name)+' details"><span>'+escapeHTML(name)+'</span><span class="task-open-chevron" aria-hidden="true">↗</span></button>'+
-      '<span class="status status-pill--'+statusClass+'">'+snapshotLabel(status)+'</span>'+
+      '<span class="habit-snapshot-name">'+escapeHTML(name)+'</span>'+
       control+
     '</div>';
   }).join("");

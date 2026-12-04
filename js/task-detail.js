@@ -1,5 +1,5 @@
 import {escapeHTML,formatDate,getHabitStatus,shiftDate,todayISO} from "./data.js?v=20261201-render-recovery-1";
-import {renderWeightChart} from "./render.js?v=20261204-habit-color-dots-10";
+import {renderWeightChart} from "./render.js?v=20261204-habit-banner-direct-links-11";
 import {getVitaminDSchedule,isVitaminDScheduledDate} from "./supplements.js?v=20261201-render-recovery-1";
 import {getHabitStreakHealth,getMetricStreakHealth,formatStreakCount} from "./streaks.js?v=20261201-gym-restday-cards-4";
 
@@ -441,10 +441,11 @@ export function initTaskDetails(getLogs,getTargets=()=>({})){
   });
 
   document.addEventListener("click",event=>{
-    const taskButton=event.target.closest(".habit-snapshot-detail[data-task-id], [data-task-id]");
+    const detailLink=event.target.closest("a.habit-snapshot-detail[data-task-id]");
+    if(detailLink)return; // Native navigation loads ?task=... and initTaskDetails opens the selected page.
+    const taskButton=event.target.closest("[data-task-id]:not(.habit-snapshot-detail)");
     if(!taskButton)return;
     event.preventDefault();
-    if(taskButton.classList.contains("habit-snapshot-detail"))event.stopPropagation();
     showTask(taskButton.dataset.taskId);
   });
 

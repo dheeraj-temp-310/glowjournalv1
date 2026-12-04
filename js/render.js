@@ -1,6 +1,7 @@
 import {escapeHTML,formatDate,getHabitStatus,shiftDate,todayISO} from "./data.js?v=20261201-render-recovery-1";
 import {isVitaminDScheduledDate,renderHaircare,renderSupplements} from "./supplements.js?v=20261201-render-recovery-1";
 import {getHabitStreakHealth,getMetricStreakHealth} from "./streaks.js?v=20261201-gym-restday-cards-4";
+import {HABIT_DEFS,isHabitDue} from "./habit-overrides.js?v=20261204-habit-overrides-1";
 
 const $=id=>document.getElementById(id);
 
@@ -85,6 +86,28 @@ function renderHabitSnapshot(listId,dateId,date,log,emptyText){
   listElement.innerHTML=habitSnapshotItems(log).map(([name,key,status])=>{
     const statusClass=status==="completed"?"taken":status==="not_completed"?"not-taken":status==="partial"?"partial":status==="not_due"?"not-due":"not-reported";
     return '<button type="button" class="habit-item task-open" data-task-id="'+key+'" aria-label="Open '+name+' details"><span>'+name+'</span><span class="status status-pill--'+statusClass+'">'+snapshotLabel(status)+'</span><span class="task-open-chevron" aria-hidden="true">↗</span></button>';
+  }).join("");
+}
+
+function renderTodayTiles(log){
+  const container=$("habitSnapshot");
+  if(!container)return;
+  const today=todayISO();
+  const dateElement=$("snapshotDate");
+  if(dateElement)dateElement.textContent=formatDate(log?.date||today);
+  container.innerHTML=HABIT_DEFS.map(({key,name})=>{
+    const due=isHabitDue(key,today);
+    const status=due?getHabitStatus(log,key):"not_due";
+    const disabled=due?"":" disabled";
+    const checked=status==="completed"?"true":"false";
+    return '<div class="habit-tile" data-habit="'+escapeHTML(key)+'" data-state="'+status+'">'+
+      '<button type="button" class="habit-toggle" role="checkbox" aria-checked="'+checked+'" aria-label="'+escapeHTML(name)+", "+snapshotLabel(status)+'. Press to change."'+disabled+'>'+
+        '<span class="habit-name">'+escapeHTML(name)+'</span>'+
+        '<span class="habit-box" aria-hidden="true"></span>'+
+      '</button>'+
+      '<a class="habit-open" href="?task='+encodeURIComponent(key)+'" data-task-id="'+escapeHTML(key)+'" aria-label="Open '+escapeHTML(name)+' details">↗</a>'+
+      '<span class="habit-bar" aria-hidden="true"></span>'+
+    '</div>';
   }).join("");
 }
 
@@ -489,7 +512,7 @@ function renderStats(data,rows){
   const todayDate=todayISO();
   const todayLog=rows.find(row=>row.date===todayDate)||null;
   const previousLog=rows.filter(row=>row.date<todayDate).sort((a,b)=>a.date.localeCompare(b.date)).slice(-1)[0]||null;
-  renderHabitSnapshot("habitSnapshot","snapshotDate",todayDate,todayLog||{date:todayDate,habits:{}},"No habits logged today yet.");
+  renderTodayTiles(todayLog||{date:todayDate,habits:{}});
   renderHabitSnapshot("lastHabitSnapshot","lastSnapshotDate",previousLog?.date||null,previousLog,"No previous check-in yet.");
 }
 

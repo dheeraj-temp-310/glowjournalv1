@@ -2970,3 +2970,8 @@
   }
 
 }
+
+/* Today habit tiles · minimal structure */
+.habit-tile{position:relative}
+.habit-toggle{display:flex;width:100%;min-height:56px;align-items:center;justify-content:space-between;text-align:left}
+.habit-open{position:absolute;top:4px;right:4px}

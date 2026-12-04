@@ -3133,3 +3133,224 @@
   .habit-snapshot-spacer{width:42px;height:42px}
   .habit-snapshot-checkbox{width:23px;height:23px;min-width:23px;min-height:23px;flex-basis:23px}
 }
+
+/* Final habit tile polish — clear name link, readable status, separate tick */
+.overview-current-habit-snapshot .habit-snapshot-panel{
+  padding:22px 24px 24px;
+  background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.035));
+}
+.overview-current-habit-snapshot .panel-heading{margin-bottom:15px;align-items:center}
+.overview-current-habit-snapshot .panel-heading h2{font-size:21px;letter-spacing:-.02em;font-weight:650}
+.overview-current-habit-snapshot .eyebrow{font-size:11px;letter-spacing:.075em;font-weight:650}
+.overview-current-habit-snapshot .date-chip{font-size:12px;font-weight:550;padding:8px 13px}
+.overview-current-habit-snapshot .habit-list{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-auto-rows:82px;
+  align-items:stretch;
+  gap:9px;
+}
+.overview-current-habit-snapshot .habit-snapshot-row{
+  position:relative;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 44px;
+  grid-template-rows:minmax(0,1fr) 24px;
+  grid-template-areas:"detail toggle" "state toggle";
+  align-items:center;
+  gap:3px 8px;
+  width:100%;
+  min-width:0;
+  min-height:82px;
+  height:82px;
+  max-height:82px;
+  padding:9px 10px;
+  border:1px solid var(--color-line);
+  border-radius:15px;
+  background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.025));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.055),0 3px 10px rgba(0,0,0,.035);
+  overflow:hidden;
+  transition:border-color .2s ease,background .2s ease,box-shadow .2s ease;
+}
+.overview-current-habit-snapshot .habit-snapshot-row:hover{
+  border-color:var(--color-glass-border);
+  background:linear-gradient(145deg,rgba(255,255,255,.095),rgba(255,255,255,.04));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 5px 15px rgba(0,0,0,.055);
+}
+.overview-current-habit-snapshot .habit-snapshot-detail{
+  grid-area:detail;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  min-width:0;
+  width:100%;
+  height:100%;
+  min-height:0;
+  padding:0 2px;
+  border:0;
+  border-radius:7px;
+  background:transparent;
+  color:var(--color-text);
+  text-align:left;
+  cursor:pointer;
+}
+.overview-current-habit-snapshot .habit-snapshot-detail:hover{background:transparent}
+.overview-current-habit-snapshot .habit-snapshot-name{
+  min-width:0;
+  width:auto;
+  font-size:14px;
+  font-weight:650;
+  line-height:1.25;
+  letter-spacing:-.005em;
+  overflow-wrap:anywhere;
+}
+.overview-current-habit-snapshot .habit-snapshot-detail-arrow{
+  display:grid;
+  flex:0 0 20px;
+  width:20px;
+  height:20px;
+  place-items:center;
+  border-radius:7px;
+  background:rgba(255,255,255,.055);
+  color:var(--color-muted);
+  font-size:12px;
+  line-height:1;
+  opacity:.78;
+  transition:background .18s ease,color .18s ease,transform .18s ease;
+}
+.overview-current-habit-snapshot .habit-snapshot-detail:hover .habit-snapshot-detail-arrow{
+  background:var(--color-accent-soft);
+  color:var(--color-accent-strong);
+  transform:translate(1px,-1px);
+}
+.overview-current-habit-snapshot .habit-snapshot-state{
+  grid-area:state;
+  justify-self:start;
+  align-self:center;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  width:max-content;
+  max-width:100%;
+  min-height:21px;
+  padding:3px 8px!important;
+  border:1px solid transparent!important;
+  border-radius:7px!important;
+  background:rgba(255,255,255,.055)!important;
+  box-shadow:none!important;
+  font-size:11.5px!important;
+  font-weight:600!important;
+  line-height:1.1;
+  white-space:nowrap!important;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.overview-current-habit-snapshot .habit-snapshot-state.status-pill--taken{
+  color:var(--color-taken)!important;
+  background:rgba(76,175,112,.12)!important;
+}
+.overview-current-habit-snapshot .habit-snapshot-state.status-pill--not-taken{
+  color:var(--color-not-taken)!important;
+  background:rgba(205,105,105,.11)!important;
+}
+.overview-current-habit-snapshot .habit-snapshot-state.status-pill--partial{
+  color:var(--color-warning)!important;
+  background:rgba(208,165,88,.12)!important;
+}
+.overview-current-habit-snapshot .habit-snapshot-state.status-pill--not-reported{
+  color:var(--color-muted)!important;
+  background:rgba(150,165,151,.10)!important;
+}
+.overview-current-habit-snapshot .habit-snapshot-state.status-pill--not-due{
+  color:var(--color-subtle)!important;
+  border-style:dashed!important;
+  border-color:var(--color-line)!important;
+  background:transparent!important;
+}
+.overview-current-habit-snapshot .habit-snapshot-toggle{
+  grid-area:toggle;
+  justify-self:end;
+  align-self:center;
+  display:grid;
+  place-items:center;
+  width:44px;
+  min-width:44px;
+  height:44px;
+  min-height:44px;
+  margin:0;
+  border:1px solid transparent;
+  border-radius:12px;
+  background:rgba(255,255,255,.045);
+  cursor:pointer;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease;
+}
+.overview-current-habit-snapshot .habit-snapshot-toggle:hover{
+  border-color:var(--color-glass-border);
+  background:rgba(255,255,255,.095);
+}
+.overview-current-habit-snapshot .habit-snapshot-checkbox{
+  display:block;
+  width:24px;
+  min-width:24px;
+  height:24px;
+  min-height:24px;
+  margin:0;
+  border-radius:7px;
+}
+.overview-current-habit-snapshot .habit-snapshot-toggle:has(.habit-snapshot-checkbox:disabled){
+  opacity:.45;
+  cursor:not-allowed;
+}
+.overview-current-habit-snapshot .habit-snapshot-spacer{
+  grid-area:toggle;
+  width:44px;
+  height:44px;
+}
+@media(max-width:1200px){
+  .overview-current-habit-snapshot .habit-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .overview-current-habit-snapshot .habit-snapshot-panel{padding:17px}
+  .overview-current-habit-snapshot .habit-list{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-auto-rows:78px;
+    gap:8px;
+  }
+  .overview-current-habit-snapshot .habit-snapshot-row{
+    grid-template-columns:minmax(0,1fr) 42px;
+    grid-template-rows:minmax(0,1fr) 22px;
+    min-height:78px;
+    height:78px;
+    max-height:78px;
+    padding:8px;
+    gap:3px 6px;
+  }
+  .overview-current-habit-snapshot .habit-snapshot-name{font-size:13px}
+  .overview-current-habit-snapshot .habit-snapshot-state{font-size:10.5px!important;padding-inline:6px!important}
+  .overview-current-habit-snapshot .habit-snapshot-toggle{width:42px;min-width:42px;height:44px;min-height:44px}
+}
+@media(max-width:380px){
+  .overview-current-habit-snapshot .habit-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .overview-current-habit-snapshot .habit-snapshot-row{padding:7px}
+  .overview-current-habit-snapshot .habit-snapshot-name{font-size:12.5px}
+  .overview-current-habit-snapshot .habit-snapshot-state{font-size:10px!important}
+}
+@media(prefers-color-scheme:dark){
+  .overview-current-habit-snapshot .habit-snapshot-panel{
+    background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.045));
+  }
+  .overview-current-habit-snapshot .habit-snapshot-row{
+    background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.025));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 4px 14px rgba(0,0,0,.10);
+  }
+  .overview-current-habit-snapshot .habit-snapshot-state.status-pill--taken{color:#a8e4b8!important;background:rgba(66,180,105,.14)!important}
+  .overview-current-habit-snapshot .habit-snapshot-state.status-pill--not-taken{color:#e3a2a2!important;background:rgba(190,94,94,.15)!important}
+  .overview-current-habit-snapshot .habit-snapshot-state.status-pill--partial{color:#e8c88e!important;background:rgba(198,157,75,.14)!important}
+  .overview-current-habit-snapshot .habit-snapshot-state.status-pill--not-reported{color:#c4cec5!important;background:rgba(255,255,255,.07)!important}
+  .overview-current-habit-snapshot .habit-snapshot-state.status-pill--not-due{color:#aab7ac!important;border-color:rgba(255,255,255,.15)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .overview-current-habit-snapshot .habit-snapshot-row,
+  .overview-current-habit-snapshot .habit-snapshot-detail-arrow,
+  .overview-current-habit-snapshot .habit-snapshot-toggle{transition:none!important}
+}

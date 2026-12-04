@@ -3354,3 +3354,318 @@
   .overview-current-habit-snapshot .habit-snapshot-detail-arrow,
   .overview-current-habit-snapshot .habit-snapshot-toggle{transition:none!important}
 }
+
+/* HABIT SNAPSHOT — whole tile is the check target; only the corner arrow navigates */
+.overview-current-habit-snapshot .habit-snapshot-panel{
+  padding:22px 24px 24px;
+  background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.035));
+}
+.overview-current-habit-snapshot .panel-heading{margin-bottom:16px}
+.overview-current-habit-snapshot .panel-heading h2{
+  font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--color-text);
+}
+.overview-current-habit-snapshot .eyebrow{
+  font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--color-muted);
+}
+.overview-current-habit-snapshot .date-chip{
+  font-size:12px;font-weight:600;color:var(--color-text);
+}
+.overview-current-habit-snapshot .habit-list{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-auto-rows:82px;
+  gap:10px;
+  align-items:stretch;
+}
+.overview-current-habit-snapshot .habit-snapshot-row{
+  position:relative;
+  display:block!important;
+  width:100%;
+  min-width:0;
+  height:82px;
+  min-height:82px;
+  max-height:82px;
+  padding:0;
+  border:1px solid rgba(58,82,64,.22);
+  border-radius:15px;
+  background:#f8faf7;
+  box-shadow:0 2px 8px rgba(20,36,24,.045),inset 0 1px 0 rgba(255,255,255,.90);
+  overflow:hidden;
+}
+.overview-current-habit-snapshot .habit-snapshot-toggle{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:space-between;
+  width:100%;
+  height:100%;
+  min-height:0;
+  margin:0;
+  padding:12px 46px 10px 14px;
+  border:0;
+  border-radius:inherit;
+  background:transparent;
+  cursor:pointer;
+  text-align:left;
+  transition:background .16s ease,box-shadow .16s ease;
+}
+.overview-current-habit-snapshot .habit-snapshot-toggle:hover{
+  background:rgba(63,112,77,.075);
+  border:0;
+}
+.overview-current-habit-snapshot .habit-snapshot-toggle:active{
+  transform:none;
+  background:rgba(63,112,77,.13);
+}
+.overview-current-habit-snapshot .habit-snapshot-card-content{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:8px;
+  width:100%;
+  min-width:0;
+  height:100%;
+  pointer-events:none;
+}
+.overview-current-habit-snapshot .habit-snapshot-name{
+  display:block;
+  width:100%;
+  min-width:0;
+  padding-right:2px;
+  color:#1c2e22!important;
+  font-size:15px!important;
+  font-weight:700!important;
+  line-height:1.25;
+  letter-spacing:-.01em;
+  text-align:left;
+  overflow-wrap:anywhere;
+}
+.overview-current-habit-snapshot .habit-snapshot-state{
+  display:inline-flex;
+  align-items:center;
+  justify-content:flex-start;
+  max-width:100%;
+  min-height:23px;
+  padding:4px 9px!important;
+  border:1px solid transparent!important;
+  border-radius:8px!important;
+  box-shadow:none!important;
+  font-size:12px!important;
+  font-weight:700!important;
+  line-height:1.1;
+  white-space:nowrap!important;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.overview-current-habit-snapshot .habit-snapshot-state.status-pill--taken{
+  color:#185b31!important;
+  background:#d9f1df!important;
+  border-color:#b8dfc2!important;
+}
+.overview-current-habit-snapshot .habit-snapshot-state.status-pill--not-taken{
+  color:#872b35!important;
+  background:#f8dfe0!important;
+  border-color:#ecc1c4!important;
+}
+.overview-current-habit-snapshot .habit-snapshot-state.status-pill--partial{
+  color:#714600!important;
+  background:#f7ebc9!important;
+  border-color:#e9d49b!important;
+}
+.overview-current-habit-snapshot .habit-snapshot-state.status-pill--not-reported{
+  color:#34443a!important;
+  background:#e8ede9!important;
+  border-color:#d2dbd3!important;
+}
+.overview-current-habit-snapshot .habit-snapshot-state.status-pill--not-due{
+  color:#46564b!important;
+  background:#f0f3f0!important;
+  border:1px dashed #aab8ad!important;
+}
+.overview-current-habit-snapshot .habit-snapshot-checkbox{
+  position:absolute!important;
+  width:1px!important;
+  height:1px!important;
+  min-width:1px!important;
+  min-height:1px!important;
+  padding:0!important;
+  margin:-1px!important;
+  overflow:hidden!important;
+  clip:rect(0,0,0,0)!important;
+  white-space:nowrap!important;
+  clip-path:inset(50%)!important;
+  opacity:0!important;
+}
+.overview-current-habit-snapshot .habit-snapshot-indicator{
+  position:absolute;
+  right:12px;
+  bottom:12px;
+  display:grid;
+  place-items:center;
+  width:27px;
+  height:27px;
+  border:1.5px solid #839287;
+  border-radius:8px;
+  background:#fff;
+  box-shadow:inset 0 1px 1px rgba(18,37,24,.06);
+  pointer-events:none;
+  transition:background .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+.overview-current-habit-snapshot .habit-snapshot-indicator::after{
+  content:"";
+  width:7px;
+  height:12px;
+  border:solid #fff;
+  border-width:0 2.3px 2.3px 0;
+  transform:rotate(45deg) scale(0);
+  transform-origin:center;
+  transition:transform .16s ease;
+}
+.overview-current-habit-snapshot .habit-snapshot-toggle:has(.habit-snapshot-checkbox:checked) .habit-snapshot-indicator{
+  border-color:#238447;
+  background:#238447;
+  box-shadow:0 2px 8px rgba(35,132,71,.22);
+}
+.overview-current-habit-snapshot .habit-snapshot-toggle:has(.habit-snapshot-checkbox:checked) .habit-snapshot-indicator::after{
+  transform:rotate(45deg) scale(1);
+}
+.overview-current-habit-snapshot .habit-snapshot-toggle:has(.habit-snapshot-checkbox:indeterminate) .habit-snapshot-indicator{
+  border-color:#a76a16;
+  background:#a76a16;
+}
+.overview-current-habit-snapshot .habit-snapshot-toggle:has(.habit-snapshot-checkbox:indeterminate) .habit-snapshot-indicator::after{
+  width:11px;height:2px;border:0;border-radius:2px;background:#fff;transform:none;
+}
+.overview-current-habit-snapshot .habit-snapshot-toggle:has(.habit-snapshot-checkbox:disabled){
+  cursor:not-allowed;
+}
+.overview-current-habit-snapshot .habit-snapshot-toggle:has(.habit-snapshot-checkbox:disabled) .habit-snapshot-indicator{
+  opacity:.32;background:#e3e9e4;
+}
+.overview-current-habit-snapshot .habit-snapshot-detail{
+  position:absolute;
+  z-index:3;
+  top:5px;
+  right:5px;
+  display:grid;
+  place-items:center;
+  width:25px;
+  height:25px;
+  min-width:25px;
+  min-height:25px;
+  padding:0;
+  border:0;
+  border-radius:7px;
+  background:rgba(255,255,255,.82);
+  color:#34483a;
+  font-size:12px;
+  font-weight:800;
+  line-height:1;
+  cursor:pointer;
+  opacity:.82;
+  box-shadow:0 1px 3px rgba(20,36,24,.08);
+  transition:background .16s ease,opacity .16s ease,transform .16s ease;
+}
+.overview-current-habit-snapshot .habit-snapshot-detail:hover{
+  opacity:1;
+  background:#e1eee4;
+  transform:translate(1px,-1px);
+}
+.overview-current-habit-snapshot .habit-snapshot-detail:focus-visible{
+  outline:2px solid #3c7950;
+  outline-offset:2px;
+}
+.overview-current-habit-snapshot .habit-snapshot-readonly{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  align-items:flex-start;
+  padding:12px 46px 10px 14px;
+}
+.overview-current-habit-snapshot .habit-snapshot-spacer{display:none}
+@media(prefers-color-scheme:dark){
+  .overview-current-habit-snapshot .habit-snapshot-panel{
+    background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.055));
+  }
+  .overview-current-habit-snapshot .habit-snapshot-row{
+    background:#2a3a30;
+    border-color:rgba(220,238,224,.23);
+    box-shadow:0 3px 12px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.075);
+  }
+  .overview-current-habit-snapshot .habit-snapshot-toggle:hover{
+    background:rgba(224,245,228,.07);
+  }
+  .overview-current-habit-snapshot .habit-snapshot-toggle:active{
+    background:rgba(224,245,228,.12);
+  }
+  .overview-current-habit-snapshot .habit-snapshot-name{
+    color:#f4f8f4!important;
+  }
+  .overview-current-habit-snapshot .habit-snapshot-state.status-pill--taken{
+    color:#d8f7df!important;background:#24543a!important;border-color:#397751!important;
+  }
+  .overview-current-habit-snapshot .habit-snapshot-state.status-pill--not-taken{
+    color:#ffe1e1!important;background:#66383c!important;border-color:#875055!important;
+  }
+  .overview-current-habit-snapshot .habit-snapshot-state.status-pill--partial{
+    color:#ffedc7!important;background:#5c4929!important;border-color:#7c6338!important;
+  }
+  .overview-current-habit-snapshot .habit-snapshot-state.status-pill--not-reported{
+    color:#f0f4f0!important;background:#45534a!important;border-color:#5b6c60!important;
+  }
+  .overview-current-habit-snapshot .habit-snapshot-state.status-pill--not-due{
+    color:#e0e8e1!important;background:#35443a!important;border-color:#718174!important;
+  }
+  .overview-current-habit-snapshot .habit-snapshot-indicator{
+    background:#26372c;border-color:#95a79a;
+  }
+  .overview-current-habit-snapshot .habit-snapshot-toggle:has(.habit-snapshot-checkbox:checked) .habit-snapshot-indicator{
+    background:#37a65d;border-color:#74cc8f;
+  }
+  .overview-current-habit-snapshot .habit-snapshot-toggle:has(.habit-snapshot-checkbox:disabled) .habit-snapshot-indicator{
+    background:#344239;border-color:#56665a;
+  }
+  .overview-current-habit-snapshot .habit-snapshot-detail{
+    background:rgba(12,20,15,.68);color:#f0f7f1;
+    box-shadow:0 1px 4px rgba(0,0,0,.2);
+  }
+  .overview-current-habit-snapshot .habit-snapshot-detail:hover{
+    background:#42664b;color:#fff;
+  }
+  .overview-current-habit-snapshot .habit-snapshot-detail:focus-visible{outline-color:#b9e9c3}
+}
+@media(max-width:1200px){
+  .overview-current-habit-snapshot .habit-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .overview-current-habit-snapshot .habit-snapshot-panel{padding:17px}
+  .overview-current-habit-snapshot .habit-list{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-auto-rows:84px;
+    gap:9px;
+  }
+  .overview-current-habit-snapshot .habit-snapshot-row{
+    height:84px;min-height:84px;max-height:84px;
+  }
+  .overview-current-habit-snapshot .habit-snapshot-name{font-size:14px!important}
+  .overview-current-habit-snapshot .habit-snapshot-state{font-size:11.5px!important}
+}
+@media(max-width:380px){
+  .overview-current-habit-snapshot .habit-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .overview-current-habit-snapshot .habit-snapshot-row{height:86px;min-height:86px;max-height:86px}
+  .overview-current-habit-snapshot .habit-snapshot-name{font-size:13px!important}
+  .overview-current-habit-snapshot .habit-snapshot-state{font-size:11px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .overview-current-habit-snapshot .habit-snapshot-row,
+  .overview-current-habit-snapshot .habit-snapshot-toggle,
+  .overview-current-habit-snapshot .habit-snapshot-indicator,
+  .overview-current-habit-snapshot .habit-snapshot-indicator::after,
+  .overview-current-habit-snapshot .habit-snapshot-detail{transition:none!important}
+}

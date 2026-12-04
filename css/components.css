@@ -3099,4 +3099,10 @@
 #habitSnapshot .habit-tile[data-state="not_due"] .habit-bar{
   border:1px dashed var(--color-muted);
   background:transparent;
+
+  /* Overview: compact the first Today snapshot heading */
+  .page-section#overview > .habit-snapshot-panel:first-child .panel-heading {
+    margin-bottom:8px;
+  }
+
 }

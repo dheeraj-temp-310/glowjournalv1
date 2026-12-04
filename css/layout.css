@@ -234,24 +234,16 @@
 
 
 
-  /* Overview: paired current and previous habit snapshots */
-  .content-grid.overview-habit-snapshots {
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    align-items:stretch;
-    gap:20px;
-  }
-  .overview-habit-snapshots .habit-snapshot-panel {
-    min-width:0;
-    height:100%;
-  }
-  .overview-habit-snapshots .habit-list {
+  /* Overview: full-width current and previous habit snapshots */
+  .page-section#overview > .habit-snapshot-panel {
+    width:100%;
     min-width:0;
   }
-  @media(max-width:900px) {
-    .content-grid.overview-habit-snapshots {
-      grid-template-columns:minmax(0,1fr);
-      gap:14px;
-    }
+  .page-section#overview > .habit-snapshot-panel:first-child {
+    --space-3:12px;
+  }
+  .page-section#overview > .overview-priority-grid {
+    margin-top:16px;
   }
 
 }

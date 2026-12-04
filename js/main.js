@@ -1,6 +1,6 @@
 import {loadData,todayISO} from "./data.js?v=20261201-render-recovery-1";
-import {createLogStore} from "./store.js?v=20261201-github-json-priority-1";
-import {renderDashboard} from "./render.js?v=20261202-weight-chart-repaired-continuous-2";
+import {createLogStore} from "./store.js?v=20261204-inline-habit-checkboxes-1";
+import {renderDashboard} from "./render.js?v=20261204-inline-habit-checkboxes-1";
 import {initNavigation} from "./nav.js";
 import {initPresentationFX} from "./fx.js";
 import {isVitaminDScheduledDate} from "./supplements.js?v=20261201-render-recovery-1";
@@ -149,6 +149,17 @@ async function start(){
   $("logDate").addEventListener("change",updateGymControl);
   $("addLogBtn").addEventListener("click",openDialog);
   $("cancelLog").addEventListener("click",closeDialogSmooth);
+
+  $("habitSnapshot").addEventListener("change",event=>{
+    const checkbox=event.target.closest("[data-habit-toggle]");
+    if(!checkbox)return;
+    const result=store.setHabit(checkbox.dataset.habitDate,checkbox.dataset.habitKey,checkbox.checked);
+    if(!result.ok){
+      checkbox.checked=!checkbox.checked;
+      return;
+    }
+    render();
+  });
   dialog.querySelector(".close-btn").addEventListener("click",event=>{
     event.preventDefault();
     closeDialogSmooth();

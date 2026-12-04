@@ -106,7 +106,7 @@ function renderHabitSnapshot(listId,dateId,date,log,emptyText,editable=false){
     const toggle=editable
       ?'<label class="habit-snapshot-toggle" aria-label="Mark '+escapeHTML(name)+' completed or not completed"><input class="habit-snapshot-checkbox" type="checkbox" data-habit-toggle data-habit-key="'+key+'" data-habit-date="'+recordDate+'" aria-label="Mark '+escapeHTML(name)+' completed"'+checked+disabled+partial+'><span class="habit-snapshot-indicator" aria-hidden="true"></span>'+cardContent+'</label>'
       :'<div class="habit-snapshot-readonly">'+cardContent+'</div>';
-    const detail='<button type="button" class="habit-snapshot-detail task-open" data-task-id="'+key+'" aria-label="Open '+escapeHTML(name)+' details" title="Open details"><span aria-hidden="true">↗</span></button>';
+    const detail='<a class="habit-snapshot-detail task-open" href="?task='+encodeURIComponent(key)+'" data-task-id="'+key+'" aria-label="Open '+escapeHTML(name)+' details" title="Open details"><span aria-hidden="true">↗</span></a>';
     return '<div class="habit-item habit-snapshot-row">'+toggle+detail+'</div>';
   }).join("");
   listElement.querySelectorAll('input[data-indeterminate="true"]').forEach(input=>{input.indeterminate=true;});

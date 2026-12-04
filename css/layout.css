@@ -280,10 +280,13 @@
 @media(max-width:760px){
   .overview-current-habit-snapshot{margin-bottom:14px}
   .overview-current-habit-snapshot .habit-snapshot-panel{padding:15px}
-  .overview-current-habit-snapshot .habit-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .overview-current-habit-snapshot .habit-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
   .overview-current-habit-snapshot .habit-snapshot-row{
-    min-height:58px;padding:3px 4px;grid-template-columns:minmax(0,1fr) 42px;gap:2px;
+    min-height:52px;padding:3px 4px;grid-template-columns:minmax(0,1fr) 42px;gap:2px;
   }
+}
+@media(max-width:600px){
+  .overview-current-habit-snapshot .habit-list{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:360px){
   .overview-current-habit-snapshot .habit-list{gap:6px}

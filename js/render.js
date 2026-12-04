@@ -102,16 +102,49 @@ function renderHabitSnapshot(listId,dateId,date,log,emptyText,editable=false){
     const disabled=status==="not_due"?" disabled":"";
     const checked=status==="completed"?" checked":"";
     const partial=status==="partial"?' data-indeterminate="true"':"";
-    const accessibleStatus=snapshotLabel(status);
-    const cardContent='<span class="habit-snapshot-card-content"><span class="habit-snapshot-name">'+escapeHTML(name)+'</span><span class="status habit-snapshot-state status-pill--'+statusClass+'" role="img" aria-label="'+accessibleStatus+'"></span></span>';
-    const toggle=editable
-      ?'<label class="habit-snapshot-toggle" aria-label="Mark '+escapeHTML(name)+' completed or not completed"><input class="habit-snapshot-checkbox" type="checkbox" data-habit-toggle data-habit-key="'+key+'" data-habit-date="'+recordDate+'" aria-label="Mark '+escapeHTML(name)+' completed"'+checked+disabled+partial+'><span class="habit-snapshot-indicator" aria-hidden="true"></span>'+cardContent+'</label>'
-      :'<div class="habit-snapshot-readonly">'+cardContent+'</div>';
-    const detail='<a class="habit-snapshot-detail task-open" href="?task='+encodeURIComponent(key)+'" data-task-id="'+key+'" aria-label="Open '+escapeHTML(name)+' details" title="Open details"><span aria-hidden="true">↗</span></a>';
-    return '<div class="habit-item habit-snapshot-row">'+toggle+detail+'</div>';
+    const control=editable
+      ?'<label class="habit-snapshot-toggle"><input class="habit-snapshot-checkbox" type="checkbox" data-habit-toggle data-habit-key="'+key+'" data-habit-date="'+recordDate+'" aria-label="Mark '+escapeHTML(name)+' completed"'+checked+disabled+partial+'><span aria-hidden="true"></span></label>'
+      :'<span class="habit-snapshot-spacer" aria-hidden="true"></span>';
+    return '<div class="habit-item habit-snapshot-row">'+
+      '<button type="button" class="habit-snapshot-detail task-open" data-task-id="'+key+'" aria-label="Open '+escapeHTML(name)+' details"><span>'+escapeHTML(name)+'</span><span class="task-open-chevron" aria-hidden="true">↗</span></button>'+
+      '<span class="status status-pill--'+statusClass+'">'+snapshotLabel(status)+'</span>'+
+      control+
+    '</div>';
   }).join("");
   listElement.querySelectorAll('input[data-indeterminate="true"]').forEach(input=>{input.indeterminate=true;});
 }
+
+const OVERVIEW_TASKS=[
+  {key:"faceWash",name:"Face wash",schedule:"daily"},
+  {key:"minoxidil",name:"Minoxidil",schedule:"daily"},
+  {key:"scalpMassage",name:"Scalp massage",schedule:"daily"},
+  {key:"biotin",name:"Biotin",schedule:"daily"},
+  {key:"charcoalMask",name:"Charcoal mask",schedule:"sunday"},
+  {key:"faceScrub",name:"Face scrub",schedule:"sunday"},
+  {key:"dermaRoller",name:"Derma roller",schedule:"sunday"},
+  {key:"lipCare",name:"Lip care",schedule:"daily"},
+  {key:"vitaminB12",name:"Vitamin B12",schedule:"daily"},
+  {key:"creatine",name:"Creatine",schedule:"daily"},
+  {key:"gym",name:"Gym",schedule:"gym"},
+  {key:"tongueTwisters",name:"Practice tongue twisters",schedule:"daily"},
+  {key:"pencilExercise",name:"Pencil exercise",schedule:"daily"},
+  {key:"vitaminD",name:"Vitamin D",schedule:"vitaminD"}
+];
+const OVERVIEW_METRICS=[
+  {key:"weightKg",name:"Weight"},
+  {key:"caloriesKcal",name:"Calories"},
+  {key:"proteinG",name:"Protein"},
+  {key:"studyHours",name:"Study hours"},
+  {key:"sleepHours",name:"Sleep hours"},
+  {key:"pushups",name:"Push-ups"},
+  {key:"pullups",name:"Pull-ups"}
+];
+
+function metricIsLogged(log,field){
+  const value=log?.[field];
+  return value!==null&&value!==undefined&&value!==""&&Number.isFinite(Number(value));
+}
+
 
 function taskIsAssigned(task,date,log){
   const status=log?getHabitStatus(log,task.key):"not_reported";

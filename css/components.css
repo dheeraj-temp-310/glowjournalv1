@@ -3903,3 +3903,72 @@
   :is(.overview-current-habit-snapshot,.overview-previous-habit-snapshot) .habit-snapshot-indicator,
   :is(.overview-current-habit-snapshot,.overview-previous-habit-snapshot) .habit-snapshot-detail{transition:none!important}
 }
+
+/* Habit status uses a clean color indicator only — no clipped text pills */
+:is(.overview-current-habit-snapshot,.overview-previous-habit-snapshot) .habit-snapshot-state{
+  display:grid!important;
+  place-items:center;
+  width:14px!important;
+  height:14px!important;
+  min-width:14px!important;
+  min-height:14px!important;
+  max-width:14px!important;
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+  border-radius:50%!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+  line-height:0!important;
+  font-size:0!important;
+  color:transparent!important;
+}
+.habit-snapshot-dot{
+  display:block;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:#9aa69d;
+  box-shadow:0 0 0 3px rgba(154,166,157,.13);
+}
+:is(.overview-current-habit-snapshot,.overview-previous-habit-snapshot) .habit-snapshot-state.status-pill--taken .habit-snapshot-dot{
+  background:#269b55;
+  box-shadow:0 0 0 3px rgba(38,155,85,.16),0 0 9px rgba(38,155,85,.22);
+}
+:is(.overview-current-habit-snapshot,.overview-previous-habit-snapshot) .habit-snapshot-state.status-pill--not-taken .habit-snapshot-dot{
+  background:#d34b57;
+  box-shadow:0 0 0 3px rgba(211,75,87,.14),0 0 8px rgba(211,75,87,.18);
+}
+:is(.overview-current-habit-snapshot,.overview-previous-habit-snapshot) .habit-snapshot-state.status-pill--partial .habit-snapshot-dot{
+  background:#d39a32;
+  box-shadow:0 0 0 3px rgba(211,154,50,.16),0 0 8px rgba(211,154,50,.16);
+}
+:is(.overview-current-habit-snapshot,.overview-previous-habit-snapshot) .habit-snapshot-state.status-pill--not-reported .habit-snapshot-dot{
+  background:#9aa69d;
+  box-shadow:0 0 0 3px rgba(154,166,157,.13);
+}
+:is(.overview-current-habit-snapshot,.overview-previous-habit-snapshot) .habit-snapshot-state.status-pill--not-due .habit-snapshot-dot{
+  width:8px;height:8px;background:transparent;border:1.5px solid #929f95;
+  box-shadow:0 0 0 3px rgba(146,159,149,.09);
+}
+@media(prefers-color-scheme:dark){
+  :is(.overview-current-habit-snapshot,.overview-previous-habit-snapshot) .habit-snapshot-state.status-pill--taken .habit-snapshot-dot{
+    background:#65d78a;box-shadow:0 0 0 3px rgba(101,215,138,.16),0 0 10px rgba(101,215,138,.26);
+  }
+  :is(.overview-current-habit-snapshot,.overview-previous-habit-snapshot) .habit-snapshot-state.status-pill--not-taken .habit-snapshot-dot{
+    background:#ff737b;box-shadow:0 0 0 3px rgba(255,115,123,.16),0 0 9px rgba(255,115,123,.20);
+  }
+  :is(.overview-current-habit-snapshot,.overview-previous-habit-snapshot) .habit-snapshot-state.status-pill--partial .habit-snapshot-dot{
+    background:#f2bd58;box-shadow:0 0 0 3px rgba(242,189,88,.16),0 0 8px rgba(242,189,88,.18);
+  }
+  :is(.overview-current-habit-snapshot,.overview-previous-habit-snapshot) .habit-snapshot-state.status-pill--not-reported .habit-snapshot-dot{
+    background:#abb8ae;box-shadow:0 0 0 3px rgba(171,184,174,.15);
+  }
+  :is(.overview-current-habit-snapshot,.overview-previous-habit-snapshot) .habit-snapshot-state.status-pill--not-due .habit-snapshot-dot{
+    border-color:#8b9b90;box-shadow:0 0 0 3px rgba(139,155,144,.11);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .habit-snapshot-dot{transition:none!important;animation:none!important}
+}

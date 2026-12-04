@@ -1,3 +1,5 @@
+import {applyOverrides} from "./habit-overrides.js?v=20261204-habit-overrides-1";
+
 const STORE="glowJournalDailyLogsV1";
 const TARGET_STORE="glowJournalTargetsV1";
 const DEFAULT_TARGETS={
@@ -64,7 +66,7 @@ export function createLogStore(data){
     // Keep browser-only records, but let the latest GitHub JSON record win on matching dates.
     localLogs.forEach(entry=>merged.set(entry.date,entry));
     (data.dailyLogs||[]).forEach(entry=>merged.set(entry.date,entry));
-    return Array.from(merged.values()).sort((a,b)=>a.date.localeCompare(b.date));
+    return applyOverrides(Array.from(merged.values()).sort((a,b)=>a.date.localeCompare(b.date)));
   }
 
   function upsert(record){

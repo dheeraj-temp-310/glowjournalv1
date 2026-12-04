@@ -1,5 +1,5 @@
 import {loadData,todayISO} from "./data.js?v=20261201-render-recovery-1";
-import {createLogStore} from "./store.js?v=20261201-github-json-priority-1";
+import {createLogStore} from "./store.js?v=20261204-habit-overrides-1";
 import {renderDashboard} from "./render.js?v=20261202-weight-chart-repaired-continuous-2";
 import {initNavigation} from "./nav.js";
 import {initPresentationFX} from "./fx.js";

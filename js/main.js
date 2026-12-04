@@ -1,6 +1,6 @@
 import {loadData,todayISO} from "./data.js?v=20261201-render-recovery-1";
 import {createLogStore} from "./store.js?v=20261204-habit-tap-target-2";
-import {renderDashboard} from "./render.js?v=20261204-habit-grid-first-3";
+import {renderDashboard} from "./render.js?v=20261204-habit-tiles-final-5";
 import {initNavigation} from "./nav.js";
 import {initPresentationFX} from "./fx.js";
 import {isVitaminDScheduledDate} from "./supplements.js?v=20261201-render-recovery-1";
